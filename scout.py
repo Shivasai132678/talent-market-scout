@@ -13,7 +13,6 @@ from langgraph.graph import START, END, StateGraph
 from langgraph.types import Command, interrupt
 
 from jobs import CURRENCIES, search_jobs
-from pydantic import ValidationError
 from models import Intake, Batch, choose_query, structured
 from report import build_brief, markdown
 
@@ -81,12 +80,21 @@ def fetch(s):
                 "Regional search unavailable. Check Adzuna credentials and supported countries."
             ],
         }
-    q = choose_query(
-        "Choose one searchable title phrase and lookback window. First use the specific role, then broaden title synonyms or dates. "
-        "Keep location and role intent. Target %s relevant postings. Prior queries are provided."
-        % s["target"],
-        [req, source, s["queries"]],
-    )
+    try:
+        q = choose_query(
+            "Choose one searchable title phrase and lookback window. First use the specific role, then broaden title synonyms or dates. "
+            "Keep location and role intent. Target %s relevant postings. Prior queries are provided."
+            % s["target"],
+            [req, source, s["queries"]],
+        )
+    except Exception as exc:
+        return {
+            "blocked": True,
+            "notes": notes
+            + [
+                f"Search planning stopped ({type(exc).__name__}). Reporting previously collected postings."
+            ],
+        }
     q = q.model_copy(
         update={
             "source": source,
@@ -137,9 +145,9 @@ def fetch(s):
                     ],
                 ],
             )
-        except (ValidationError, RuntimeError, TimeoutError):
+        except Exception as exc:
             notes.append(
-                f"Model extraction unavailable for {len(group)} records. No inferred evidence included."
+                f"Model extraction unavailable for {len(group)} records ({type(exc).__name__}). No inferred evidence included."
             )
             continue
         by_id = {r.id: r for r in result.postings}

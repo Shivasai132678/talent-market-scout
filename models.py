@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from langchain_anthropic import ChatAnthropic
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from jobs import Query, search_jobs
 
@@ -92,17 +92,32 @@ def structured(schema, instruction, data):
 
 
 def model():
-    return ChatAnthropic(model=os.environ["ANTHROPIC_MODEL"], timeout=90, max_retries=1)
+    return ChatAnthropic(
+        model=os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-6"),
+        timeout=90,
+        max_retries=1,
+    )
 
 
 def choose_query(instruction, data):
     if os.getenv("SCOUT_BACKEND", "codex") == "anthropic":
-        message = (
-            model()
-            .bind_tools([search_jobs], tool_choice="search_jobs")
-            .invoke([("system", instruction), ("human", json.dumps(data))])
-        )
-        return Query.model_validate(message.tool_calls[0]["args"])
+        bound = model().bind_tools([search_jobs], tool_choice="search_jobs")
+        messages = [("system", instruction), ("human", json.dumps(data))]
+        for _ in range(2):
+            response = bound.invoke(messages)
+            for call in response.tool_calls:
+                if call["name"] == search_jobs.name:
+                    try:
+                        return Query.model_validate(call["args"])
+                    except ValidationError:
+                        continue
+            messages.append(
+                (
+                    "human",
+                    "Call search_jobs with valid arguments for all required fields.",
+                )
+            )
+        raise RuntimeError("Model did not provide a valid search_jobs call.")
     with tempfile.TemporaryDirectory() as tmp:
         result = Path(tmp) / "query.json"
         script = Path(__file__).with_name("cli_tool.py").resolve()

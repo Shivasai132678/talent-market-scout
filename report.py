@@ -100,7 +100,8 @@ def build_brief(s):
                 [i for i in ids if skill in rows[i]["skills"]],
             )
         )
-    role = s["intake"]["role"]
+    role = s["intake"]["role"].strip() or s["request"].strip() or "unspecified role"
+    location = s["intake"]["location"].strip() or "unspecified location"
     title = Counter(r["title"] for r in rows.values()).most_common(1)
     outlook = (
         "Hard to fill"
@@ -115,7 +116,7 @@ def build_brief(s):
         else "Provisional category only. This sample gives too little evidence to assess competition."
     )
     return Brief(
-        summary=f"The search for {role} in {s['intake']['location']} found {n} relevant postings across {len(employers)} employers. {len(salaries)} postings contributed comparable pay ranges.",
+        summary=f"The search for {role} in {location} found {n} relevant postings across {len(employers)} employers. {len(salaries)} postings contributed comparable pay ranges.",
         insights=findings,
         title=title[0][0] if title and title[0][1] > 1 else role,
         salary_band=pay,

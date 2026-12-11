@@ -117,6 +117,28 @@ class GraphTests(unittest.TestCase):
             self.assertTrue(state["blocked"])
             self.query.assert_not_called()
 
+    def test_planning_failure_preserves_evidence(self):
+        self.query.side_effect = [
+            self.query.return_value,
+            RuntimeError("planner unavailable"),
+        ]
+        batch = Batch(postings=[Evaluation(id="1", relevant=True, skills=[])])
+        with patch("scout.structured", side_effect=[request(), batch]), patch.object(
+            type(scout.search_jobs), "invoke", return_value=[row(1)]
+        ):
+            state = scout.graph().invoke(scout.initial("analyst NYC", 6), self.config)
+        self.assertTrue(state["blocked"])
+        self.assertEqual(list(state["evidence"]), ["1"])
+        self.assertTrue(
+            any("Search planning stopped" in note for note in state["brief"]["notes"])
+        )
+
+    def test_empty_intake_labels(self):
+        intake = request().model_dump()
+        intake.update(role=" ", location="")
+        brief = build_brief(dict(scout.initial("Engineer", 3), intake=intake))
+        self.assertIn("Engineer in unspecified location", brief.summary)
+
     def test_partial_salary(self):
         r = dict(row(1), high=None, skills=[])
         s = dict(

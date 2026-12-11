@@ -1,10 +1,10 @@
 # Talent Market Scout
 
-Turn a hiring request into a market brief with demand, salary, skill and hiring recommendations. Each insight lists the IDs of the postings behind it. For a quick review, open the [clear request](samples/clear/brief.md), the [clarified request](samples/clarified/brief.md), the [design write-up](WRITEUP.md) or the [narrated walkthrough](walkthrough.mp4).
+Turn a hiring request into a market brief with demand, salary, skill and hiring recommendations. Each insight lists the IDs of the postings behind it. For a quick review, open the [clear request](samples/clear/brief.md), the [clarified request](samples/clarified/brief.md) or the [design write-up](WRITEUP.md).
 
 ## Run it
 
-Use Python 3.12 and a signed-in Codex CLI. Development used Codex 0.175.0. The CLI backend uses your account's model quota. The NYC municipal source requires no jobs API key.
+Use Python 3.12 with either an Anthropic API key or a signed-in Codex CLI. For API-only setup, copy `.env.example` to `.env`, set `SCOUT_BACKEND=anthropic` and `ANTHROPIC_API_KEY`, and skip `codex login`. Development used Codex 0.175.0. The CLI backend uses your account's model quota. The NYC municipal source requires no jobs API key.
 
 ```sh
 python3.12 -m venv .venv
