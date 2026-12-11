@@ -12,7 +12,8 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import START, END, StateGraph
 from langgraph.types import Command, interrupt
 
-from jobs import CURRENCIES, Posting, search_jobs
+from jobs import CURRENCIES, search_jobs
+from pydantic import ValidationError
 from models import Intake, Batch, choose_query, structured
 from report import build_brief, markdown
 
@@ -25,56 +26,123 @@ class State(TypedDict, total=False):
     target: int
     as_of: str
     seen: list[str]
-    evidence: dict[str,dict]
+    evidence: dict[str, dict]
     notes: list[str]
     brief: dict
     blocked: bool
 
 
 def intake(s):
-    result = structured(Intake, "Resolve role, location, ISO country and optional constraints using the conversation. "
+    result = structured(
+        Intake,
+        "Resolve role, location, ISO country and optional constraints using the conversation. "
         "If materially ambiguous ask 1–3 focused questions. Accept explicit broad scopes. Never invent a specialty or city. "
-        "Specific title and city should pass without questions. Use New York City for NYC.", [s["request"],s["history"]])
-    return {"intake":result.model_dump()}
+        "Specific title and city should pass without questions. Use New York City for NYC.",
+        [s["request"], s["history"]],
+    )
+    if result.questions and len(s["history"]) >= 3:
+        return {
+            "intake": result.model_dump(),
+            "blocked": True,
+            "notes": s["notes"]
+            + [
+                "Request remained ambiguous after three clarification rounds. No search performed."
+            ],
+        }
+    return {"intake": result.model_dump()}
 
 
 def clarify(s):
     questions = s["intake"]["questions"]
     answers = interrupt(questions)
-    return {"history":s["history"]+[dict(questions=questions,answers=answers)],
-            "notes":s["notes"]+[f"Clarification: {' / '.join(questions)} — {answers}"]}
+    return {
+        "history": s["history"] + [dict(questions=questions, answers=answers)],
+        "notes": s["notes"] + [f"Clarification: {' / '.join(questions)} — {answers}"],
+    }
 
 
 def fetch(s):
     req = s["intake"]
-    source = "nyc" if req["location"].casefold() in {"new york city","nyc","new york, ny","new york city, ny"} else "adzuna"
+    source = (
+        "nyc"
+        if req["location"].casefold()
+        in {"new york city", "nyc", "new york, ny", "new york city, ny"}
+        else "adzuna"
+    )
     notes = list(s["notes"])
-    if source=="adzuna" and (req["country"].lower() not in CURRENCIES or not all(os.getenv(k) for k in ("ADZUNA_APP_ID","ADZUNA_APP_KEY"))):
-        return {"blocked":True,"notes":notes+["Regional search unavailable. Check Adzuna credentials and supported countries."]}
-    q = choose_query("Choose one searchable title phrase and lookback window. First use the specific role, then broaden title synonyms or dates. "
-                     "Keep location and role intent. Target %s relevant postings. Prior queries are provided." % s["target"],
-                     [req,source,s["queries"]])
-    q = q.model_copy(update={"source":source,"country":req["country"].lower(),"location":"New York City" if source=="nyc" else req["location"]})
-    queries = s["queries"]+[q.model_dump()]
-    notes.append(f"{source}: searched ‘{q.title}’ in {q.location}, previous {q.days} days.")
+    if source == "adzuna" and (
+        req["country"].lower() not in CURRENCIES
+        or not all(os.getenv(k) for k in ("ADZUNA_APP_ID", "ADZUNA_APP_KEY"))
+    ):
+        return {
+            "blocked": True,
+            "notes": notes
+            + [
+                "Regional search unavailable. Check Adzuna credentials and supported countries."
+            ],
+        }
+    q = choose_query(
+        "Choose one searchable title phrase and lookback window. First use the specific role, then broaden title synonyms or dates. "
+        "Keep location and role intent. Target %s relevant postings. Prior queries are provided."
+        % s["target"],
+        [req, source, s["queries"]],
+    )
+    q = q.model_copy(
+        update={
+            "source": source,
+            "country": req["country"].lower(),
+            "location": "New York City" if source == "nyc" else req["location"],
+        }
+    )
+    queries = s["queries"] + [q.model_dump()]
+    notes.append(
+        f"{source}: searched ‘{q.title}’ in {q.location}, previous {q.days} days."
+    )
     try:
         rows = search_jobs.invoke(q.model_dump())
     except Exception as exc:
-        return {"queries":queries,"blocked":True,"notes":notes+[f"Source unavailable ({type(exc).__name__}). Reporting available evidence."]}
+        return {
+            "queries": queries,
+            "blocked": True,
+            "notes": notes
+            + [
+                f"Source unavailable ({type(exc).__name__}). Reporting available evidence."
+            ],
+        }
     seen = set(s["seen"])
     evidence = dict(s["evidence"])
     fresh = {}
     for row in rows:
         if row["id"] not in seen:
             fresh[row["id"]] = row
-    aliases = {"postgres":"postgresql","ms excel":"excel","microsoft excel":"excel","structured query language":"sql"}
+    aliases = {
+        "postgres": "postgresql",
+        "ms excel": "excel",
+        "microsoft excel": "excel",
+        "structured query language": "sql",
+    }
     items = list(fresh.values())
-    for idx in range(0,len(items),12):
-        group = items[idx:idx+12]
-        result = structured(Batch,"Assess role relevance and explicit constraints for each posting. Return one item per input ID. "
+    for idx in range(0, len(items), 12):
+        group = items[idx : idx + 12]
+        try:
+            result = structured(
+                Batch,
+                "Assess role relevance and explicit constraints for each posting. Return one item per input ID. "
                 "Extract up to 8 specific skills explicitly named in the description as verbatim substrings. Exclude duties and guessed skills.",
-                [req,[{k:r[k] for k in ("id","title","location","text")} for r in group]])
-        by_id = {r.id:r for r in result.postings}
+                [
+                    req,
+                    [
+                        {k: r[k] for k in ("id", "title", "location", "text")}
+                        for r in group
+                    ],
+                ],
+            )
+        except (ValidationError, RuntimeError, TimeoutError):
+            notes.append(
+                f"Model extraction unavailable for {len(group)} records. No inferred evidence included."
+            )
+            continue
+        by_id = {r.id: r for r in result.postings}
         for row in group:
             i = row["id"]
             decision = by_id.get(i)
@@ -83,69 +151,113 @@ def fetch(s):
                 continue
             seen.add(i)
             if decision.relevant:
-                skills = [x.strip().casefold() for x in decision.skills if x.strip() and x.casefold() in row["text"].casefold()]
-                evidence[i] = dict(row,skills=sorted({aliases.get(x,x) for x in skills}))
-    notes.append(f"Retrieved {len(rows)} records, {len(items)} new IDs, {len(evidence)} cumulative relevant postings.")
-    return {"queries":queries,"notes":notes,"seen":sorted(seen),"evidence":evidence}
+                skills = [
+                    x.strip().casefold()
+                    for x in decision.skills
+                    if x.strip() and x.casefold() in row["text"].casefold()
+                ]
+                evidence[i] = dict(
+                    row, skills=sorted({aliases.get(x, x) for x in skills})
+                )
+    notes.append(
+        f"Retrieved {len(rows)} records, {len(items)} new IDs, {len(evidence)} cumulative relevant postings."
+    )
+    return {
+        "queries": queries,
+        "notes": notes,
+        "seen": sorted(seen),
+        "evidence": evidence,
+    }
 
 
 def finish(s):
     notes = list(s["notes"])
-    if len(s["evidence"])<s["target"]:
-        notes.append(f"Below target of {s['target']} postings. Treat results as directional.")
-    return {"brief":build_brief(dict(s,notes=notes)).model_dump()}
+    if len(s["evidence"]) < s["target"]:
+        notes.append(
+            f"Below target of {s['target']} postings. Treat results as directional."
+        )
+    return {"brief": build_brief(dict(s, notes=notes)).model_dump()}
 
 
 def graph():
     g = StateGraph(State)
-    for fn in (intake,clarify,fetch,finish):
-        g.add_node(fn.__name__,fn)
-    g.add_edge(START,"intake")
-    g.add_conditional_edges("intake",lambda s:"clarify" if s["intake"]["questions"] else "fetch",
-                            {"clarify":"clarify","fetch":"fetch"})
-    g.add_edge("clarify","intake")
-    g.add_conditional_edges("fetch",lambda s:"fetch" if not s.get("blocked") and len(s["queries"])<3 and len(s["evidence"])<s["target"] else "finish",
-                            {"fetch":"fetch","finish":"finish"})
-    g.add_edge("finish",END)
+    for fn in (intake, clarify, fetch, finish):
+        g.add_node(fn.__name__, fn)
+    g.add_edge(START, "intake")
+    g.add_conditional_edges(
+        "intake",
+        lambda s: "finish"
+        if s.get("blocked")
+        else "clarify"
+        if s["intake"]["questions"]
+        else "fetch",
+        {"clarify": "clarify", "fetch": "fetch", "finish": "finish"},
+    )
+    g.add_edge("clarify", "intake")
+    g.add_conditional_edges(
+        "fetch",
+        lambda s: "fetch"
+        if not s.get("blocked")
+        and len(s["queries"]) < 3
+        and len(s["evidence"]) < s["target"]
+        else "finish",
+        {"fetch": "fetch", "finish": "finish"},
+    )
+    g.add_edge("finish", END)
     return g.compile(checkpointer=InMemorySaver())
 
 
-def initial(request,target):
-    return State(request=request,target=target,history=[],queries=[],as_of=date.today().isoformat(),seen=[],evidence={},notes=[])
+def initial(request, target):
+    return State(
+        request=request,
+        target=target,
+        history=[],
+        queries=[],
+        as_of=date.today().isoformat(),
+        seen=[],
+        evidence={},
+        notes=[],
+    )
 
 
 def main():
     from report import Brief
+
     load_dotenv()
     parser = argparse.ArgumentParser()
     parser.add_argument("request")
-    parser.add_argument("--target",type=int,default=12)
-    parser.add_argument("--output",type=Path)
+    parser.add_argument("--target", type=int, default=12)
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    if args.target<1:
+    if args.target < 1:
         parser.error("target must be positive")
     app = graph()
     thread = str(uuid4())
-    config = {"configurable":{"thread_id":thread},"recursion_limit":100}
-    state = app.invoke(initial(args.request,args.target), config)
+    config = {"configurable": {"thread_id": thread}, "recursion_limit": 100}
+    state = app.invoke(initial(args.request, args.target), config)
     while state.get("__interrupt__"):
-        print("\n".join(state["__interrupt__"][0].value),flush=True)
-        state = app.invoke(Command(resume=input("Your answer: ")),config)
-    out = args.output or Path("runs")/thread
-    out.mkdir(parents=True,exist_ok=True)
+        print("\n".join(state["__interrupt__"][0].value), flush=True)
+        state = app.invoke(Command(resume=input("Your answer: ")), config)
+    out = args.output or Path("runs") / thread
+    out.mkdir(parents=True, exist_ok=True)
     brief = Brief.model_validate(state["brief"])
-    (out/"brief.md").write_text(markdown(brief))
-    (out/"brief.json").write_text(brief.model_dump_json(indent=2))
-    audit = {k:state[k] for k in ("as_of","request","history","queries","target","evidence")}
-    (out/"evidence.json").write_text(json.dumps(audit,indent=2,ensure_ascii=False))
+    (out / "brief.md").write_text(markdown(brief))
+    (out / "brief.json").write_text(brief.model_dump_json(indent=2))
+    audit = {
+        k: state[k]
+        for k in ("as_of", "request", "history", "queries", "target", "evidence")
+    }
+    (out / "evidence.json").write_text(json.dumps(audit, indent=2, ensure_ascii=False))
     print(markdown(brief))
-    print("Saved to",out)
+    print("Saved to", out)
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     try:
         main()
-    except (KeyboardInterrupt,EOFError):
+    except (KeyboardInterrupt, EOFError):
         sys.exit("Run cancelled.")
     except Exception as exc:
-        sys.exit(f"Run stopped ({type(exc).__name__}). Check model login, connectivity and available quota.")
+        sys.exit(
+            f"Run stopped ({type(exc).__name__}). Check model login, connectivity and available quota."
+        )
