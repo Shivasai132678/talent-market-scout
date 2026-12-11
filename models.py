@@ -30,7 +30,7 @@ class Batch(BaseModel):
     postings: list[Evaluation]
 
 
-def structured(schema, instruction, data):
+def structured[T: BaseModel](schema: type[T], instruction: str, data) -> T:
     messages = [
         (
             "system",
@@ -40,12 +40,13 @@ def structured(schema, instruction, data):
         ("human", json.dumps(data, ensure_ascii=False)),
     ]
     if os.getenv("SCOUT_BACKEND", "codex") == "anthropic":
-        return (
+        output = (
             model()
             .with_structured_output(schema)
             .with_retry(stop_after_attempt=2)
             .invoke(messages)
         )
+        return schema.model_validate(output)
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "answer"
         prompt = (
@@ -53,7 +54,8 @@ def structured(schema, instruction, data):
             + "\nReturn only JSON matching this schema. Use no tools.\n"
             + json.dumps(schema.model_json_schema())
         )
-        for attempt in range(2):
+        retry_available = True
+        while True:
             result = subprocess.run(
                 [
                     "codex",
@@ -87,13 +89,15 @@ def structured(schema, instruction, data):
                     .strip()
                 )
             except ValueError:
-                if attempt:
+                if not retry_available:
                     raise
+                retry_available = False
 
 
 def model():
     return ChatAnthropic(
-        model=os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-6"),
+        stop=None,
+        model_name=os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-6"),
         timeout=90,
         max_retries=1,
     )

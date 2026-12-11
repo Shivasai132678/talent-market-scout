@@ -44,21 +44,18 @@ class Query(BaseModel):
 
 
 def get_json(url, params):
-    for attempt in range(2):
-        try:
-            response = httpx.get(url, params=params, timeout=20)
-            if attempt == 0 and response.status_code in (429, 500, 502, 503, 504):
-                time.sleep(
-                    min(5, int(response.headers.get("Retry-After", "1")))
-                    if response.headers.get("Retry-After", "1").isdigit()
-                    else 1
-                )
-                continue
-            response.raise_for_status()
-            return response.json()
-        except httpx.TransportError:
-            if attempt:
-                raise
+    try:
+        response = httpx.get(url, params=params, timeout=20)
+    except httpx.TransportError:
+        response = None
+    if response is not None and response.status_code in (429, 500, 502, 503, 504):
+        delay = response.headers.get("Retry-After", "1")
+        time.sleep(min(5, int(delay)) if delay.isdigit() else 1)
+        response = None
+    if response is None:
+        response = httpx.get(url, params=params, timeout=20)
+    response.raise_for_status()
+    return response.json()
 
 
 @tool(args_schema=Query)

@@ -10,6 +10,7 @@ from typing import TypedDict
 from dotenv import load_dotenv
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import START, END, StateGraph
+from langchain_core.runnables import RunnableConfig
 from langgraph.types import Command, interrupt
 
 from jobs import CURRENCIES, search_jobs
@@ -31,19 +32,19 @@ class State(TypedDict, total=False):
     blocked: bool
 
 
-def intake(s):
+def intake(state):
     result = structured(
         Intake,
         "Resolve role, location, ISO country and optional constraints using the conversation. "
         "If materially ambiguous ask 1–3 focused questions. Accept explicit broad scopes. Never invent a specialty or city. "
         "Specific title and city should pass without questions. Use New York City for NYC.",
-        [s["request"], s["history"]],
+        [state["request"], state["history"]],
     )
-    if result.questions and len(s["history"]) >= 3:
+    if result.questions and len(state["history"]) >= 3:
         return {
             "intake": result.model_dump(),
             "blocked": True,
-            "notes": s["notes"]
+            "notes": state["notes"]
             + [
                 "Request remained ambiguous after three clarification rounds. No search performed."
             ],
@@ -51,24 +52,24 @@ def intake(s):
     return {"intake": result.model_dump()}
 
 
-def clarify(s):
-    questions = s["intake"]["questions"]
+def clarify(state):
+    questions = state["intake"]["questions"]
     answers = interrupt(questions)
     return {
-        "history": s["history"] + [dict(questions=questions, answers=answers)],
-        "notes": s["notes"] + [f"Clarification: {' / '.join(questions)} — {answers}"],
+        "history": state["history"] + [dict(questions=questions, answers=answers)],
+        "notes": state["notes"] + [f"Clarification: {' / '.join(questions)} — {answers}"],
     }
 
 
-def fetch(s):
-    req = s["intake"]
+def fetch(state):
+    req = state["intake"]
     source = (
         "nyc"
         if req["location"].casefold()
         in {"new york city", "nyc", "new york, ny", "new york city, ny"}
         else "adzuna"
     )
-    notes = list(s["notes"])
+    notes = list(state["notes"])
     if source == "adzuna" and (
         req["country"].lower() not in CURRENCIES
         or not all(os.getenv(k) for k in ("ADZUNA_APP_ID", "ADZUNA_APP_KEY"))
@@ -84,8 +85,8 @@ def fetch(s):
         q = choose_query(
             "Choose one searchable title phrase and lookback window. First use the specific role, then broaden title synonyms or dates. "
             "Keep location and role intent. Target %s relevant postings. Prior queries are provided."
-            % s["target"],
-            [req, source, s["queries"]],
+            % state["target"],
+            [req, source, state["queries"]],
         )
     except Exception as exc:
         return {
@@ -102,7 +103,7 @@ def fetch(s):
             "location": "New York City" if source == "nyc" else req["location"],
         }
     )
-    queries = s["queries"] + [q.model_dump()]
+    queries = state["queries"] + [q.model_dump()]
     notes.append(
         f"{source}: searched ‘{q.title}’ in {q.location}, previous {q.days} days."
     )
@@ -117,8 +118,8 @@ def fetch(s):
                 f"Source unavailable ({type(exc).__name__}). Reporting available evidence."
             ],
         }
-    seen = set(s["seen"])
-    evidence = dict(s["evidence"])
+    seen = set(state["seen"])
+    evidence = dict(state["evidence"])
     fresh = {}
     for row in rows:
         if row["id"] not in seen:
@@ -178,19 +179,21 @@ def fetch(s):
     }
 
 
-def finish(s):
-    notes = list(s["notes"])
-    if len(s["evidence"]) < s["target"]:
+def finish(state):
+    notes = list(state["notes"])
+    if len(state["evidence"]) < state["target"]:
         notes.append(
-            f"Below target of {s['target']} postings. Treat results as directional."
+            f"Below target of {state['target']} postings. Treat results as directional."
         )
-    return {"brief": build_brief(dict(s, notes=notes)).model_dump()}
+    return {"brief": build_brief(dict(state, notes=notes)).model_dump()}
 
 
 def graph():
     g = StateGraph(State)
-    for fn in (intake, clarify, fetch, finish):
-        g.add_node(fn.__name__, fn)
+    g.add_node("intake", intake)
+    g.add_node("clarify", clarify)
+    g.add_node("fetch", fetch)
+    g.add_node("finish", finish)
     g.add_edge(START, "intake")
     g.add_conditional_edges(
         "intake",
@@ -241,7 +244,7 @@ def main():
         parser.error("target must be positive")
     app = graph()
     thread = str(uuid4())
-    config = {"configurable": {"thread_id": thread}, "recursion_limit": 100}
+    config: RunnableConfig = {"configurable": {"thread_id": thread}, "recursion_limit": 100}
     state = app.invoke(initial(args.request, args.target), config)
     while state.get("__interrupt__"):
         print("\n".join(state["__interrupt__"][0].value), flush=True)

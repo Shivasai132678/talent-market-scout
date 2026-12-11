@@ -2,6 +2,7 @@ import os
 import subprocess
 import unittest
 from unittest.mock import Mock, patch
+from langchain_core.runnables import RunnableConfig
 from langgraph.types import Command
 
 import models
@@ -50,7 +51,7 @@ class GraphTests(unittest.TestCase):
             ),
         ).start()
         self.addCleanup(patch.stopall)
-        self.config = {"configurable": {"thread_id": "test"}}
+        self.config: RunnableConfig = {"configurable": {"thread_id": "test"}}
 
     def test_resume_broaden_and_deduplicate(self):
         def analyze(schema, prompt, data):
