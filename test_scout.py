@@ -1,7 +1,10 @@
+import os
+import subprocess
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from langgraph.types import Command
 
+import models
 import scout
 from jobs import Query
 from models import Batch, Evaluation, Intake
@@ -138,6 +141,35 @@ class GraphTests(unittest.TestCase):
         intake.update(role=" ", location="")
         brief = build_brief(dict(scout.initial("Engineer", 3), intake=intake))
         self.assertIn("Engineer in unspecified location", brief.summary)
+
+    def test_failed_batch_keeps_next_batch(self):
+        batch = Batch(postings=[Evaluation(id="12", relevant=True, skills=[])])
+        with patch(
+            "scout.structured",
+            side_effect=[request(), subprocess.TimeoutExpired("codex", 180), batch],
+        ), patch.object(
+            type(scout.search_jobs), "invoke", return_value=[row(i) for i in range(13)]
+        ):
+            state = scout.graph().invoke(scout.initial("analyst NYC", 1), self.config)
+        self.assertEqual(list(state["evidence"]), ["12"])
+        self.assertTrue(
+            any("TimeoutExpired" in note for note in state["brief"]["notes"])
+        )
+
+    def test_anthropic_empty_tool_call_retried(self):
+        expected = self.query.return_value
+        with patch.dict(os.environ, SCOUT_BACKEND="anthropic"), patch(
+            "models.model"
+        ) as model:
+            bound = model.return_value.bind_tools.return_value
+            bound.invoke.side_effect = [
+                Mock(tool_calls=[]),
+                Mock(
+                    tool_calls=[{"name": "search_jobs", "args": expected.model_dump()}]
+                ),
+            ]
+            self.assertEqual(models.choose_query("search", {}), expected)
+            self.assertEqual(bound.invoke.call_count, 2)
 
     def test_partial_salary(self):
         r = dict(row(1), high=None, skills=[])
