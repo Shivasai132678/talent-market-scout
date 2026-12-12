@@ -29,6 +29,17 @@ def request(questions=()):
     )
 
 
+def vague(questions):
+    """An unresolved first answer: a generic title and no market yet."""
+    return Intake(
+        role="Analyst",
+        location="",
+        country="",
+        constraints="",
+        questions=list(questions),
+    )
+
+
 def row(i):
     return dict(
         id=str(i),
@@ -63,7 +74,7 @@ class GraphTests(unittest.TestCase):
     def test_resume_broaden_and_deduplicate(self):
         def analyze(schema, prompt, data):
             if schema is Intake:
-                return request([] if data[1] else ["Which city?"])
+                return request() if data[1] else vague(["Which city?"])
             return Batch(
                 postings=[
                     Evaluation(
@@ -228,7 +239,7 @@ class GraphTests(unittest.TestCase):
             self.assertNotIn(key, web_app._progress)
 
     def test_unresolved_clarification(self):
-        with patch("scout.structured", return_value=request(["Which specialty?"])):
+        with patch("scout.structured", return_value=vague(["Which specialty?"])):
             app = scout.graph()
             state = app.invoke(scout.initial("analyst", 3), self.config)
             for _ in range(3):
@@ -383,7 +394,7 @@ class GraphTests(unittest.TestCase):
     def test_web_ui_pause_and_resume(self):
         def analyze(schema, prompt, data):
             if schema is Intake:
-                return request([] if data[1] else ["Which specialty?"])
+                return request() if data[1] else vague(["Which specialty?"])
             return Batch(
                 postings=[
                     Evaluation(id=r["id"], relevant=True, skills=["Postgres"])

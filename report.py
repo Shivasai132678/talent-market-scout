@@ -117,7 +117,15 @@ def build_brief(s):
         )
     role = s["intake"]["role"].strip() or s["request"].strip() or "unspecified role"
     location = s["intake"]["location"].strip() or "unspecified location"
-    title = Counter(r["title"] for r in rows.values()).most_common(1)
+    # Prefer a title several employers use, so one heavy poster cannot set it.
+    title = Counter(
+        t
+        for t, _ in {
+            (r["title"].strip(), r["employer"])
+            for r in rows.values()
+            if r["employer"] and r["employer"] != "Unknown"
+        }
+    ).most_common(1)
     outlook = (
         "Hard to fill"
         if len(recent_employers) >= 10 and len(last_month) >= 20

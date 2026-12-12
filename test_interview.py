@@ -11,7 +11,7 @@ from langgraph.store.memory import InMemoryStore
 import app
 import models
 import scout
-from test_scout import request, row
+from test_scout import request, row, vague
 
 
 class InterviewTests(unittest.TestCase):
@@ -51,7 +51,7 @@ class InterviewTests(unittest.TestCase):
 
     def test_edit_after_clarification(self):
         self.llm.side_effect = [
-            request(["Which role?"]),
+            vague(["Which role?"]),
             request(),
             models.Batch(
                 postings=[models.Evaluation(id="1", relevant=True, skills=[])]
@@ -99,7 +99,7 @@ class InterviewTests(unittest.TestCase):
             )
             with TestClient(app.app) as other:
                 self.assertFalse(other.get("/api/info").json()["preferences"])
-            self.llm.return_value = request(["Which role?"])
+            self.llm.return_value = vague(["Which role?"])
             self.client.post(
                 "/api/runs", json={"request": "Analyst", "remember": False}
             )

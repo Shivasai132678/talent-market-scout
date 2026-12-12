@@ -74,6 +74,45 @@ NOISE_SKILLS = {
 }
 
 
+# Titles too broad to search without a specialty.
+GENERIC_ROLES = {
+    "engineer",
+    "analyst",
+    "developer",
+    "manager",
+    "consultant",
+    "specialist",
+    "associate",
+    "technician",
+    "designer",
+}
+# A state alone can mean statewide or one city, so it still needs a question.
+US_STATES = {
+    "alabama", "alaska", "arizona", "arkansas", "california", "colorado",
+    "connecticut", "delaware", "florida", "georgia", "hawaii", "idaho",
+    "illinois", "indiana", "iowa", "kansas", "kentucky", "louisiana", "maine",
+    "maryland", "massachusetts", "michigan", "minnesota", "mississippi",
+    "missouri", "montana", "nebraska", "nevada", "new hampshire", "new jersey",
+    "new mexico", "new york", "north carolina", "north dakota", "ohio",
+    "oklahoma", "oregon", "pennsylvania", "rhode island", "south carolina",
+    "south dakota", "tennessee", "texas", "utah", "vermont", "virginia",
+    "washington", "west virginia", "wisconsin", "wyoming",
+}
+
+
+def specific_request(result: Intake) -> bool:
+    """A named title plus a city is clear enough to search without questions."""
+    role = result.role.strip().casefold()
+    place = result.location.strip().casefold()
+    return bool(
+        role
+        and role not in GENERIC_ROLES
+        and place
+        and place not in US_STATES
+        and len(result.country.strip()) == 2
+    )
+
+
 class State(TypedDict, total=False):
     request: str
     intake: dict
@@ -123,6 +162,9 @@ def intake(state):
         "Do not ask optional questions for specific titles such as Civil Engineer or Software Developer. A specific title and city must pass without questions. Use New York City for NYC. Ask about specialty for a generic title like Engineer or Analyst and city versus statewide for Texas unless already answered. Use empty strings for unresolved fields. Use two-letter country codes and keep the city or region in location without the country.",
         [state["request"], state["history"]],
     )
+    # The model sometimes asks optional questions about a clear request. Code decides.
+    if result.questions and not state["history"] and specific_request(result):
+        result.questions = []
     if not result.questions:
         if (
             not result.role.strip()
@@ -255,6 +297,7 @@ def analyse(task):
         result = structured(
             Batch,
             "Assess role relevance and explicit constraints for each posting. Return one item per input ID. "
+            "Mark a posting relevant only when the requested role is its main job. Mark gig, freelance AI-training, data-labelling, survey or unrelated roles that merely mention the role as not relevant. "
             "Extract up to 8 concrete technical, domain, tool, or certification skills explicitly named in the description as verbatim substrings. "
             "Exclude generic soft skills, duties, document viewers, and guessed skills.",
             [
