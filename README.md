@@ -38,19 +38,29 @@ Choose one model backend in the local `.env` and restart the server. Do not comm
 | --- | --- |
 | Anthropic | Set `SCOUT_BACKEND=anthropic`, `ANTHROPIC_API_KEY` and an accessible `ANTHROPIC_MODEL`. Uses LangChain tool binding. |
 | Gemini | Set `SCOUT_BACKEND=gemini`, `GOOGLE_API_KEY` and an available `GEMINI_MODEL`. Uses LangChain tool binding. |
-| Codex CLI | Install the Codex CLI separately, run `codex login` and set `SCOUT_BACKEND=codex`. The CLI requests a typed search via a local MCP bridge. The graph executes the same LangChain tool. This path produced the saved examples. |
+| Codex CLI | Install the Codex CLI separately, run `codex login` and set `SCOUT_BACKEND=codex`. The CLI requests a typed search via a local MCP bridge. The graph executes the same LangChain tool. This path produced the earlier NYC examples in `samples/nyc/`. |
 
 With `auto`, an Anthropic key takes precedence over a Google key, then the CLI is used. NYC municipal postings need no jobs key. For other locations configure both `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`. The adapter supports US, GB, IN, CA, AU, DE and FR. It reports local currency without foreign exchange conversion.
 
 ### Terminal examples
 
 ```sh
+python scout.py "Data Analyst, Bangalore"
+python scout.py "Engineer, Texas"
 python scout.py "Civil Engineer, New York City municipal agencies" --target 6
-python scout.py "Analyst" --target 6
-python scout.py "Data Analyst, Bangalore, India"
 ```
 
-Answer the second request with “Data analyst roles at New York City municipal agencies.” Each invocation gets its own thread. Keep the process running while answering.
+The first request is specific, so it runs without questions. The second asks for the engineering specialty and whether all of Texas is acceptable. The saved sample answered “Software engineer roles anywhere in Texas, United States. The whole state is fine, not one city.” Each invocation gets its own thread. Keep the process running while answering.
+
+## Sample runs
+
+| Folder | Request | Questions asked | Result |
+| --- | --- | --- | --- |
+| [samples/clear](samples/clear/brief.md) | Data Analyst, Bangalore | None | 58 relevant ads of 100 reviewed, 50 employers, INR pay band from 6 disclosed ranges |
+| [samples/clarified](samples/clarified/brief.md) | Engineer, Texas | Specialty, and statewide or one city | 85 relevant ads of 100 reviewed, 30 employers, USD pay band from 7 disclosed ranges |
+| [samples/nyc](samples/nyc) | Civil Engineer NYC, and Analyst | Analyst run asked specialty and market | Earlier runs on NYC Open Data, kept for comparison |
+
+Each folder holds `brief.md`, `brief.json` and `evidence.json`. Questions and answers appear in the brief's run notes and in the `history` field of `evidence.json`. Both main samples were produced live with Gemini on 12 December 2026 through the `bind_tools` path.
 
 ## Outputs and evidence
 
@@ -91,4 +101,4 @@ Provider errors trigger a limited retry for transient transport errors, throttli
 python -m unittest -v
 ```
 
-Tests use controlled postings to exercise batching, deduplication, sparse pay, clarification and source failures. The two saved NYC runs used live data. The clear run exceeded six ads on the first call. The clarified run found four after all three calls. Tests independently recompute both salary bands and validate the evidence references. The project reads individual ads from [NYC Open Data](https://data.cityofnewyork.us/resource/kpav-sd4t.json) or [Adzuna](https://developer.adzuna.com/overview).
+Tests use controlled postings to exercise batching, deduplication, sparse pay, clarification and source failures. They independently recompute the salary band of every saved sample and check that every insight's IDs exist in its evidence file. The project reads individual ads from [NYC Open Data](https://data.cityofnewyork.us/resource/kpav-sd4t.json) or [Adzuna](https://developer.adzuna.com/overview).

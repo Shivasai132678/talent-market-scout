@@ -1,194 +1,990 @@
 {
   "as_of": "2026-12-12",
-  "request": "Civil Engineer, New York City municipal agencies",
+  "request": "Data Analyst, Bangalore",
   "history": [],
   "queries": [
     {
-      "source": "nyc",
-      "title": "Civil Engineer",
-      "location": "New York City",
-      "country": "us",
+      "source": "adzuna",
+      "title": "Data Analyst",
+      "location": "Bangalore",
+      "country": "in",
       "days": 30
     }
   ],
-  "target": 6,
+  "target": 12,
   "evidence": {
-    "808210": {
-      "id": "808210",
-      "title": "Civil Engineer",
-      "employer": "NYC HOUSING AUTHORITY",
-      "date": "2026-12-03",
-      "location": "Engineering Svcs & Oversight",
-      "text": " The New York City Housing Authority (NYCHA) is the nation’s oldest and largest public housing authority with more than 177,000 apartments, and responsibility for administering a citywide Section 8 leased housing program that serves over 150,000 additional tenants. NYCHA’s mission is to provide quality housing for New Yorkers that is sustainable, inclusive, and safe, while fostering opportunities for economic mobility.  NYCHA’s Asset & Capital Management (A&CM) Division leads the Authority’s capital, sustainability and resiliency programs that comprise a $6 billion capital projects portfolio – one of the largest in NY State – as well as a range of activities related to property modernization and strategic asset management. A&CM aims to preserve and modernize NYCHA buildings and apartments through strategic portfolio planning, comprehensive design standards, innovative financing and project delivery models, strong partnership with NYCHA residents and other stakeholders, and effective program and project management of capital investments. The Division also positions NYCHA’s housing portfolio for the future by piloting and scaling-up sustainable and resilient technologies and practices, improving residents’ quality of life while enhancing building performance. The work culture of the Division is strongly customer service oriented, collaborative and delivery-focused.  Architecture & Engineering Services (AES) partners closely with other A&CM departments to deliver capital projects",
-      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=808210",
-      "low": 110000.0,
-      "high": 120000.0,
-      "period": "Annual",
-      "currency": "USD",
-      "skills": [
-        "building performance",
-        "project management",
-        "property modernization",
-        "strategic asset management",
-        "strategic portfolio planning"
-      ]
-    },
-    "811475": {
-      "id": "811475",
-      "title": "Bureau of Bridges - Civil Engineer 1",
-      "employer": "DEPARTMENT OF TRANSPORTATION",
-      "date": "2026-12-03",
-      "location": "55 Water St Ny Ny",
-      "text": "1) Four years of full-time satisfactory experience in civil engineering work. A master’s degree in civil engineering from an accredited college may be substituted for one year of civil engineering experience. To be appointed to a Civil Engineering position in Bridges, candidate must possess one year of civil engineering experience in bridge design, bridge construction, bridge maintenance, or bridge inspections. 2) Have strong background in AutoCAD, Acrobat and MS office suite.  3) Ability to drive city owned vehicle. Preference will be given to those with a Motor Vehicle Driver’s License valid in the State of New York which may be required for certain assignments. If required, this license must be maintained for duration of appointment.  4.) Must be organized and be able to effectively and professionally communicate.  5.) Must be able to compose formal letters and emails. TO BE CONSIDERED FOR THIS POSITION CANDIDATE MUST BE SERVING PERMANENTLY IN THE TITLE. OR MUST HAVE FILED FOR THE UPCOMING EXAM.  **NOTE: FILING STARTED DECEMBER 2, 2026 THROUGH DECEMBER 22, 2026 FOR CIVIL ENGINEER PROMOTION EXAM # 7515 AND EXAM# 7020 FOR OPEN - COMPETITIVE.  PROOF OF FILING WILL BE REQUIRED**  The New York City Department of Transportation, Division of Bridges is responsible for managing the full life cycle of over 800 bridges and tunnels and over 600 retaining walls, ensuring safety of the public and ensuring mobility for all users. Team members may work on major project designs, oversee construction, oversee maintenance activities, perform engineering reviews and quality assurance tasks on some of the most iconic and complex projects in the City. Candidate will report directly to the Supervisor of the unit. They will conduct field visits to identify deficient structural conditions, perform structural analysis, prepare design plans and determine scope of work. Create detailed sketches, and designs repair protocols. Maintain an up-to-date record of outstanding repair requests, ensures timely repairs according to the urgency of the flag condition and routinely communicate with relevant DOT units and contractors to follow up on the status of repair requests and complete repairs as per NYS DOT Bridge Inspection Manual guidelines and the NYSDOT OSS Inventory and Inspection manual. Supervise and manage the coordination of repair request work with external units, ",
-      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=811475",
-      "low": 78740.0,
-      "high": 114033.0,
-      "period": "Annual",
-      "currency": "USD",
-      "skills": [
-        "autocad",
-        "bridge construction",
-        "bridge design",
-        "bridge inspections",
-        "bridge maintenance",
-        "civil engineering",
-        "structural analysis"
-      ]
-    },
-    "811663": {
-      "id": "811663",
-      "title": "BOB - Civil Engineer 3",
-      "employer": "DEPARTMENT OF TRANSPORTATION",
-      "date": "2026-12-02",
-      "location": "55 Water St Ny Ny",
-      "text": "1) Four years of full-time satisfactory experience in civil engineering work. A master’s degree in civil engineering from an accredited college may be substituted for one year of civil engineering experience. To be appointed to a Civil Engineering position in Bridges, candidate must possess one year of civil engineering experience in bridge design, bridge construction, bridge maintenance, or bridge inspections.  2) Have strong background in AutoCAD, Acrobat and MS office suite. 3.) Must be organized and be able to effectively and professionally communicate.  4.) Must be able to compose formal letters and emails 5.) Ability to drive city owned vehicle. Preference will be given to candidate who possess a driver's license valid in the state of New York with no restrictions. if required, this license must be maintained throughout the duration of employment in this assignment. CIVIL SERVICE TITLE: CIVIL ENGINEER 3  IN ORDER TO BE CONSIDERED FOR THIS POSITION CANDIDATE MUST BE SERVING PERMANENTLY IN THE TITLE, OR HAVE FILED FOR THE UPCOMING CIVIL SERVICE EXAM. FILING STARTS 12/2/26 - 12/22/26. OPEN-COMPETITIVE, EXAM # 7020, PROMOTION EXAM # 7515.   PROOF OF FILING WILL BE REQUIRED.   The New York City Department of Transportation, Division of Bridges is responsible for managing the full life cycle of over 800 bridges and tunnels and over 600 retaining walls, ensuring safety of the public and ensuring mobility for all users. Team members may work on major project designs, oversee construction, oversee maintenance activities, perform engineering reviews and quality assurance tasks on some of the most iconic and complex projects in the City. Candidate will report directly to the Supervisor of the unit. They will conduct field visits to identify deficient structural conditions, perform structural analysis, prepare design plans and determine scope of work. Create detailed sketches, and designs repair protocols. Maintain an up-to-date record of outstanding repair requests, ensures timely repairs according to the urgency of the flag condition and routinely communicate with relevant DOT units and contractors to follow up on the status of repair requests and complete repairs as per NYS DOT Bridge Inspection Manual guidelines and the NYSDOT OSS Inventory and Inspection manual. Supervise and manage the coordination of repair request work with external units, a",
-      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=811663",
-      "low": 104720.0,
-      "high": 141970.0,
-      "period": "Annual",
-      "currency": "USD",
-      "skills": [
-        "autocad",
-        "bridge construction",
-        "bridge design",
-        "bridge inspections",
-        "bridge maintenance",
-        "civil engineering",
-        "structural analysis"
-      ]
-    },
-    "812053": {
-      "id": "812053",
-      "title": "Bureau of Bridges-Civil Engineer III",
-      "employer": "DEPARTMENT OF TRANSPORTATION",
-      "date": "2026-12-02",
-      "location": "55 Water St Ny Ny",
-      "text": "1) Four years of full-time satisfactory experience in civil engineering work. A master’s degree in civil engineering from an accredited college may be substituted for one year of civil engineering experience. To be appointed to a Civil Engineering position in Bridges, candidate must possess one year of civil engineering experience in bridge design, bridge construction, bridge maintenance, or bridge inspections.  2) Have strong background in AutoCAD, Acrobat and MS office suite.  3.) Must be organized and be able to effectively and professionally communicate.  4.) Must be able to compose formal letters and emails 5.) Ability to drive city owned vehicle. Preference will be given to candidate who possess a driver's license valid in the state of New York with no restrictions. If required, this license must be maintained for duration of appointment in this assignment. MUST BE SERVING PERMANENTLY IN THE TITLE, OR MUST HAVE FILED FOR THE CIVIL SERVICE EXAM.** PLEASE NOTE: DEC 2, 2026 BEGINS THE ANTICIPATED FILING PERIOD FOR CIVIL ENGINEER PROMOTION EXAM NO. 7515 AND CIVIL ENGINEER OPEN COMPETITIVE EXAM NO. 7020.  PROOF OF FILING WILL BE REQUIRED**  The New York City Department of Transportation, Division of Bridges is responsible for managing the full life cycle of over 800 bridges and tunnels and over 600 retaining walls, ensuring safety of the public and ensuring mobility for all users. Team members may work on major project designs, oversee construction, oversee maintenance activities, perform engineering reviews and quality assurance tasks on some of the most iconic and complex projects in the City. Candidate will report directly to the Supervisor of the unit. They will conduct field visits to identify deficient structural conditions, perform structural analysis, prepare design plans and determine scope of work. Create detailed sketches, and designs repair protocols. Maintain an up-to-date record of outstanding repair requests, ensures timely repairs according to the urgency of the flag condition and routinely communicate with relevant DOT units and contractors to follow up on the status of repair requests and complete repairs as per NYS DOT Bridge Inspection Manual guidelines and the NYSDOT OSS Inventory and Inspection manual. Supervise and manage the coordination of repair request work with external units, agency divisions, and governm",
-      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=812053",
-      "low": 104720.0,
-      "high": 141970.0,
-      "period": "Annual",
-      "currency": "USD",
-      "skills": [
-        "autocad",
-        "bridge construction",
-        "bridge design",
-        "bridge inspections",
-        "bridge maintenance",
-        "civil engineering",
-        "structural analysis"
-      ]
-    },
-    "809356": {
-      "id": "809356",
-      "title": "Assistant Civil Engineer -Technical Reviewer",
-      "employer": "DEPT OF ENVIRONMENT PROTECTION",
-      "date": "2026-11-20",
-      "location": "59-17 Junction Blvd Corona Ny",
-      "text": "At least one (1) year of full-time civil engineering experience in building systems, Construction Plans review, asbestos abatement and/ or hazardous materials remediation. Knowledge of building assessment for asbestos, remediation design and asbestos project monitoring regulations in NYC. Strong oral and written communication skills and the ability to convey technical information to the public in a professional and understandable manner. Knowledge of NYCDEP, NYCDOB, NYCDOS, NYSDOL and Federal asbestos /environmental regulations. Ability to review design and construction plan drawings. Ability to climb stairs and ladders and engage in extensive walking at facilities being inspected including those under construction and renovation while following all mandated safety procedures. Thorough working knowledge of Microsoft Office Suite and Outlook.  At the time of appointment to certain positions, candidates may be required to possess a Motor Vehicle Driver License valid in the State of New York. If required, employees must maintain this license for the duration of employment. The NYC Department of Environmental Protection (DEP) enriches the environment and protects public health for all New Yorkers by providing 1.1 billion gallons of high-quality drinking water, managing wastewater and stormwater, and reducing air, noise, and hazardous materials pollution. The Bureau of Environmental Compliance s (BEC) mission is the enforcement of environmental laws and regulations which affect the health and safety of the public and environment. Specifically, the bureau enforces the City s asbestos regulations as well as the Air and Noise Codes.   The Bureau is comprised of the Division of Air & Noise Policy & Enforcement, Air Permitting & Enforcement, and Asbestos Control Program (ACP). The Bureau of Environmental Compliance is seeking seven (7) Assistant Civil Engineers to perform the function of Technical Reviewer in the ACP Technical Review Unit. The Technical Reviewer will perform reviews of applicant submissions for asbestos removal and perform related inspections, as necessary. These reviews will help address the significant increase in Affordable Housing, office conversions and Accessory Dwelling Unit applications that are expected and further compliance with Mayoral Executive Order No. 5, SPEED initiative (Executive Order 05 - NYC Mayor's Office) which directs agencies to streamline processes that accelerate housing production. Mayor Mamdani set a goal of constructing \"200,000 new affordable units in the next decade.   Under the direction of the TRU Dir",
-      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=809356",
-      "low": 66330.0,
-      "high": 76279.0,
-      "period": "Annual",
-      "currency": "USD",
-      "skills": [
-        "asbestos abatement",
-        "asbestos project monitoring regulations",
-        "building assessment for asbestos",
-        "building systems",
-        "civil engineering",
-        "construction plans review",
-        "hazardous materials remediation",
-        "remediation design"
-      ]
-    },
-    "807127": {
-      "id": "807127",
-      "title": "Assistant Civil Engineer",
-      "employer": "DEPARTMENT OF TRANSPORTATION",
+    "5969568911": {
+      "id": "5969568911",
+      "title": "Data Analyst",
+      "employer": "Eurofins GSC IT DC",
       "date": "2026-11-18",
-      "location": "34-02 Queens Boulevard Long Is",
-      "text": "•\tDetail oriented, accurate, and able to demonstrate excellent verbal and strong written communication skills. •\tAbility to work effectively with others and collaborate in a team environment. •\tProficiency in AutoCAD and strong computer skills, including Microsoft Word, Excel, and PowerPoint.   •\tFamiliarity with lighting design software such as Visual Professional, AGi32, and photometric analysis tools.   •\tKnowledge of Illuminating Engineering Society of North America (IESNA) recommendations, NEC, NESC, AASHTO, and FHWA standards.   •\tAbility to read and interpret contract specifications and other technical documents. Some assignments may require a driver's license. Preference will be given to candidates who possess a driver's license valid in the state of New York. This license must be maintained throughout the duration of the appointment in this position In order to be considered for this position, the candidate must be serving permanently in the title of Assistant Civil Engineer or must have filed for the  Open Competitive Assistant Civil Engineer Exam #7006 or be eligible under the 55a program.  The Division of Traffic Operations’ Signals, Street Lighting, Engineering, and Design Unit is seeking motivated candidates to perform responsible work in civil engineering. Candidates will conduct research, investigations, studies, and examinations related to the engineering functions and activities of the agency. Responsibilities include preparing designs and plans using AutoCAD; evaluating contract documents, specifications, working drawings, and other technical materials; and developing estimates of quantities. Candidates will conduct field visits, complete lighting survey projects, and respond to lighting improvement requests to ensure compliance with City standards, IESNA guidelines, and national electrical codes. Successful candidates will coordinate with design consultants and review submitted plans for the development or modification of new and existing signalized intersections and street lighting installations. Additional duties include coordinating electrical service, relocations, and other utility related requests.  Candidates will advise and make recommendations to City and State agencies regarding traffic signal and street lighting projects. They will review and approve shop drawings and catalogue cuts for construction,",
-      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=807127",
-      "low": 66330.0,
-      "high": 99528.0,
+      "location": "Bangalore, Karnataka",
+      "text": "Job Description About Eurofins IT Solutions India Pvt Ltd Eurofins IT Solutions India Pvt Ltd (A CMMI Level 3 Company) is a 100% full owned subsidiary of Eurofins. This young captive centre located in Bangalore was established in 2012 to be the largest IT Solutions group within Eurofins to cater to all the internal IT business needs. The primary focus of the IT Solutions group is to develop the next generation LIMS (Lab Information Management System), customer portals, e-commerce solutions, ERP…",
+      "url": "https://www.adzuna.in/details/5969568911?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
       "period": "Annual",
-      "currency": "USD",
+      "currency": "INR",
       "skills": [
-        "agi32",
-        "autocad",
-        "fhwa standards",
-        "iesna guidelines",
-        "nec",
-        "nesc",
-        "photometric analysis tools",
-        "visual professional"
+        "erp",
+        "lims"
       ]
     },
-    "807100": {
-      "id": "807100",
-      "title": "Assistant Civil Engineer",
-      "employer": "DEPARTMENT OF TRANSPORTATION",
-      "date": "2026-11-16",
-      "location": "34-02 Queens Boulevard Long Is",
-      "text": "•\tDetail oriented, accurate, and able to demonstrate excellent verbal and strong written communication skills. •\tAbility to work effectively with others and collaborate in a team environment. •\tProficiency in AutoCAD and strong computer skills, including Microsoft Word, Excel, and PowerPoint.   •\tFamiliarity with lighting design software such as Visual Professional, AGi32, and photometric analysis tools.   •\tKnowledge of Illuminating Engineering Society of North America (IESNA) recommendations, NEC, NESC, AASHTO, and FHWA standards.   •\tAbility to read and interpret contract specifications and other technical documents.  Some assignments may require a driver's license. Preference will be given to candidate who possess a driver's license valid in the state of New York with no restrictions. This license must be maintained throughout the duration of the appointment in this position In order to be considered for this position candidate must be serving permanently in the title of Assistant Civil Engineer,  or must be reachable on the  Open Competitive Assistant Civil Engineer civil service list, Exam #7006.  The Division of Traffic Operations’ Signals, Street Lighting, Engineering, and Design Unit is seeking motivated candidates to perform responsible work in civil engineering. Candidates will conduct research, investigations, studies, and examinations related to the engineering functions and activities of the agency. Responsibilities include preparing designs and plans using AutoCAD; evaluating contract documents, specifications, working drawings, and other technical materials; and developing estimates of quantities. Candidates will conduct field visits, complete lighting survey projects, and respond to lighting improvement requests to ensure compliance with City standards, IESNA guidelines, and national electrical codes. Successful candidates will coordinate with design consultants and review submitted plans for the development or modification of new and existing signalized intersections and street lighting installations. Additional duties include coordinating electrical service, relocations, and other utility related requests. Candidates will advise and make recommendations to City and State agencies regarding traffic signal and street lighting projects. They will review and approve shop drawings and catalogue cuts for construction, and maintain record",
-      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=807100",
-      "low": 66330.0,
-      "high": 99528.0,
+    "5983734064": {
+      "id": "5983734064",
+      "title": "Data Analyst",
+      "employer": "Smiths Detection",
+      "date": "2026-12-01",
+      "location": "Bangalore, Karnataka",
+      "text": "Job Description Duties: Power BI Development Develop interactive, user-friendly dashboards and reports in Power BI Build effective data models using DAX and Power Query Maintain version control and documentation of dashboards Maintain / Troubleshoot existing Power BI reports/dashboards and making necessary arrangements for data refresh as per required frequencies. SQL & Data Handling Write and optimize SQL queries for data extraction, transformation, and validation Perform data validation and q…",
+      "url": "https://www.adzuna.in/details/5983734064?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
       "period": "Annual",
-      "currency": "USD",
+      "currency": "INR",
       "skills": [
-        "agi32",
-        "autocad",
-        "fhwa standards",
-        "iesna guidelines",
-        "nec",
-        "nesc",
-        "photometric analysis tools",
-        "visual professional"
+        "dax",
+        "power bi",
+        "power query",
+        "sql"
       ]
     },
-    "780091": {
-      "id": "780091",
-      "title": "Civil Engineer",
-      "employer": "DEPT OF ENVIRONMENT PROTECTION",
+    "5989783492": {
+      "id": "5989783492",
+      "title": "Data Analyst",
+      "employer": "India’s first online school",
+      "date": "2026-12-04",
+      "location": "Bangalore, Karnataka",
+      "text": "Job Title: Data Analyst Location: Onsite - Bengaluru, Karnataka Employment Type: Full-Time Experience: 2-4 years in a data analyst role About Us 21K School is an India-born, globally oriented online school delivering personalised and technology-enabled education to 7,500 students across 70 countries. We believe quality education should not be constrained by geography. Our model brings together academic excellence, innovative technology, and strong parent engagement to create a flexible, learner…",
+      "url": "https://www.adzuna.in/details/5989783492?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": []
+    },
+    "5987239980": {
+      "id": "5987239980",
+      "title": "Data Analyst",
+      "employer": "ascendion",
+      "date": "2026-12-03",
+      "location": "Bangalore, Karnataka",
+      "text": "About Ascendion Ascendion is a leader in AI-Native platform driven software engineering company that underwrites outcomes, helping businesses innovate faster, smarter, and with greater impact. We partner with Global 2000 clients across North America, UK, Europe, and APAC to solve complex challenges in data, experience design, software product engineering, and workforce transformation. Powered by expert engineers, thousands of AI agents, and our Engineering to the Power of AI™ (EngineeringAI) me…",
+      "url": "https://www.adzuna.in/details/5987239980?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": []
+    },
+    "5972370915": {
+      "id": "5972370915",
+      "title": "Data Analyst",
+      "employer": "Gururo",
+      "date": "2026-11-20",
+      "location": "Bangalore, Karnataka",
+      "text": "Job Responsibilities: Determining organizational goals. Mining data from different sources. Managing master data by creating, updating, cleaning, and trimming data. Grant technical expertise on cleaning, trimming, and storage of data. Analyze and interpret results. Identify trends, correlations, and patterns in complicated data. Present findings and concise data reports which include management of data sources, security, and metadata. Design relational databases and data systems. Work with high…",
+      "url": "https://www.adzuna.in/details/5972370915?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": []
+    },
+    "5982300432": {
+      "id": "5982300432",
+      "title": "Data Analyst",
+      "employer": "IBM",
+      "date": "2026-11-29",
+      "location": "Bangalore, Karnataka",
+      "text": "Introduction Retail Media Data Operations Analyst: The Retail Media Data Operations Analyst is responsible for transforming fragmented reporting from retail media networks, third-party media partners, retailers, and measurement providers into standardized, validated, analysis-ready datasets. This role serves as the operational bridge between media activation, partner reporting, Business Intelligence, and client analytics. The analyst will manage the data preparation lifecycle from reporting int…",
+      "url": "https://www.adzuna.in/details/5982300432?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": []
+    },
+    "5963066900": {
+      "id": "5963066900",
+      "title": "Data Analyst",
+      "employer": "CertifyOS",
+      "date": "2026-11-12",
+      "location": "Bangalore, Karnataka",
+      "text": "About CertifyOS CertifyOS is building the data infrastructure that powers modern healthcare. Today, healthcare organizations rely on fragmented and outdated provider data. This creates unnecessary administrative work, regulatory risk, and higher costs across the system. We’re solving that problem. Our API-first platform automates provider licensing, enrollment, credentialing, and network monitoring by connecting directly to hundreds of primary data sources. We help healthcare organizations main…",
+      "url": "https://www.adzuna.in/details/5963066900?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "api"
+      ]
+    },
+    "5982438950": {
+      "id": "5982438950",
+      "title": "Data Analyst",
+      "employer": "IBM",
+      "date": "2026-11-29",
+      "location": "Bangalore, Karnataka",
+      "text": "Introduction Retail Media Data Operations Analyst: The Retail Media Data Operations Analyst is responsible for transforming fragmented reporting from retail media networks, third-party media partners, retailers, and measurement providers into standardized, validated, analysis-ready datasets. This role serves as the operational bridge between media activation, partner reporting, Business Intelligence, and client analytics. The analyst will manage the data preparation lifecycle from reporting int…",
+      "url": "https://www.adzuna.in/details/5982438950?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": []
+    },
+    "5964774530": {
+      "id": "5964774530",
+      "title": "Data Analyst",
+      "employer": "Fam",
       "date": "2026-11-13",
-      "location": "96-05 Horace Harding Expway",
-      "text": "•Experience using Microsoft Office, specifically Excel •Ability to handle multiple priorities and projects simultaneously •Excellent communication skills both written and oral •A Motor Vehicle Driver License valid in the State of New York is required. The NYC Department of Environmental Protection (DEP) enriches the environment and protects public health for all New Yorkers by providing 1.1 billion gallons of high-quality drinking water, managing wastewater and stormwater, and reducing air, noise, and hazardous materials pollution. DEP is the largest combined municipal water and wastewater utility in the country, with nearly 6,000 employees. DEP's water supply system is comprised of 19 reservoirs and 3 controlled lakes throughout the system’s 2,000 square mile watershed that extends 125 miles north and west of the City.  The selected candidate will be working as a Civil Engineer for DEP’s Bureau of Water and Sewer Operations (BWSO) within the Division of Engineering, Connections, and Permitting's Drilling Unit. Drilling Unit evaluates civil engineering plans with a potential impact on the New York City water supply including critical infrastructure and sewer systems. The selected candidate will be responsible for supervising and reviewing, analyzing, and approving extremely complex designs of the proposed geothermal and excavation plans to ensure compliance with DEP rules and standards and engineering practices. The Plan Review group ensures that a network of city infrastructure vital to the continued operation is protected and that service interruption is minimized. The review of these submittals is necessary to determine the impact on NYC water and sewer facilities, as well to ensure the proposed facilities will not have",
-      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=780091",
-      "low": 93614.0,
-      "high": 107656.0,
+      "location": "Bangalore, Karnataka",
+      "text": "About Fam (previously FamPay) Fam is India’s first payments app for everyone above 11. FamApp helps make online and offline payments through UPI and FamCard. We are on a mission to raise a new, financially aware generation, and drive 250 million young users in India to kickstart their financial journey super early in their life. We’re reimagining how the next generation experiences fintech—going beyond payments to build a lifestyle brand that blends money, identity, and everyday experiences int…",
+      "url": "https://www.adzuna.in/details/5964774530?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
       "period": "Annual",
-      "currency": "USD",
+      "currency": "INR",
       "skills": [
-        "civil engineering",
-        "dep rules and standards",
-        "excel",
-        "geothermal and excavation plans",
-        "motor vehicle driver license",
-        "sewer systems",
-        "water supply"
+        "upi"
       ]
+    },
+    "6000805227": {
+      "id": "6000805227",
+      "title": "Data Analyst",
+      "employer": "Kyndryl",
+      "date": "2026-12-12",
+      "location": "Bangalore, Karnataka",
+      "text": "Your role We are looking for a Data Analyst with expertise in Risk Analytics, Credit Risk, Data Analytics, and Automation. The role involves analyzing large datasets, developing risk controls, supporting regulatory reporting, automating workflows, and generating actionable insights using SQL, PL/SQL, Python, SAS, PySpark, and cloud-based data platforms. What will you do * Participate in functional requirements analysis and provide precise knowledge on data modeling. * Explore data sources, comp…",
+      "url": "https://www.adzuna.in/details/6000805227?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "pl/sql",
+        "pyspark",
+        "python",
+        "sas",
+        "sql"
+      ]
+    },
+    "5972408749": {
+      "id": "5972408749",
+      "title": "Data Analyst",
+      "employer": "Aditi Tech Consulting Private Limited",
+      "date": "2026-11-20",
+      "location": "Bangalore, Karnataka",
+      "text": "Summary: This position involves the identification, validation, and migration of Data Quality (DQ) rules from SAP to Databricks. The role requires a strong understanding of SAP data structures and Databricks platforms to ensure data quality and integrity throughout the migration process. Job Responsibilities: Data Discovery: Identify SAP tables and fields used for existing DQ rules and reports, and locate the corresponding data in Databricks. Data Validation: Validate data across all layers (br…",
+      "url": "https://www.adzuna.in/details/5972408749?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "databricks",
+        "sap"
+      ]
+    },
+    "5979238099": {
+      "id": "5979238099",
+      "title": "Data Analyst",
+      "employer": "Zimmer Biomet",
+      "date": "2026-11-26",
+      "location": "Bangalore, Karnataka",
+      "text": "At Zimmer Biomet, we believe in pushing the boundaries of innovation and driving our mission forward. As a global medical technology leader for nearly 100 years, a patient's mobility is enhanced by a Zimmer Biomet product or technology every 8 seconds. As a Zimmer Biomet team member, you will share in our commitment to providing mobility and renewed life to people around the world. To support our talent team, we focus on development opportunities, robust employee resource groups (ERGs), a flexi…",
+      "url": "https://www.adzuna.in/details/5979238099?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": []
+    },
+    "5995666089": {
+      "id": "5995666089",
+      "title": "Data Analyst",
+      "employer": "Danaher Corporation",
+      "date": "2026-12-09",
+      "location": "Bangalore, Karnataka",
+      "text": "Bring more to life. Are you ready to accelerate your potential and make a real difference within life sciences, diagnostics and biotechnology? At Cytiva, one of Danaher's (https://danaher.com/our-businesses) 15 operating companies, our work saves lives-and we're all united by a shared commitment to innovate for tangible impact. You'll thrive in a culture of belonging where you and your unique viewpoint matter. And by harnessing Danaher's system of continuous improvement, you help turn ideas int…",
+      "url": "https://www.adzuna.in/details/5995666089?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": []
+    },
+    "6000804540": {
+      "id": "6000804540",
+      "title": "Data Analyst",
+      "employer": "Insight Global",
+      "date": "2026-12-12",
+      "location": "Bangalore, Karnataka",
+      "text": "Job Description Skills and Requirements We are a company committed to creating diverse and inclusive environments where people can bring their full, authentic selves to work every day. We are an equal employment opportunity/affirmative action employer that believes everyone matters. Qualified candidates will receive consideration for employment without regard to race, color, ethnicity, religion, sex (including pregnancy), sexual orientation, gender identity and expression, marital status, natio…",
+      "url": "https://www.adzuna.in/details/6000804540?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": []
+    },
+    "5996767200": {
+      "id": "5996767200",
+      "title": "Senior Data Analyst",
+      "employer": "Smiths Detection",
+      "date": "2026-12-10",
+      "location": "Bangalore, Karnataka",
+      "text": "Job Description Job Purpose: The Senior Data Analyst is responsible for transforming complex data into actionable business insights, developing scalable reporting solutions, ensuring data quality, and partnering with stakeholders to drive data-driven decision-making. The role requires expertise in SQL, Power BI, data modelling,analytics, and data engineering concepts. Duties: Power BI & Reporting Design, develop, and maintain enterprise-scale Power BI dashboards and reporting solutions. Develop…",
+      "url": "https://www.adzuna.in/details/5996767200?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "power bi",
+        "sql"
+      ]
+    },
+    "5987233012": {
+      "id": "5987233012",
+      "title": "Sr. Data Analyst",
+      "employer": "Time Hack Consulting",
+      "date": "2026-12-03",
+      "location": "Bangalore, Karnataka",
+      "text": "Key responsibilities • Own the Expected Credit Loss (ECL) computation and reporting process under Ind AS 109 including staging, PD, LGD and EAD inputs, and monthly / quarterly provisioning numbers. • Prepare ECL and portfolio reports for Finance, Risk, Auditors and Management; support statutory audits and regulatory reviews with clear documentation. • Track portfolio health across products – vintage curves, roll rates, delinquency buckets, collections efficiency and early warning signals. • Bui…",
+      "url": "https://www.adzuna.in/details/5987233012?utm_medium=api&utm_source=44e17ad0",
+      "low": 1200000.0,
+      "high": 2000000.0,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": []
+    },
+    "5988869393": {
+      "id": "5988869393",
+      "title": "Senior Data Analyst",
+      "employer": "Eurofins GSC IT DC",
+      "date": "2026-12-04",
+      "location": "Bangalore, Karnataka",
+      "text": "Job Description Data, Analytics, AI & Digital Solutions Specialist Experience: 7–10 Years Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and Intelligent Automation Role Overview We are looking for a technology-driven professional with strong expertise in Data Analytics, Artificial Intelligence and Digital Solutions to support business functions and leadership in developing data-driven solutions, intelligent applications and actionable business insights. The i…",
+      "url": "https://www.adzuna.in/details/5988869393?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": []
+    },
+    "5996252513": {
+      "id": "5996252513",
+      "title": "Data Analyst II",
+      "employer": "MiQ",
+      "date": "2026-12-09",
+      "location": "Bangalore, Karnataka",
+      "text": "Job Description Role: Data Analyst II - PDS Location: Bengaluru What you’ll do We’re MiQ, a global programmatic media partner for marketers and agencies. Our people are at the heart of everything we do, so you will be too. No matter the role or the location, we’re all united in the vision to lead the programmatic industry and make it better. As a Data Analyst II in our data science department, you’ll have the chance to: ● Be a part of execution of Data science projects and a key player in promo…",
+      "url": "https://www.adzuna.in/details/5996252513?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": []
+    },
+    "5997996462": {
+      "id": "5997996462",
+      "title": "Senior Data Analyst",
+      "employer": "Scripbox",
+      "date": "2026-12-10",
+      "location": "Richmond Town, Bangalore",
+      "text": "Senior Data Analyst Job Title: Senior Data Analyst Experience Required: 5 to 8 years Location: Bangalore Job Type: Full-time We are seeking a highly skilled and detail-oriented Senior Data Analyst with 5-8 years of experience to join our team in Bangalore. This full-time role is crucial for our data-driven decision-making processes, where you will be instrumental in developing data pipelines, building insightful dashboards, and delivering actionable insights. You will also contribute to the dev…",
+      "url": "https://www.adzuna.in/details/5997996462?utm_medium=api&utm_source=44e17ad0",
+      "low": 1100000.0,
+      "high": 1800000.0,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": []
+    },
+    "5991319463": {
+      "id": "5991319463",
+      "title": "Data Analyst- Finance",
+      "employer": "Paytm",
+      "date": "2026-12-05",
+      "location": "Bangalore, Karnataka",
+      "text": "About Paytm Paytm is India's leading mobile payments and financial services distribution company. As a pioneer of the mobile QR payments revolution in India, Paytm builds technologies that help small businesses with payments and commerce. Our mission is to serve half a billion Indians and bring them into the mainstream economy through technology. About the Role We are looking for a Data Analyst with prior experience in a Finance team to analyze financial data, track payments performance, and au…",
+      "url": "https://www.adzuna.in/details/5991319463?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "qr"
+      ]
+    },
+    "5986177203": {
+      "id": "5986177203",
+      "title": "(Senior) Data Analyst",
+      "employer": "Euromonitor",
+      "date": "2026-12-02",
+      "location": "Bangalore, Karnataka",
+      "text": "About Euromonitor Euromonitor International leads the world in data analytics and research into markets, industries, economies and consumers. We provide truly global insight and data on thousands of products and services; we are the first destination for organisations seeking growth. With our guidance, our clients can make bold, strategic decisions with confidence. Overview of the role The Analytics team is currently looking for a data analyst and programmer to work on improving Analytics proce…",
+      "url": "https://www.adzuna.in/details/5986177203?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "data analytics",
+        "research"
+      ]
+    },
+    "5994548741": {
+      "id": "5994548741",
+      "title": "Senior Data Analyst",
+      "employer": "7-Eleven Global Solution Center – India",
+      "date": "2026-12-08",
+      "location": "Bangalore, Karnataka",
+      "text": "Role Description Why Join 7-Eleven Global Solution Center? When you join us, you'll embrace ownership as teams within specific product areas take responsibility for end-to-end solution delivery, supporting local teams and integrating new digital assets. Challenge yourself by contributing to products deployed across our extensive network of convenience stores, processing over a billion transactions annually. Build solutions for scale, addressing the diverse needs of our 84,000 stores in 19 count…",
+      "url": "https://www.adzuna.in/details/5994548741?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "solution delivery"
+      ]
+    },
+    "5973111570": {
+      "id": "5973111570",
+      "title": "AI Data Analyst",
+      "employer": "Rockwell Automation",
+      "date": "2026-11-20",
+      "location": "Bangalore, Karnataka",
+      "text": "Rockwell Automation is a global technology leader focused on helping the world’s manufacturers be more productive, sustainable, and agile. With more than 28,000 employees who make the world better every day, we know we have something special. Behind our customers - amazing companies that help feed the world, provide life-saving medicine on a global scale, and focus on clean water and green mobility - our people are energized problem solvers that take pride in how the work we do changes the worl…",
+      "url": "https://www.adzuna.in/details/5973111570?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": []
+    },
+    "5990723811": {
+      "id": "5990723811",
+      "title": "Senior Data Analyst",
+      "employer": "Epsilon",
+      "date": "2026-12-05",
+      "location": "Ramakrishna Hegde Nagar, Bangalore",
+      "text": "Overview About Business Unit: The Automotive Practice at Epsilon is a rapidly growing team, driving growth for major players in the automotive industry - from Original Equipment Manufacturers (OEMs) to dealerships across North America. Part of a 1,600-member multinational team, the practice provides the automotive world's largest service reminder platform, alongside agency services and digital media solutions. A leader in the automotive space, the team supports over 50% of auto dealerships in N…",
+      "url": "https://www.adzuna.in/details/5990723811?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "digital media solutions"
+      ]
+    },
+    "5987462482": {
+      "id": "5987462482",
+      "title": "Senior Data Analyst",
+      "employer": "Target",
+      "date": "2026-12-03",
+      "location": "Bangalore, Karnataka",
+      "text": "About us Target is an iconic brand, a Fortune 50 company and one of America's leading retailers. Fueling the continued success of one of the world's most beloved and recognized brands is a distinctly capable, creative, and innovative Marketing organization. Target Marketing is known for inspiring and surprising guests, and for connecting them to the products and experiences they expect and deserve. We bring together deep guest understanding, brand stewardship, and data-led decision-making to de…",
+      "url": "https://www.adzuna.in/details/5987462482?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "data-led decision-making"
+      ]
+    },
+    "5964494066": {
+      "id": "5964494066",
+      "title": "Clinical Data Analyst",
+      "employer": "HyrHub",
+      "date": "2026-11-13",
+      "location": "Bangalore, Karnataka",
+      "text": "Required Qualifications & Skills • Bachelor's or Master's degree in Life Sciences, Pharmacy, Biotechnology, Clinical Research, Statistics, Data Science, Computer Science, Engineering, Business or a related field. • 5–8 years of experience in Clinical Data Analysis, Clinical/R&D Analytics, Data Analysis, Business Analysis, or related roles. • Proven experience working with Biopharma / Pharmaceutical / Life Sciences clients. • Strong understanding of Clinical/R&D processes, systems, and data. • E…",
+      "url": "https://www.adzuna.in/details/5964494066?utm_medium=api&utm_source=44e17ad0",
+      "low": 700000.0,
+      "high": 1500000.0,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "business analysis",
+        "clinical data analysis",
+        "clinical/r&d analytics",
+        "data analysis",
+        "data science",
+        "statistics"
+      ]
+    },
+    "5983333533": {
+      "id": "5983333533",
+      "title": "DATA ANALYST L3",
+      "employer": "Wipro",
+      "date": "2026-11-30",
+      "location": "Bangalore, Karnataka",
+      "text": "Job description: Job Description Role Purpose The purpose of this role is to interpret data and turn into information (reports, dashboards, interactive visualizations etc) which can offer ways to improve a business, thus affecting business decisions. ͏ Do 1. Managing the technical scope of the project in line with the requirements at all stages a. Gather information from various sources (data warehouses, database, data integration and modelling) and interpret patterns and trends b. Develop reco…",
+      "url": "https://www.adzuna.in/details/5983333533?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "data integration",
+        "data warehouses",
+        "database",
+        "modelling"
+      ]
+    },
+    "6000805333": {
+      "id": "6000805333",
+      "title": "Clinical Data Analyst II",
+      "employer": "Labcorp",
+      "date": "2026-12-12",
+      "location": "Bangalore, Karnataka",
+      "text": "Labcorp is seeking a Clinical Data Analyst II to join our team at Yeshwantpur in Bengaluru, Karnataka Work Schedule Rotational Shift PM: 02:00 PM - 11:00 PM Night: 06:00PM - 03:00 AM The Clinical Data Analyst II is responsible for managing the end-to-end resolution of data discrepancies between clients (Sponsors, CROs, and Investigators) and Labcorp databases. This role partners closely with clients to understand their data management needs, develop and implement study-specific data cleaning st…",
+      "url": "https://www.adzuna.in/details/6000805333?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "data cleaning",
+        "data management"
+      ]
+    },
+    "5975254354": {
+      "id": "5975254354",
+      "title": "Blockchain Reference Data Analyst",
+      "employer": "Lukka",
+      "date": "2026-11-22",
+      "location": "Bangalore, Karnataka",
+      "text": "Why This Role? At Lukka, accurate and comprehensive data is fundamental to making the digital asset ecosystem more transparent, reliable and accountable. As a Blockchain Reference Data Analyst, you will help build and maintain the structured reference data that enables Lukka's products to identify, classify, connect and interpret blockchain networks, digital assets, tokens, protocols and entities. You will combine blockchain research, data analysis, Data Science and automation to transform info…",
+      "url": "https://www.adzuna.in/details/5975254354?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "automation",
+        "blockchain research",
+        "data analysis",
+        "data science"
+      ]
+    },
+    "5963084588": {
+      "id": "5963084588",
+      "title": "Senior Clinical Data Analyst",
+      "employer": "HyrHub",
+      "date": "2026-11-12",
+      "location": "Bangalore, Karnataka",
+      "text": "Required Qualifications & Skills: Bachelor's or Master's degree in Life Sciences, Pharmacy, Biotechnology, Clinical Research, Statistics, Data Science, Computer Science, Engineering, Business or a related field. 5–8 years of experience in Clinical Data Analysis, Clinical/R&D Analytics, Data Analysis, Business Analysis, or related roles. Proven experience working with Biopharma / Pharmaceutical / Life Sciences clients . Strong understanding of Clinical/R&D processes, systems, and data . Experien…",
+      "url": "https://www.adzuna.in/details/5963084588?utm_medium=api&utm_source=44e17ad0",
+      "low": 700000.0,
+      "high": 1500000.0,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "business analysis",
+        "clinical data analysis",
+        "clinical/r&d analytics",
+        "data analysis",
+        "data science",
+        "statistics"
+      ]
+    },
+    "5964782207": {
+      "id": "5964782207",
+      "title": "Finance and Strategy Data Analyst",
+      "employer": "Stripe",
+      "date": "2026-11-13",
+      "location": "Bangalore, Karnataka",
+      "text": "Who we are About Stripe Stripe is a financial infrastructure platform for businesses. Millions of companies—from the world’s largest enterprises to the most ambitious startups—use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented opportunity to put the global economy within everyone’s reach while doing the most important …",
+      "url": "https://www.adzuna.in/details/5964782207?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "financial infrastructure"
+      ]
+    },
+    "5963463980": {
+      "id": "5963463980",
+      "title": "Data Analyst -Technical Lead",
+      "employer": "RGBSI",
+      "date": "2026-11-12",
+      "location": "Bangalore, Karnataka",
+      "text": "RGBSI, a multinational corporation with its headquarters in Bangalore, India, has a global presence with branches in the USA, Canada, and Germany. We provide comprehensive services in various industries, including Engineering, Quality, Workforce Management, Compliance, and Software, collaborating with esteemed companies worldwide. We offer attractive and competitive compensation and benefits packages, including health insurance, paid time off, holidays, and more. If you take pride in your work …",
+      "url": "https://www.adzuna.in/details/5963463980?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "compliance",
+        "engineering",
+        "software"
+      ]
+    },
+    "5988869388": {
+      "id": "5988869388",
+      "title": "BI/Data Analyst - Power Platform",
+      "employer": "Eurofins GSC IT DC",
+      "date": "2026-12-04",
+      "location": "Bangalore, Karnataka",
+      "text": "Job Description Data, Analytics, AI & Digital Solutions Specialist Experience: 7–10 Years Core Expertise: Data Analytics, Business Intelligence, AI, Application Development and Intelligent Automation Role Overview We are looking for a technology-driven professional with strong expertise in Data Analytics, Artificial Intelligence and Digital Solutions to support business functions and leadership in developing data-driven solutions, intelligent applications and actionable business insights. The i…",
+      "url": "https://www.adzuna.in/details/5988869388?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "application development",
+        "artificial intelligence",
+        "business intelligence",
+        "data analytics",
+        "intelligent automation"
+      ]
+    },
+    "5993508417": {
+      "id": "5993508417",
+      "title": "Data Analyst-IDI-CSR COE",
+      "employer": "Sattva Consulting",
+      "date": "2026-12-07",
+      "location": "Bangalore, Karnataka",
+      "text": "Position: Data Analyst - IDI Location: Bengaluru About Sattva We Partner to deliver social impact at scale Sattva Consulting is a global impact consulting firm from India. Since 2009 we have been engaging with communities, business and government to achieve societal impact at scale. We believe that Civil society, Business and Government all have a critical role to play in building an equitable and sustainable world, and we actively partner with all stakeholders to enable impact through our advi…",
+      "url": "https://www.adzuna.in/details/5993508417?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "consulting",
+        "social impact"
+      ]
+    },
+    "5967974292": {
+      "id": "5967974292",
+      "title": "Business Analyst Data Analyst JobID JC0015828",
+      "employer": "WLEN WorldJobs LLP",
+      "date": "2026-11-16",
+      "location": "Bangalore, Karnataka",
+      "text": "Job location : Bangalore Job Type: Full-Time Job Description: We are looking for a Technical Business Analyst with experience in Azure cloud technologies. In this role, you will play a pivotal role in shaping our digital transformation initiatives, ensuring that our operations leverage the full potential of Azure cloud services. You will collaborate with various stakeholders to analyze, define, and execute strategic projects aimed at enhancing our services and achieving operational excellence. …",
+      "url": "https://www.adzuna.in/details/5967974292?utm_medium=api&utm_source=44e17ad0",
+      "low": 600000.0,
+      "high": 600000.0,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "azure",
+        "cloud technologies",
+        "digital transformation"
+      ]
+    },
+    "5993596793": {
+      "id": "5993596793",
+      "title": "Data Operation Analyst",
+      "employer": "Acme Services Private Limited",
+      "date": "2026-12-08",
+      "location": "Richmond Town, Bangalore",
+      "text": "Job Description: Develop, maintain, and monitor data pipelines using Python and SQL. Perform ETL/ELT operations, including data extraction, transformation, and loading. Integrate data from multiple sources into databases and cloud platforms. Perform data cleansing, validation, and quality checks. Write and optimize SQL queries for efficient data processing. Monitor data workflows, identify failures, and troubleshoot pipeline issues. Automate repetitive data processing tasks using Python scripts…",
+      "url": "https://www.adzuna.in/details/5993596793?utm_medium=api&utm_source=44e17ad0",
+      "low": 1900000.0,
+      "high": 2000000.0,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "data cleansing",
+        "elt",
+        "etl",
+        "python",
+        "sql"
+      ]
+    },
+    "5972595057": {
+      "id": "5972595057",
+      "title": "Data Analyst and Auditor Support - Environment Health and Safety",
+      "employer": "3M",
+      "date": "2026-11-20",
+      "location": "Bangalore, Karnataka",
+      "text": "On-site IN, BANGALORE Full time R01173875 3M has a long-standing reputation as a company committed to innovation. We provide the freedom to explore and encourage curiosity and creativity. We gain new insight from diverse thinking, and take risks on new ideas. Here, you can apply your talent in bold ways that matter. Job Description: Data Analyst and Auditor Support - Environment Health and Safety Collaborate with Innovative 3Mers Around the World Choosing where to start and grow your career has…",
+      "url": "https://www.adzuna.in/details/5972595057?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "environment health and safety"
+      ]
+    },
+    "5987835937": {
+      "id": "5987835937",
+      "title": "Data Management Analyst",
+      "employer": "Weekday AI",
+      "date": "2026-12-03",
+      "location": "Bangalore, Karnataka",
+      "text": "This role is for one of Weekday’s clients Min Experience: 5 years Location: Bengaluru, Karnataka, India JobType: full-time This role is part of the Enterprise Data organization and is primarily focused on the overarching governance and architecture of all data across the enterprise. This position leads Bank initiatives that improve enterprise data quality, governance, reporting, and analytics at an advanced level of ability and technical expertise. Drives positive change across the Bank through…",
+      "url": "https://www.adzuna.in/details/5987835937?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "analytics",
+        "data quality",
+        "governance",
+        "reporting"
+      ]
+    },
+    "5986479610": {
+      "id": "5986479610",
+      "title": "Data Visualization - Analyst",
+      "employer": "JPMorganChase",
+      "date": "2026-12-02",
+      "location": "Bangalore, Karnataka",
+      "text": "Description You are a strategic thinker passionate about driving solutions in Data Visualization. You have found the right team. As a Data Visualization Specialist within the Business Management Analytics and Reporting team in Commercial Banking, you will own the full lifecycle of visualization and conversational analytics products from problem framing and data modeling to experience design, deployment, and adoption. You will partner closely with Sales, Finance, Product, Data Engineering, and p…",
+      "url": "https://www.adzuna.in/details/5986479610?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "conversational analytics",
+        "data engineering",
+        "data modeling",
+        "data visualization",
+        "experience design"
+      ]
+    },
+    "5989786317": {
+      "id": "5989786317",
+      "title": "Data Management Analyst",
+      "employer": "Weekday",
+      "date": "2026-12-04",
+      "location": "Bangalore, Karnataka",
+      "text": "This role is for one of our clients Seniority level: Mid-Senior Level Min Experience: 5 years Location: Bengaluru, Karnataka, India JobType: full-time ₹12,00,000 - ₹18,00,000 a year This role is part of the Enterprise Data organization and is primarily focused on the overarching governance and architecture of all data across the enterprise. This position leads Bank initiatives that improve enterprise data quality, governance, reporting, and analytics at an advanced level of ability and technica…",
+      "url": "https://www.adzuna.in/details/5989786317?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "analytics",
+        "data quality",
+        "enterprise data",
+        "governance",
+        "reporting"
+      ]
+    },
+    "5993356835": {
+      "id": "5993356835",
+      "title": "Senior Data Analyst, Ingredients (6 Months Fixed Contract)",
+      "employer": "Euromonitor",
+      "date": "2026-12-07",
+      "location": "Bangalore, Karnataka",
+      "text": "About Euromonitor Euromonitor International leads the world in data analytics and research into markets, industries, economies and consumers. We provide truly global insight and data on thousands of products and services; we are the first destination for organisations seeking growth. With our guidance, our clients can make bold, strategic decisions with confidence. Overview of the role We are hiring a Senior Data Analyst (6 months contract) to support the build and evolution of Euromonitor’s In…",
+      "url": "https://www.adzuna.in/details/5993356835?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "data analytics",
+        "research"
+      ]
+    },
+    "5996255177": {
+      "id": "5996255177",
+      "title": "Salesforce Data & Reporting Analyst",
+      "employer": "Cushman & Wakefield",
+      "date": "2026-12-09",
+      "location": "Bangalore, Karnataka",
+      "text": "Job Title Salesforce Data & Reporting Analyst Job Description Summary The Salesforce Data & Reporting Lead will operate within the Global Enterprise Delivery & CRM team. This role is responsible for the end-to-end delivery of Salesforce data, reporting, and analytics across the EMEA region, ensuring business and project requirements are met in line with global standards. The role will work closely with the Product Owners, Data & Analytics teams and regional business stakeholders to ensure the o…",
+      "url": "https://www.adzuna.in/details/5996255177?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "analytics",
+        "crm",
+        "reporting",
+        "salesforce"
+      ]
+    },
+    "5988271203": {
+      "id": "5988271203",
+      "title": "Senior Data Governance Analyst",
+      "employer": "Finastra Technology",
+      "date": "2026-12-03",
+      "location": "Bangalore, Karnataka",
+      "text": "Who are we? At Finastra, we’re a global leader in financial services software, dedicated to expanding access to financial services and shaping what’s next for the industry. Our technology powers mission‑critical solutions across Lending, Payments and Universal Banking, supporting over 7,000 customers, including 80% of the world’s top 50 banks, in more than 110 countries. Who we are? At Finastra, we’re a global leader in financial services software, dedicated to expanding access to financial ser…",
+      "url": "https://www.adzuna.in/details/5988271203?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "financial services software",
+        "lending",
+        "payments"
+      ]
+    },
+    "5984919007": {
+      "id": "5984919007",
+      "title": "Product Development Data Analyst and Client Reporting Specialist, Assistant Vice President",
+      "employer": "State Street",
+      "date": "2026-12-01",
+      "location": "Bangalore, Karnataka",
+      "text": "Who we are looking for The Product Development Data Analyst and Client Reporting Specialist will lead the creation of reports for State Street’s Investment Services clients. This includes working closely with data experts in cash, custody data and other product teams to translate complex data into clear, actionable visualizations and reports. The ideal candidate is technically skilled in BI/reporting tools and data warehousing, with a strong capacity to manage stakeholder expectations and deliv…",
+      "url": "https://www.adzuna.in/details/5984919007?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "bi",
+        "custody data",
+        "data warehousing",
+        "reporting"
+      ]
+    },
+    "5985833675": {
+      "id": "5985833675",
+      "title": "Data Science Analyst - Cigna Healthcare",
+      "employer": "The Cigna Group",
+      "date": "2026-12-02",
+      "location": "Bangalore, Karnataka",
+      "text": "Data Science Analyst Job Objective We are seeking a data-driven and analytically minded professional to join the Data Science and AI Engineering team within International Health, Cigna Healthcare. Our team designs and delivers high-impact descriptive, predictive, and emerging AI-enabled analytics to address complex challenges across global and local healthcare markets. This role is primarily aligned to the Provider domain, supporting insights related to healthcare providers such as hospitals, p…",
+      "url": "https://www.adzuna.in/details/5985833675?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "ai engineering",
+        "ai-enabled analytics"
+      ]
+    },
+    "5965395340": {
+      "id": "5965395340",
+      "title": "Sr. Data Research Analyst II",
+      "employer": "RELX INC",
+      "date": "2026-11-14",
+      "location": "Bangalore, Karnataka",
+      "text": "India-Bengaluru (Helios Business Park) Gurgaon Chennai Full time R120501 Senior Data Research Analyst II As a Data Discovery and Enrichment Expert II, you will operate at the intersection of data, AI, and domain knowledge. You will take ownership of complex data initiatives end-to-end, contribute to shaping how the team leverages AI and data science methods, and work closely with product and customer stakeholders to drive meaningful outcomes. This role is for someone with an execution mindset w…",
+      "url": "https://www.adzuna.in/details/5965395340?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "ai",
+        "data discovery",
+        "data science"
+      ]
+    },
+    "5994272064": {
+      "id": "5994272064",
+      "title": "ANALYST DATA & INSIGHTS",
+      "employer": "TE Connectivity",
+      "date": "2026-12-08",
+      "location": "Bangalore, Karnataka",
+      "text": "ANALYST DATA & INSIGHTS Posting Start Date: 12/7/26 At TE, you will unleash your potential working with people from diverse backgrounds and industries to create a safer, sustainable and more connected world. Job Description: Job Overview We are seeking a strategic thinker, analytical storyteller, and trusted advisor to join our Industrial BU. This role is ideal for an analytics professional who combines technical expertise with strong business acumen and can transform complex data into actionab…",
+      "url": "https://www.adzuna.in/details/5994272064?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "analytics",
+        "data"
+      ]
+    },
+    "5996267978": {
+      "id": "5996267978",
+      "title": "Analyst, Data Management",
+      "employer": "BlackRock",
+      "date": "2026-12-09",
+      "location": "Richmond Town, Bangalore",
+      "text": "About this role About Preqin (A BlackRock Company) Preqin, part of BlackRock, is a global leader in alternative assets data and intelligence. Preqin is at the forefront of delivering high-quality data, research, and technology solutions that power better investment decisions. The Company Intelligence (CI) team is central to this mission — transforming fragmented market signals into structured, decision-ready intelligence across companies, deals, and ownership networks. About the role We are hir…",
+      "url": "https://www.adzuna.in/details/5996267978?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "alternative assets data",
+        "intelligence",
+        "technology solutions"
+      ]
+    },
+    "5999171090": {
+      "id": "5999171090",
+      "title": "Analyst, Data Management",
+      "employer": "BlackRock",
+      "date": "2026-12-11",
+      "location": "Bangalore, Karnataka",
+      "text": "About this role About Preqin (A BlackRock Company) Preqin, part of BlackRock, is a global leader in alternative assets data and intelligence. Preqin is at the forefront of delivering high-quality data, research, and technology solutions that power better investment decisions. The Company Intelligence (CI) team is central to this mission - transforming fragmented market signals into structured, decision-ready intelligence across companies, deals, and ownership networks. About the role We are hir…",
+      "url": "https://www.adzuna.in/details/5999171090?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "alternative assets data",
+        "intelligence",
+        "technology solutions"
+      ]
+    },
+    "5983333916": {
+      "id": "5983333916",
+      "title": "Data Management Analyst (EMEA Time Zone)",
+      "employer": "Qualcomm",
+      "date": "2026-11-30",
+      "location": "Bangalore, Karnataka",
+      "text": "Company Qualcomm India Private Limited Job Area Human Resources Group, Human Resources Group > HR Management Systems General Summary Data Management Analyst Job Summary The Data management Administrator is responsible for the creation, maintenance, governance, and lifecycle management of workforce within Workday. This role serves as the primary administrator for all kinds of employee data management in Workday including position management processes and acts as the operational liaison between b…",
+      "url": "https://www.adzuna.in/details/5983333916?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "governance",
+        "position management",
+        "workday"
+      ]
+    },
+    "5989225267": {
+      "id": "5989225267",
+      "title": "Senior Analyst, Data Automation",
+      "employer": "J&J Family of Companies",
+      "date": "2026-12-04",
+      "location": "Bangalore, Karnataka",
+      "text": "At Johnson & Johnson, we believe health is everything. Our strength in healthcare innovation empowers us to build a world where complex diseases are prevented, treated, and cured, where treatments are smarter and less invasive, and solutions are personal. Through our expertise in Innovative Medicine and MedTech, we are uniquely positioned to innovate across the full spectrum of healthcare solutions today to deliver the breakthroughs of tomorrow, and profoundly impact health for humanity. Learn …",
+      "url": "https://www.adzuna.in/details/5989225267?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "healthcare innovation"
+      ]
+    },
+    "5989815714": {
+      "id": "5989815714",
+      "title": "Senior Analyst, Data Automation",
+      "employer": "Johnson & Johnson",
+      "date": "2026-12-04",
+      "location": "Bangalore, Karnataka",
+      "text": "At Johnson & Johnson, we believe health is everything. Our strength in healthcare innovation empowers us to build a world where complex diseases are prevented, treated, and cured, where treatments are smarter and less invasive, and solutions are personal. Through our expertise in Innovative Medicine and MedTech, we are uniquely positioned to innovate across the full spectrum of healthcare solutions today to deliver the breakthroughs of tomorrow, and profoundly impact health for humanity. Learn …",
+      "url": "https://www.adzuna.in/details/5989815714?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "healthcare innovation"
+      ]
+    },
+    "5990446853": {
+      "id": "5990446853",
+      "title": "Senior Analyst, Data Automation",
+      "employer": "Johnson and Johnson",
+      "date": "2026-12-05",
+      "location": "Bangalore, Karnataka",
+      "text": "At Johnson & Johnson,we believe health is everything. Our strength in healthcare innovation empowers us to build aworld where complex diseases are prevented, treated, and cured,where treatments are smarter and less invasive, andsolutions are personal.Through our expertise in Innovative Medicine and MedTech, we are uniquely positioned to innovate across the full spectrum of healthcare solutions today to deliver the breakthroughs of tomorrow, and profoundly impact health for humanity.Learn more a…",
+      "url": "https://www.adzuna.in/details/5990446853?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "healthcare innovation"
+      ]
+    },
+    "5979867013": {
+      "id": "5979867013",
+      "title": "Lead Data Management Analyst(UR Regulatory Reporting) - R01571480",
+      "employer": "Brillio",
+      "date": "2026-11-26",
+      "location": "Bangalore, Karnataka",
+      "text": "Lead Data Management analyst Experience on enterprise data warehousing Understands the ecosystem, controls to apply US Banking experience mandatory Data Profiling, Validation, Mapping and can speak to internal stakeholders SQL skills to profile data, performing trend analysis, providing inputs to business based on data Primary Skills Data Profiling, Lineage, source to target mapping, validation SQL US Regulatory reporting EDW Banking domain Specialization Lead Data Management Analyst Job requir…",
+      "url": "https://www.adzuna.in/details/5979867013?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "data profiling",
+        "enterprise data warehousing",
+        "source to target mapping",
+        "sql",
+        "us regulatory reporting"
+      ]
+    },
+    "5989807319": {
+      "id": "5989807319",
+      "title": "Technical Business Analyst – Data & Digital",
+      "employer": "Resmed",
+      "date": "2026-12-04",
+      "location": "Bangalore, Karnataka",
+      "text": "Why Join Resmed At Resmed, your work helps enable better customer experiences, smarter decision-making, and more effective digital and marketing capabilities across a global organisation. You’ll collaborate with teams spanning Marketing, Data, Product, Analytics, and Technology while contributing to enterprise-scale initiatives that drive innovation, operational excellence, and business performance. If you enjoy solving complex problems, working with data, and helping organisations maximise the…",
+      "url": "https://www.adzuna.in/details/5989807319?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": [
+        "analytics",
+        "digital",
+        "marketing capabilities"
+      ]
+    },
+    "5978634946": {
+      "id": "5978634946",
+      "title": "Data Management Financial Controller-Analyst",
+      "employer": "JPMorganChase",
+      "date": "2026-11-25",
+      "location": "Bangalore, Karnataka",
+      "text": "Description You are a strategic thinker passionate about driving solutions in data management, and you have found the right team. Regulatory reporting depends on trusted data, and this team scans, identifies, and remediates data quality issues across trading and banking book transactions and positions that support submissions to regulators and central banks worldwide. You will take pride in daily sign-off of complete and accurate data, balancing tactical adjustments with root-cause remediation …",
+      "url": "https://www.adzuna.in/details/5978634946?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": []
+    },
+    "5974351528": {
+      "id": "5974351528",
+      "title": "Manager - Reporting and Analytics",
+      "employer": "Wesco",
+      "date": "2026-11-21",
+      "location": "Bangalore, Karnataka",
+      "text": "Description As the Manager – Reporting and Analytics, you will lead a team of developers and analysts to deliver consistent, accurate and actionable dashboards and reporting. Working closely with sales operations, sales leaders, report developers and UI designers, you will translate business requirements into reporting solutions that combine timely delivery with a clear, intuitive user experience. You will drive alignment on KPI definitions, standardise reporting and provide data-driven insight…",
+      "url": "https://www.adzuna.in/details/5974351528?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": []
+    },
+    "5999938052": {
+      "id": "5999938052",
+      "title": "Senior Finance Operations Specialist",
+      "employer": "CSC",
+      "date": "2026-12-11",
+      "location": "Bangalore, Karnataka",
+      "text": "Description Titel: Senior Finance Operation Specialist Location: Bangalore Shift timing: 12:30PM – 9:30PM IST Experience: 9 – 12 Years Introduction to the job: CSC is looking for a Senior Data Analyst who is driven by innovation with a desire to make a difference. We’re seeking clever, dedicated developers who enjoy what they do, like working with teams, and searching for new ideas, someone who can appropriately apply technology to solve problems and provide services to our clients. The primary…",
+      "url": "https://www.adzuna.in/details/5999938052?utm_medium=api&utm_source=44e17ad0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "INR",
+      "skills": []
     }
   }
 }

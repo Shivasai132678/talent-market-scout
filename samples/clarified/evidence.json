@@ -1,121 +1,1392 @@
 {
   "as_of": "2026-12-12",
-  "request": "Analyst",
+  "request": "Engineer, Texas",
   "history": [
     {
       "questions": [
-        "What type of Analyst are you looking for (e.g., Data, Business, Financial, or any specialty)?",
-        "Which city or region and country should the search cover?"
+        "What is your engineering specialty, such as civil, mechanical, or software?",
+        "Are you looking for opportunities anywhere in Texas, or in a specific city?"
       ],
-      "answers": "Data analyst roles at New York City municipal agencies."
+      "answers": "Software engineer roles anywhere in Texas, United States. The whole state is fine, not one city. Any seniority, annual pay in USD."
     }
   ],
   "queries": [
     {
-      "source": "nyc",
-      "title": "Data Analyst",
-      "location": "New York City",
+      "source": "adzuna",
+      "title": "Software Engineer",
+      "location": "Texas",
       "country": "us",
       "days": 30
-    },
-    {
-      "source": "nyc",
-      "title": "Data Analyst",
-      "location": "New York City",
-      "country": "us",
-      "days": 90
-    },
-    {
-      "source": "nyc",
-      "title": "Data Analyst",
-      "location": "New York City",
-      "country": "us",
-      "days": 180
     }
   ],
-  "target": 6,
+  "target": 12,
   "evidence": {
-    "811788": {
-      "id": "811788",
-      "title": "Senior Data Analyst for the Division of Budget & Program Operations (City HAP Program)",
-      "employer": "HOUSING PRESERVATION & DVLPMNT",
-      "date": "2026-11-18",
-      "location": "100 Gold Street",
-      "text": " About The Agency:   The Department of Housing Preservation and Development (HPD) oversees housing standards across all 3.7 million homes in New York City.     As the nation’s largest municipal housing agency, HPD is responsible for building and preserving affordable housing, protecting tenants from harassment and displacement, and holding landlords accountable across the five boroughs. Under Commissioner Dina Levy and the Mamdani Administration, HPD is pursuing an ambitious housing agenda focused on the needs of New York’s tenants. With a broad set of tools including standards enforcement, tenant resources, and the creation of new affordable housing, HPD is committed to making New York City a more affordable place for renters and homeowners alike.    Your Team:    The Office of Housing Access and Stability (“HAS”) consists of the divisions of Housing Opportunity, Tenant and Owner Resources, Housing Stability, Budget and Program Operations, and Program Policy and Innovation. The mission of the office is to ensure fair, efficient, and transparent access to affordable housing. The Office provides subsidies, placement services, and tools that connect New Yorkers to affordable housing and ensures vulnerable households in subsidized housing have the support they need to be safely housed. Housing Access is committed to expanding housing choices, affirmatively furthering fair housing, and stabilizing the financial health of buildings.       The Division of Budget and Program Operatio",
-      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=811788",
-      "low": 62868.0,
-      "high": 90000.0,
+    "5996272986": {
+      "id": "5996272986",
+      "title": "Confluent - Staff Software Engineer - Infrastructure",
+      "employer": "IBM",
+      "date": "2026-12-09",
+      "location": "Dallas, Texas",
+      "text": "Introduction At IBM Software, we transform client challenges into solutions. Building the world’s leading AI-powered, cloud-native products that shape the future of business and society. Our legacy of innovation creates endless opportunities for IBMers to learn, grow, and make an impact on a global scale. Working in Software means joining a team fueled by curiosity and collaboration. You’ll work with diverse technologies, partners, and industries to design, develop, and deliver solutions that p…",
+      "url": "https://www.adzuna.com/land/ad/5996272986?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=D0751045F091DA8EF7357088E0270AE12E888FC6",
+      "low": 161000.0,
+      "high": 299000.0,
       "period": "Annual",
       "currency": "USD",
       "skills": []
     },
-    "809731": {
-      "id": "809731",
-      "title": "Data Analyst, Bureau of Hepatitis, HIV, and STI",
-      "employer": "DEPT OF HEALTH/MENTAL HYGIENE",
-      "date": "2026-11-04",
-      "location": "42-09 28th Street",
-      "text": " The NYC Health Department’s Bureau of Hepatitis, HIV, and Sexually Transmitted Infections (BHHS), within the Division of Disease Control, oversees the City's response to viral hepatitis, HIV, and sexually transmitted infections (STIs). Its mission is to improve the lives of New Yorkers by ending transmission, illness, stigma, and inequities related to viral hepatitis, HIV, and STIs. BHHS does this through testing initiatives; prevention, care, and treatment programming; epidemiology and surveillance; training and technical assistance; community engagement; social marketing; policy advocacy; and racial equity and social justice initiatives. BHHS’s over 500 staff members work across eight programs: Administration, HIV Care and Treatment, HIV Epidemiology, HIV Prevention, Policy and External Affairs, Racial Equity and Social Justice Initiatives, STI, and Viral Hepatitis. BHHS seeks an experienced epidemiologist and data analyst for its STI Program. The Data Analyst will analyze surveillance, laboratory, and epidemiologic data; perform complex data analyses; prepare reports; and create data visualizations.  DUTIES WILL INCLUDE BUT NOT BE LIMITED TO: • Develop, manage and implement database queries; analyze data; and provide data interpretation for STI quality assurance, evaluation, program development, surveillance, and research • Access and analyze large data sets housed outside the Bureau (e.g., electronic medical records, hospital discharge data) • Produce data analyses, repor",
-      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=809731",
-      "low": 98159.0,
-      "high": 112883.0,
+    "5996272974": {
+      "id": "5996272974",
+      "title": "Confluent - Staff Software Engineer - Infrastructure",
+      "employer": "IBM",
+      "date": "2026-12-09",
+      "location": "Austin, Travis County",
+      "text": "Introduction At IBM Software, we transform client challenges into solutions. Building the world’s leading AI-powered, cloud-native products that shape the future of business and society. Our legacy of innovation creates endless opportunities for IBMers to learn, grow, and make an impact on a global scale. Working in Software means joining a team fueled by curiosity and collaboration. You’ll work with diverse technologies, partners, and industries to design, develop, and deliver solutions that p…",
+      "url": "https://www.adzuna.com/land/ad/5996272974?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=96E9191A544DCEB7979027C4FDFF5A0AE27FFAC3",
+      "low": 161000.0,
+      "high": 299000.0,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5996272946": {
+      "id": "5996272946",
+      "title": "Confluent Senior Software Engineer II, Secure Compute",
+      "employer": "IBM",
+      "date": "2026-12-09",
+      "location": "Austin, Travis County",
+      "text": "Introduction At IBM Software, we transform client challenges into solutions. Building the world’s leading AI-powered, cloud-native products that shape the future of business and society. Our legacy of innovation creates endless opportunities for IBMers to learn, grow, and make an impact on a global scale. Working in Software means joining a team fueled by curiosity and collaboration. You’ll work with diverse technologies, partners, and industries to design, develop, and deliver solutions that p…",
+      "url": "https://www.adzuna.com/land/ad/5996272946?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=94B383DE8325A9C39CCF333A8B7EE119C0489865",
+      "low": 131000.0,
+      "high": 245000.0,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5996272924": {
+      "id": "5996272924",
+      "title": "Confluent Senior Software Engineer II, Secure Compute",
+      "employer": "IBM",
+      "date": "2026-12-09",
+      "location": "Dallas, Texas",
+      "text": "Introduction At IBM Software, we transform client challenges into solutions. Building the world’s leading AI-powered, cloud-native products that shape the future of business and society. Our legacy of innovation creates endless opportunities for IBMers to learn, grow, and make an impact on a global scale. Working in Software means joining a team fueled by curiosity and collaboration. You’ll work with diverse technologies, partners, and industries to design, develop, and deliver solutions that p…",
+      "url": "https://www.adzuna.com/land/ad/5996272924?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=A18AE50084588ED36079498DADB5866CC11AF90C",
+      "low": 131000.0,
+      "high": 245000.0,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5975947797": {
+      "id": "5975947797",
+      "title": "Software Engineer",
+      "employer": "Jobot",
+      "date": "2026-11-23",
+      "location": "Austin, Travis County",
+      "text": "TypeScript Developer | Own Full-Stack Architecture in a High-Impact Consulting Environment This Jobot Job is hosted by: Andrew Nguyen Are you a fit? Easy Apply now by clicking the \"Quick Apply\" button and sending us your resume. Salary: $120,000 - $150,000 per year A bit about us: We are a high-end technology consulting firm based in the Northern Virginia area. Our customers routinely call upon us to solve some of the largest scale and hardest problems in computer science and software developme…",
+      "url": "https://www.adzuna.com/land/ad/5975947797?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=552896D87FD9D60CFF2150A35E2C623E5F495EBB",
+      "low": 120000.0,
+      "high": 150000.0,
       "period": "Annual",
       "currency": "USD",
       "skills": [
-        "complex data analyses",
-        "data interpretation",
-        "data visualizations",
-        "database queries",
-        "electronic medical records",
-        "epidemiology",
-        "quality assurance",
-        "surveillance"
+        "typescript"
       ]
     },
-    "808216": {
-      "id": "808216",
-      "title": "Senior Data Analyst, Strategic Operations and Performance Management",
-      "employer": "DEPT OF HEALTH/MENTAL HYGIENE",
-      "date": "2026-10-26",
-      "location": "42-09 28th Street",
-      "text": " The New York City Department of Health and Mental Hygiene (DOHMH) is a world-renowned agency with a long tradition of protecting and promoting health in the nation’s most culturally and linguistically diverse city. Our 7,000-plus team members bring an extraordinary array of languages, cultures, and experiences to bear on the work of public health. Our diversity fuels creativity because all perspectives are heard and valued. DOHMH aims to improve the health outcomes of all New Yorkers by centering persistent racial inequities and promotion of social justice at the core of its work. The Office of Strategic Operations and Performance Management (SOPM) in the Office of the Chief Operating Officer for DOHMH is responsible for leading the implementation of policy efforts across the agency. This office supports the overarching strategies of DOHMH, fosters organizational alignment with those strategies, and supplements divisional capacity as needed. SOPM supports the agency’s external, partner-facing public health programming through rapid development, deployment, and stewardship of data management tools.  Duties will include but not be limited to:  •\tUse existing technologies (R/Python/Pentaho/SQL) to develop a data pipeline from the current provider data warehouse to Salesforce using FHIR standards •\tDevelop a new provider data warehouse from existing DOHMH data sources •\tDevelop and share best practices around data integration with provider data •\tIdentify other public provider da",
-      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=808216",
-      "low": 87743.0,
-      "high": 95000.0,
+    "5989969751": {
+      "id": "5989969751",
+      "title": "Software Engineer",
+      "employer": "Actalent",
+      "date": "2026-12-04",
+      "location": "Richardson, Dallas",
+      "text": "I'm currently hiring for Software Engineer position in the Dallas, TX! This Software Engineer role focuses on real-time embedded software development for complex video recording systems built on Linux-based embedded computers. You will analyze and enhance an existing C codebase that interfaces with multiple cameras over PCI Express, resolve recording and playback issues, and contribute to high-profile projects that leverage cutting-edge infrared imaging technology. Responsibilities Analyze the …",
+      "url": "https://www.adzuna.com/land/ad/5989969751?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=7522CB0DBD7D6B07E2416DC50E9E22C7F7FDC0A0",
+      "low": null,
+      "high": null,
       "period": "Annual",
       "currency": "USD",
       "skills": [
-        "data integration",
-        "data warehouse",
-        "fhir standards",
-        "pentaho",
-        "python",
-        "r",
-        "salesforce",
-        "sql"
+        "c",
+        "linux",
+        "pci express"
       ]
     },
-    "794580": {
-      "id": "794580",
-      "title": "Data Analyst & Program Evaluation Specialist, Bureau of Communicable Diseases",
-      "employer": "DEPT OF HEALTH/MENTAL HYGIENE",
-      "date": "2026-10-21",
-      "location": "42-09 28th Street",
-      "text": " The Bureau of Communicable Disease (BCD) oversees surveillance and investigations of more than 70 reportable diseases. This Communicable Diseases Data Analyst and Program Evaluation Specialist position sits in BCD’s Investigation and Response Unit.  DUTIES WILL INCLUDE BUT NOT BE LIMITED TO: The analyst will use data to evaluate disease investigation and surveillance processes and the progress of investigations. Under general direction, with very wide latitude for the exercise of independent judgment and initiative, they will perform the following duties: • Conduct and supervise subordinate staff conducting program evaluation, quality assurance, data analysis, and investigation of cases and outbreaks of infectious diseases.  • Develop and maintain routine monitoring metrics, dashboards, and reports to evaluate timeliness, accuracy and completeness of case investigation and data collection, and workflow performance over time. • Conduct descriptive and exploratory data analyses to assess work flow patterns and identify areas for improvement. • Design, implement and maintain data collection frame works and surveys to support disease investigation, quality improvement and research activities.  • Maintain records and document decisions, data definitions and evaluation findings to promote transparency, reproducibility, and sharing of knowledge.  • Prepare reports that include detailed analyses and findings for use within and outside of the Health Department. • Support and manage su",
-      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=794580",
-      "low": 98159.0,
-      "high": 112883.0,
+    "5989970167": {
+      "id": "5989970167",
+      "title": "Software Engineer",
+      "employer": "Judge Group, Inc.",
+      "date": "2026-12-04",
+      "location": "Irving, Dallas",
+      "text": "Location: Irving, TX Salary: $45.00 USD Hourly - $50.00 USD Hourly Description: Our client is currently seeking a Software Engineer in Irving, TX (Hybrid) Duration: 12 Months Required Skills: 8 years of hands-on experience with React.js development Strong knowledge of JavaScript (ES6), HTML5, and CSS3 Experience with state management libraries (e.g., Redux, Flux) Familiarity with Git version control Understanding of modern front-end build pipelines and tools (Webpack, Babel, NPM) Good problem-s…",
+      "url": "https://www.adzuna.com/land/ad/5989970167?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=10A2E6C3AB0F1E3E8474374F42EC187C74FE81EE",
+      "low": null,
+      "high": null,
       "period": "Annual",
       "currency": "USD",
       "skills": [
-        "dashboards",
-        "data analysis",
-        "data collection",
-        "descriptive and exploratory data analyses",
-        "program evaluation",
-        "quality assurance",
-        "quality improvement",
-        "surveillance"
+        "css3",
+        "es6",
+        "flux",
+        "git",
+        "html5",
+        "javascript",
+        "react",
+        "redux"
+      ]
+    },
+    "5998828794": {
+      "id": "5998828794",
+      "title": "Software Engineer",
+      "employer": "Judge Group, Inc.",
+      "date": "2026-12-10",
+      "location": "Fort Worth, Tarrant County",
+      "text": "Location: Fort Worth, TX Salary: $80.00 USD Hourly - $90.00 USD Hourly Description: Job Title: Software Engineer Location: (Onsite) Employment Type: Contract Job Description: You will be a member of a high-performing team and must be self-motivated with a strong work ethic, time-management, and interpersonal skills. You must have demonstrated effective pro-active communication skills as the position will require frequent inter-organizational and outside customer interactions. Key Responsibiliti…",
+      "url": "https://www.adzuna.com/land/ad/5998828794?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=94C65FF69F609C78EC31D7B1F4F914E446DB4CCE",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5994772344": {
+      "id": "5994772344",
+      "title": "Architect Software Engineer",
+      "employer": "Housecall Pro",
+      "date": "2026-12-08",
+      "location": "Bee Cave, Travis County",
+      "text": "Help us build solutions that build better lives. At Housecall Pro, we show up to work every day to make a difference for real people: the home service professionals that support America’s 100 million homes. We’re all about the Pro, and dedicate our days to helping them streamline operations, scale their businesses, and—ultimately—save time so they can be with their families and live well. While our headquarters are based in Denver, Colorado, our team spans the globe, with teammates across Brazi…",
+      "url": "https://www.adzuna.com/land/ad/5994772344?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=C11A5FAE4B6AAFF39AF06DC56F21F5CA57700F16",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5994771972": {
+      "id": "5994771972",
+      "title": "Architect Software Engineer",
+      "employer": "Housecall Pro",
+      "date": "2026-12-08",
+      "location": "Trammells, Harris County",
+      "text": "Help us build solutions that build better lives. At Housecall Pro, we show up to work every day to make a difference for real people: the home service professionals that support America’s 100 million homes. We’re all about the Pro, and dedicate our days to helping them streamline operations, scale their businesses, and—ultimately—save time so they can be with their families and live well. While our headquarters are based in Denver, Colorado, our team spans the globe, with teammates across Brazi…",
+      "url": "https://www.adzuna.com/land/ad/5994771972?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=AF1B92C0B86A8918952F365EC136BD8EBE848533",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5994772531": {
+      "id": "5994772531",
+      "title": "Architect Software Engineer",
+      "employer": "Housecall Pro",
+      "date": "2026-12-08",
+      "location": "Highland Park, Dallas",
+      "text": "Help us build solutions that build better lives. At Housecall Pro, we show up to work every day to make a difference for real people: the home service professionals that support America’s 100 million homes. We’re all about the Pro, and dedicate our days to helping them streamline operations, scale their businesses, and—ultimately—save time so they can be with their families and live well. While our headquarters are based in Denver, Colorado, our team spans the globe, with teammates across Brazi…",
+      "url": "https://www.adzuna.com/land/ad/5994772531?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=1154D31C6BB683EB5C1BD2810D4DBBAD0F5B44F0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5996233668": {
+      "id": "5996233668",
+      "title": "Staff Software Engineer",
+      "employer": "dbt Labs",
+      "date": "2026-12-09",
+      "location": "Bee Cave, Travis County",
+      "text": "From Fivetran’s founding until now, our mission has remained the same: to make access to data as simple and reliable as electricity. With Fivetran, customer data arrives in their warehouses, canonical and ready to query, with no engineering or maintenance required. We’re proud that more organizations continue to leverage our technology every day to become truly data-driven. Fivetran and dbt Labs are bringing together two industry-leading companies with a shared mission: helping organizations un…",
+      "url": "https://www.adzuna.com/land/ad/5996233668?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=3DEFFA7812012CFBA687245655CD15B220ED94EE",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "dbt"
+      ]
+    },
+    "5996233695": {
+      "id": "5996233695",
+      "title": "Staff Software Engineer",
+      "employer": "dbt Labs",
+      "date": "2026-12-09",
+      "location": "Trammells, Harris County",
+      "text": "From Fivetran’s founding until now, our mission has remained the same: to make access to data as simple and reliable as electricity. With Fivetran, customer data arrives in their warehouses, canonical and ready to query, with no engineering or maintenance required. We’re proud that more organizations continue to leverage our technology every day to become truly data-driven. Fivetran and dbt Labs are bringing together two industry-leading companies with a shared mission: helping organizations un…",
+      "url": "https://www.adzuna.com/land/ad/5996233695?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=12832A1BE2E0A10983669854E037E8375D21D6E0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "dbt"
+      ]
+    },
+    "5996234394": {
+      "id": "5996234394",
+      "title": "Staff Software Engineer",
+      "employer": "dbt Labs",
+      "date": "2026-12-09",
+      "location": "Highland Park, Dallas",
+      "text": "From Fivetran’s founding until now, our mission has remained the same: to make access to data as simple and reliable as electricity. With Fivetran, customer data arrives in their warehouses, canonical and ready to query, with no engineering or maintenance required. We’re proud that more organizations continue to leverage our technology every day to become truly data-driven. Fivetran and dbt Labs are bringing together two industry-leading companies with a shared mission: helping organizations un…",
+      "url": "https://www.adzuna.com/land/ad/5996234394?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=24DC0CECC322AD6A8C6089A758A29CC0C62A3571",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5994422570": {
+      "id": "5994422570",
+      "title": "Principal Software Engineer",
+      "employer": "Jobot",
+      "date": "2026-12-08",
+      "location": "Austin, Travis County",
+      "text": "Algorithms - Data Structure - 200M Daily Transactions This Jobot Job is hosted by: Chuck Wirtz Are you a fit? Easy Apply now by clicking the \"Quick Apply\" button and sending us your resume. Salary: $175,000 - $225,000 per year A bit about us: For the last 50 years, we have been responsible for the real-time data behind millions of daily travelers across the globe. Why join us? If you love a challenge, working with real engineers, and solving complex problems. Job Details C++ Rust Linux Complex …",
+      "url": "https://www.adzuna.com/land/ad/5994422570?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=63B44792F286656440A774E891C2791392ECF23C",
+      "low": 175000.0,
+      "high": 225000.0,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "algorithms",
+        "c++",
+        "data structure",
+        "linux",
+        "rust"
+      ]
+    },
+    "5996234281": {
+      "id": "5996234281",
+      "title": "Java Software Engineer",
+      "employer": "Charles Schwab",
+      "date": "2026-12-09",
+      "location": "Bee Cave, Travis County",
+      "text": "At Schwab, you’re empowered to make an impact on your career. Here, innovative thought meets creative problem solving, helping us challenge the status quo and transform the finance industry together. We believe in the importance of in-office collaboration and fully intend for the selected candidate for this role to work on site in the specified location(s). As a Java Software Engineer, you will design and evolve scalable technology solutions that support high-volume, highly available applicatio…",
+      "url": "https://www.adzuna.com/land/ad/5996234281?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=6B23EBF7B3E6CA10ED4D4CC0117ACDF812452A3F",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "java"
+      ]
+    },
+    "5998542776": {
+      "id": "5998542776",
+      "title": "Software Engineer",
+      "employer": "Apex Systems",
+      "date": "2026-12-10",
+      "location": "Fort Worth, Tarrant County",
+      "text": "Job: 3044353 Job Description: Senior/Mid-Level Software Engineer (C/Linux Modernization) Position Overview We are seeking experienced Software Engineers to support a critical modernization effort for a mission-focused maintenance application supporting defense operations. The ideal candidate will have strong C++ development experience, a background working with legacy applications, and the ability to independently analyze and modernize complex software systems with limited documentation. Respon…",
+      "url": "https://www.adzuna.com/land/ad/5998542776?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=365F9732C33AF72EE8075C593657269AE9B5D57E",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "c",
+        "c++",
+        "linux"
+      ]
+    },
+    "5998828680": {
+      "id": "5998828680",
+      "title": "Software Engineer",
+      "employer": "Robert Half",
+      "date": "2026-12-10",
+      "location": "Fairview, Collin County",
+      "text": "Description We are looking for a Sharepoint Developer to support and enhance the organization's Microsoft 365 collaboration environment in McKinney, Texas. This Long-term Contract position will focus on SharePoint Online administration, platform governance, user support, and the development of practical workflow solutions using Power Platform tools. The role also partners with internal stakeholders to improve usability, maintain compliance standards, and keep collaboration services operating ef…",
+      "url": "https://www.adzuna.com/land/ad/5998828680?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=799627966D46E73F2C8FFE3963508FF72203FE4B",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "microsoft 365",
+        "power platform",
+        "sharepoint",
+        "sharepoint online"
+      ]
+    },
+    "5992672821": {
+      "id": "5992672821",
+      "title": "3D Software Engineer",
+      "employer": "Peterson Technology Partners",
+      "date": "2026-12-06",
+      "location": "Plano, Collin County",
+      "text": "4 day work schedule - Monday to Thursday 3D Software Engineer Location: Plano, TX (Onsite) | Reports To: Manager of Software Engineering | Full-time Our client is seeking a 3D Software Engineer to contribute to the development of next generation 3D scanning and CAD/CAM software. Responsibilities Design, implement, test, and maintain software for 3D scanning, geometry processing, and interactive visualization. Collaborate with software, algorithm, optical, and hardware engineers to define requir…",
+      "url": "https://www.adzuna.com/land/ad/5992672821?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=BEC4434FE265580E2A254113D7D7FE687B2662B4",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "3d scanning",
+        "cad/cam",
+        "geometry processing"
+      ]
+    },
+    "5989969575": {
+      "id": "5989969575",
+      "title": "Senior Software Engineer",
+      "employer": "Judge Group, Inc.",
+      "date": "2026-12-04",
+      "location": "South Lake, Tarrant County",
+      "text": "Location: Southlake, TX Salary: $70.00 USD Hourly - $75.00 USD Hourly Description: Our client is currently seeking a Senior Software Engineer / Technical Lead Location: Austin, TX or Dallas, TX (Hybrid 4 days a week Onsite) Employment Type: Contract-to-Hire (6-8 months to full-time conversion; no visa sponsorship available) About the Job As a Senior Software Engineer / Technical Lead, you will architect, develop, and deliver high-volume, distributed software solutions that power core financial …",
+      "url": "https://www.adzuna.com/land/ad/5989969575?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=C9F6B5B40B5632C983C4DE66198C664B9C53FC70",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "6000488072": {
+      "id": "6000488072",
+      "title": "Senior Software Engineer",
+      "employer": "Judge Group, Inc.",
+      "date": "2026-12-11",
+      "location": "The Colony, Denton County",
+      "text": "Location: The Colony, TX Salary: $50.00 USD Hourly - $52.00 USD Hourly Description: Job Summary We are seeking experienced Senior Software Engineers to design, develop, and support scalable, cloud-native enterprise applications. The ideal candidate will have strong expertise in Java, Spring Boot, Microservices, and AWS Cloud technologies , with a proven track record of building secure, high-performance backend systems in enterprise environments. This role requires hands-on development experienc…",
+      "url": "https://www.adzuna.com/land/ad/6000488072?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=40E9BD1EAE3B979290E007C69562293A1CB1508A",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "aws cloud",
+        "java",
+        "microservices",
+        "spring boot"
+      ]
+    },
+    "5965013914": {
+      "id": "5965013914",
+      "title": "Software Engineer (Starship)",
+      "employer": "SpaceX",
+      "date": "2026-11-13",
+      "location": "Texas, US",
+      "text": "SpaceX was founded under the belief that a future where humanity is out exploring the stars is fundamentally more exciting than one where we are not. Today SpaceX is actively developing the technologies to make this possible, with the ultimate goal of enabling human life on Mars. SOFTWARE ENGINEER (STARSHIP) The Starship Supply Chain team is building the machine that builds the machine. We are engineering a supply chain to feed Starfactory and support thousands of Starship launches per year. Ou…",
+      "url": "https://www.adzuna.com/land/ad/5965013914?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=F6DAF363E47FA15C7D353E5A3D83E5306E3FF36A",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5972180668": {
+      "id": "5972180668",
+      "title": "Software Engineer (Starship)",
+      "employer": "SpaceX",
+      "date": "2026-11-19",
+      "location": "Bastrop, Bastrop County",
+      "text": "SpaceX was founded under the belief that a future where humanity is out exploring the stars is fundamentally more exciting than one where we are not. Today SpaceX is actively developing the technologies to make this possible, with the ultimate goal of enabling human life on Mars. SOFTWARE ENGINEER (STARSHIP) The Starship Supply Chain team is building the machine that builds the machine. We are engineering a supply chain to feed Starfactory and support thousands of Starship launches per year. Ou…",
+      "url": "https://www.adzuna.com/land/ad/5972180668?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=B42F14E86D703C3177B6772E50F011A5F7B451D5",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5991432659": {
+      "id": "5991432659",
+      "title": "Specialist, Software Engineer",
+      "employer": "Harris Corporation",
+      "date": "2026-12-05",
+      "location": "Greenville, Hunt County",
+      "text": "L3Harris is dedicated to recruiting and developing high-performing talent who are passionate about what they do. Our employees are unified in a shared dedication to our customers' mission and quest for professional growth. L3Harris provides an inclusive, engaging environment designed to empower employees and promote work-life success. Fundamental to our culture is an unwavering focus on values, dedication to our communities, and commitment to excellence in everything we do. L3Harris is the Trus…",
+      "url": "https://www.adzuna.com/land/ad/5991432659?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=771CFC999002DF5B135616721FD5927EA0C513BF",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5998727785": {
+      "id": "5998727785",
+      "title": "Senior Software Engineer",
+      "employer": "Eliassen Group",
+      "date": "2026-12-10",
+      "location": "Westlake, Denton County",
+      "text": "Description: Full onsite in the Fort Worth - Irving area. As a Senior Software Engineer, you will be developing, optimizing, and maintaining large-scale web applications supporting Fidelity managed accounts. You will be collaborating with cross-functional teams, implementing cloud-based solutions, and driving automation to enhance efficiency and user experience. Join us in delivering innovative technology solutions that empower advisors and clients to manage portfolios seamlessly! Due to client…",
+      "url": "https://www.adzuna.com/land/ad/5998727785?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=987D69E214E9461560E2FEDF23F89E709F31AF2B",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5996789173": {
+      "id": "5996789173",
+      "title": "Flight Software Engineer",
+      "employer": "Actalent",
+      "date": "2026-12-09",
+      "location": "Trammells, Harris County",
+      "text": "Job Title: Aerospace Software Engineer Job Description Location: Houston, TX (Onsite) Primary Language: C++ preferred Focus: Development of mission-critical ground systems used to command, control, and communicate with spacecraft. Core Responsibilities Develop and maintain ground software applications supporting spacecraft operations. Build telemetry, command-and-control, mission planning, and health monitoring systems. Develop backend services, APIs, and distributed systems. Support hardware-i…",
+      "url": "https://www.adzuna.com/land/ad/5996789173?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=2168D3A594D76FCD532F13B6F7DDB2ED6DEE86BE",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "apis",
+        "c++"
+      ]
+    },
+    "5989976910": {
+      "id": "5989976910",
+      "title": "Flight Software Engineer",
+      "employer": "Actalent",
+      "date": "2026-12-04",
+      "location": "Trammells, Harris County",
+      "text": "Job Title: Aerospace Ground Software Engineer Job Description Location: Houston, TX (Onsite) Primary Language: C++ preferred Focus: Development of mission-critical ground systems used to command, control, and communicate with spacecraft. Core Responsibilities Develop and maintain ground software applications supporting spacecraft operations. Build telemetry, command-and-control, mission planning, and health monitoring systems. Develop backend services, APIs, and distributed systems. Support har…",
+      "url": "https://www.adzuna.com/land/ad/5989976910?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=B2159C646EA3C3143A625157C7CF915E01E2D86B",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "apis",
+        "c++"
+      ]
+    },
+    "5994772122": {
+      "id": "5994772122",
+      "title": "Senior Staff Software Engineer",
+      "employer": "Housecall Pro",
+      "date": "2026-12-08",
+      "location": "Highland Park, Dallas",
+      "text": "Help us build solutions that build better lives. At Housecall Pro, we show up to work every day to make a difference for real people: the home service professionals that support America’s 100 million homes. We’re all about the Pro, and dedicate our days to helping them streamline operations, scale their businesses, and—ultimately—save time so they can be with their families and live well. While our headquarters are based in Denver, Colorado, our team spans the globe, with teammates across Brazi…",
+      "url": "https://www.adzuna.com/land/ad/5994772122?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=8067AE7000ED22E1F99B961AA30ED77850BD9150",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5994772126": {
+      "id": "5994772126",
+      "title": "Senior Staff Software Engineer",
+      "employer": "Housecall Pro",
+      "date": "2026-12-08",
+      "location": "Bee Cave, Travis County",
+      "text": "Help us build solutions that build better lives. At Housecall Pro, we show up to work every day to make a difference for real people: the home service professionals that support America’s 100 million homes. We’re all about the Pro, and dedicate our days to helping them streamline operations, scale their businesses, and—ultimately—save time so they can be with their families and live well. While our headquarters are based in Denver, Colorado, our team spans the globe, with teammates across Brazi…",
+      "url": "https://www.adzuna.com/land/ad/5994772126?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=B14081EA222F3655A8E80195BA2BD0D1AD89608E",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5994772110": {
+      "id": "5994772110",
+      "title": "Senior Staff Software Engineer",
+      "employer": "Housecall Pro",
+      "date": "2026-12-08",
+      "location": "Trammells, Harris County",
+      "text": "Help us build solutions that build better lives. At Housecall Pro, we show up to work every day to make a difference for real people: the home service professionals that support America’s 100 million homes. We’re all about the Pro, and dedicate our days to helping them streamline operations, scale their businesses, and—ultimately—save time so they can be with their families and live well. While our headquarters are based in Denver, Colorado, our team spans the globe, with teammates across Brazi…",
+      "url": "https://www.adzuna.com/land/ad/5994772110?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=97887085BEC112416DB0D24549E99616FF4F57D8",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5988225894": {
+      "id": "5988225894",
+      "title": "Senior Software Engineer, Orchestration",
+      "employer": "dbt Labs",
+      "date": "2026-12-03",
+      "location": "Bee Cave, Travis County",
+      "text": "Fivetran and dbt Labs are bringing together two industry-leading companies with a shared mission: helping organizations unlock the full value of their data. Together, were delivering the data infrastructure layer that helps organizations move, transform, and trust their data — from the moment data moves, through every transformation, to the context teams and AI systems rely on. Fivetran helps organizations automate data movement across the systems, clouds, engines, and tools they rely on. dbt L…",
+      "url": "https://www.adzuna.com/land/ad/5988225894?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=40AC158D593C42797A60AA3CA9BF05CACFA93097",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "dbt",
+        "fivetran"
+      ]
+    },
+    "5966700113": {
+      "id": "5966700113",
+      "title": "Full-Stack Software Engineer",
+      "employer": "Jobot",
+      "date": "2026-11-15",
+      "location": "Bedford, Tarrant County",
+      "text": "Bedford, TX based company is looking to hire an experienced Full-stack Developer (.Net). Company offers an incredible benefits package! This Jobot Job is hosted by: Rob Prychodnik Are you a fit? Easy Apply now by clicking the \"Quick Apply\" button and sending us your resume. Salary: $140,000 - $155,000 per year A bit about us: Jobot has a Euless/Bedford based client that is looking to hire an experienced Full-Stack .Net Software Egineer/Developer. This person will help architect and support ente…",
+      "url": "https://www.adzuna.com/land/ad/5966700113?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=287B56398599311807C8BFD6BC8DEC3574DCC38E",
+      "low": 140000.0,
+      "high": 155000.0,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        ".net"
+      ]
+    },
+    "5996234345": {
+      "id": "5996234345",
+      "title": "Software Engineering Technical Lead",
+      "employer": "Charles Schwab",
+      "date": "2026-12-09",
+      "location": "South Lake, Tarrant County",
+      "text": "At Schwab, you’re empowered to make an impact on your career. Here, innovative thought meets creative problem solving, helping us challenge the status quo and transform the finance industry together. We believe in the importance of in-office collaboration and fully intend for the selected candidate for this role to work on site in the specified location(s). As a technical leader within our technology organization, you will drive the evolution of AI-enabled software engineering practices that im…",
+      "url": "https://www.adzuna.com/land/ad/5996234345?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=C324D34B34AABCB9944B34EAD8F6326A466C3171",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5973258212": {
+      "id": "5973258212",
+      "title": "Principal Software Engineer",
+      "employer": "Strategic Staffing Solutions",
+      "date": "2026-11-20",
+      "location": "Trammells, Harris County",
+      "text": "STRATEGIC STAFFING SOLUTIONS HAS AN OPENING! Strategic Staffing Solutions (S3) is currently looking for a Principal Software Engineer for a contract opportunity with one of our largest clients! This is a W2 contract opportunity. We are unable to work with C2C candidates or third-party vendors. \"Beware of scams. S3 never asks for money during its onboarding process.\" Job Title: Principal Software Engineer Location: Houston, TX 77002 Contract Duration: 12 Months Employment Type: W2 Contract Job I…",
+      "url": "https://www.adzuna.com/land/ad/5973258212?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=DBD7C8D24BB15C5B287B332F6911D2DB009B2900",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5989975507": {
+      "id": "5989975507",
+      "title": "Wireless Software Engineer",
+      "employer": "Congensys Corp.",
+      "date": "2026-12-04",
+      "location": "Bee Cave, Travis County",
+      "text": "We're Hiring: Wireless Software Engineer Locations: Austin, TX | Cupertino, CA | San Diego, CA | Los Angeles, CA | Redmond, WA Employment Type: W2 Only Interested candidates: Job Overview: We are looking for an experienced Wireless Software Engineer with strong hands-on software development experience in wireless communication systems, 4G LTE, 5G NR, and 3GPP protocol stack implementation. Key Responsibilities: Design, develop, and enhance wireless communication software using C/C++ and Python.…",
+      "url": "https://www.adzuna.com/land/ad/5989975507?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=91BA12CB8BF56908C76BBE14509DDDABC0A4688E",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "3gpp",
+        "4g lte",
+        "5g nr",
+        "c/c++",
+        "python"
+      ]
+    },
+    "5989973410": {
+      "id": "5989973410",
+      "title": "Software Engineer III",
+      "employer": "The Intersect Group",
+      "date": "2026-12-04",
+      "location": "Irving, Dallas",
+      "text": "Position Summary We are seeking a highly skilled Software Engineer III to join a collaborative engineering team focused on building and enhancing scalable, enterprise-grade software solutions. This role requires strong experience in C++ development, software design, automated testing, and Agile development practices. The ideal candidate is passionate about building high-quality software, enjoys solving complex technical problems, and thrives in a fast-paced environment where ownership and colla…",
+      "url": "https://www.adzuna.com/land/ad/5989973410?se=JhBykR328RGSCe0hnxOY1A&utm_medium=api&utm_source=44e17ad0&v=8221608DCD5385AC474BE04C196FDF87791101D8",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "c++"
+      ]
+    },
+    "5989975869": {
+      "id": "5989975869",
+      "title": "Wireless Software Engineer",
+      "employer": "Texnere Americas Inc",
+      "date": "2026-12-04",
+      "location": "Millheim, Austin County",
+      "text": "10 Immediate Openings | Multiple Locations Across the USA Company: Texnere Employment Type: W2 – Texnere Payroll Job Locations: · Austin, TX · Cupertino, CA · San Diego, CA · Los Angeles, CA · Redmond, WA Position Overview We are hiring experienced Wireless Software Engineers with strong hands-on expertise in C/C++, Python, Linux, and 4G LTE/5G NR wireless protocol stack development. The ideal candidates will have experience designing, developing, debugging, and enhancing wireless communication…",
+      "url": "https://www.adzuna.com/land/ad/5989975869?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=27AA98ACAAB159369298DE443D9CBF69E9BB9C9E",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "4g lte",
+        "5g nr",
+        "c/c++",
+        "linux",
+        "python"
+      ]
+    },
+    "5977571764": {
+      "id": "5977571764",
+      "title": "Software Engineer Lead",
+      "employer": "AGM Tech Solutions, LLC",
+      "date": "2026-11-24",
+      "location": "Highland Park, Dallas",
+      "text": "Hiring: Software Engineer Lead – Java / Spring Boot Locations: Pittsburgh, PA | Dallas, TX | Strongsville/Cleveland, OH | Phoenix, AZ | Birmingham, AL Work Model: Onsite Duration: Contract-to-Hire Looking for a strong backend-focused Java developer with experience in: Java 21, Spring Boot & Microservices REST APIs & Kafka Oracle / NoSQL databases CI/CD, Git & DevOps Angular/React is a plus Flowable / BPMN experience preferred Strong technical leadership, communication, and mentoring skills are …",
+      "url": "https://www.adzuna.com/land/ad/5977571764?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=D2862A589CEC93F582AC9ECCD7E63046DA7A9693",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "angular",
+        "git",
+        "java",
+        "kafka",
+        "microservices",
+        "oracle",
+        "rest apis",
+        "spring boot"
+      ]
+    },
+    "5998415936": {
+      "id": "5998415936",
+      "title": "Lead Software Engineer",
+      "employer": "Apex Systems",
+      "date": "2026-12-10",
+      "location": "Amarillo, Potter County",
+      "text": "Job: 3059778 Job Description: Lead Software Engineer Location: Remote Role Overview The Lead Software Engineer provides end-to-end technical leadership, solution architecture, and hands-on delivery for an enterprise healthcare pharmacy application platform. This role translates complex clinical, operational, and business requirements into scalable, secure .NET and Microsoft Azure architectures. The position guides engineering teams from early technical discovery and proof of concept through pro…",
+      "url": "https://www.adzuna.com/land/ad/5998415936?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=420B5F97BC4DF77DE678B94678257936BB0F8319",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        ".net",
+        "microsoft azure"
+      ]
+    },
+    "5998545403": {
+      "id": "5998545403",
+      "title": "LabVIEW Software Engineer",
+      "employer": "Apex Systems",
+      "date": "2026-12-10",
+      "location": "Fort Sam Houston, Bexar County",
+      "text": "Job: 3041341 Job Description: LabVIEW Software Engineer Location: San Antonio, Texas (On-site) Role Overview We are seeking a Software Engineer to support the software development and integration team for the ATSSI II program. In this role, you will integrate existing test programs into a new development environment, working with engineering teams to migrate legacy systems and troubleshoot software-related issues. The primary focus is on software development and integration using LabVIEW and ob…",
+      "url": "https://www.adzuna.com/land/ad/5998545403?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=E5341E39E8171E5652932964F83A7D8E09AF485B",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "labview"
+      ]
+    },
+    "5993735106": {
+      "id": "5993735106",
+      "title": "Wireless Software Engineer",
+      "employer": "SIGNin Solutions Inc.",
+      "date": "2026-12-07",
+      "location": "Bee Cave, Travis County",
+      "text": "Role - Wireless Software Engineer Locations: Austin TX, Cupertino CA, San Diego CA, Los Angeles CA, Redmond WA. Required Qualifications • Bachelor's or Master's degree in Computer Science, Computer Engineering, Electrical Engineering, or a related field. • 6 years of experience in software development for wireless communication systems. • Strong software development experience in C/C++ and Python. • Experience developing software in Linux environments. • Solid understanding of 4G LTE, 5G NR, or…",
+      "url": "https://www.adzuna.com/land/ad/5993735106?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=C32B515D653F5867B22031DD6F359542E21D593B",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "4g lte",
+        "5g nr",
+        "c/c++",
+        "linux",
+        "python"
+      ]
+    },
+    "5963742539": {
+      "id": "5963742539",
+      "title": "Mid. Software Engineer",
+      "employer": "Ledgent Technology",
+      "date": "2026-11-12",
+      "location": "Plano, Collin County",
+      "text": "Job Title: Mid. Software Engineer Pay: $38.00 - $43.00 per hour Contract Period: 1 year Work location: Plano, Texas Role Overview We are seeking a hands-on individual contributor with strong technical skills and a proactive mindset to develop retail applications, automate workflows, and enhance internal tools. The role works directly with clients and stakeholders across multiple teams. Key Responsibilities Develop and maintain applications using React.js, JavaScript, HTML, CSS, REST APIs, and S…",
+      "url": "https://www.adzuna.com/land/ad/5963742539?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=B56BD36867E80343AAFF29117830B05B2A175148",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "css",
+        "html",
+        "javascript",
+        "react",
+        "rest apis"
+      ]
+    },
+    "5998405533": {
+      "id": "5998405533",
+      "title": "Sr Software Engineer",
+      "employer": "Apex Systems",
+      "date": "2026-12-10",
+      "location": "Highland Park, Dallas",
+      "text": "Job: 3059098 Job Description: Location: Dallas, TX | 100% Onsite Contract: 15 months Schedule: Monday-Friday, approximately 8:00 AM-5:00 PM We are seeking an experienced Software Development Engineer to join a technology team supporting cloud-based applications and infrastructure initiatives. This is a hands-on engineering opportunity for someone who enjoys building solutions, working within AWS environments, and using code and infrastructure-as-code to solve complex technical problems. The ide…",
+      "url": "https://www.adzuna.com/land/ad/5998405533?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=98A72480C8DA2333576451513422CCBBD3B5DF11",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "aws"
+      ]
+    },
+    "5989978241": {
+      "id": "5989978241",
+      "title": "Wireless Software Engineer",
+      "employer": "Rapsys Technologies",
+      "date": "2026-12-04",
+      "location": "Bee Cave, Travis County",
+      "text": "What You'll Do Design, develop, and enhance software features within wireless communication systems and protocol stacks. • Develop production-quality software in C/C++ and Python for Linux-based environments. • Analyze and debug complex issues across Layer 1 (PHY), Layer 2 (MAC/RLC/PDCP), and Layer 3 (RRC/NAS) protocols. • Investigate and troubleshoot issues across the full protocol stack, including areas outside your primary domain expertise, collaborating with development teams to drive root-…",
+      "url": "https://www.adzuna.com/land/ad/5989978241?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=C4BF270DDF0C38184876F591398B439EE3CED0D8",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "c/c++",
+        "linux",
+        "python"
+      ]
+    },
+    "6000213353": {
+      "id": "6000213353",
+      "title": "AWS Software Engineer",
+      "employer": "Tektree Systems Inc.",
+      "date": "2026-12-11",
+      "location": "Plano, Collin County",
+      "text": "• Design, develop, and maintain robust, scalable, and secure backend applications using Java J2EE, Spring Boot, MicroServices with AWS Cloud experience and proficiency in Lambda / ECS, S3, SQS / SNS. • Build and optimize RESTful APIs and microservices to support front-end applications and third-party integrations. • Collaborate with cross-functional teams, including product managers, designers, and other developers, to deliver high-quality software solutions. • Write clean, efficient, and well-…",
+      "url": "https://www.adzuna.com/land/ad/6000213353?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=C4DC9EE4330A240F62AE83FD5036AA2D07E79A15",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "aws cloud",
+        "ecs",
+        "java j2ee",
+        "lambda",
+        "microservices",
+        "s3",
+        "spring boot",
+        "sqs / sns"
+      ]
+    },
+    "5981138323": {
+      "id": "5981138323",
+      "title": "Software Engineer, Flight Software (Starship)",
+      "employer": "SpaceX",
+      "date": "2026-11-27",
+      "location": "Texas, US",
+      "text": "SpaceX was founded under the belief that a future where humanity is out exploring the stars is fundamentally more exciting than one where we are not. Today SpaceX is actively developing the technologies to make this possible, with the ultimate goal of enabling human life on Mars. SOFTWARE ENGINEER, FLIGHT SOFTWARE (STARSHIP) SpaceX's Starship spacecraft and Super Heavy rocket (collectively referred to as Starship) represent a fully reusable transportation system designed to carry both crew and …",
+      "url": "https://www.adzuna.com/land/ad/5981138323?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=E729EB51781F3398A834B728DE1CC08C9F27239D",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5973283854": {
+      "id": "5973283854",
+      "title": "Software Engineer, Design Software (Starship)",
+      "employer": "SpaceX",
+      "date": "2026-11-20",
+      "location": "Texas, US",
+      "text": "SpaceX was founded under the belief that a future where humanity is out exploring the stars is fundamentally more exciting than one where we are not. Today SpaceX is actively developing the technologies to make this possible, with the ultimate goal of enabling human life on Mars. SOFTWARE ENGINEER, DESIGN SOFTWARE (STARSHIP) Starship is SpaceX's next generation launch platform that will take humans to the Moon, Mars, and beyond. It is designed to be cost-effective, mass manufacturable, and rapi…",
+      "url": "https://www.adzuna.com/land/ad/5973283854?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=F3E79CC75058AEB1FAACDF56A5D9BFAB334D24AE",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5990067124": {
+      "id": "5990067124",
+      "title": "Lead, Software Engineering (Embedded)",
+      "employer": "Harris Corporation",
+      "date": "2026-12-04",
+      "location": "Richardson, Dallas",
+      "text": "L3Harris is dedicated to recruiting and developing high-performing talent who are passionate about what they do. Our employees are unified in a shared dedication to our customers' mission and quest for professional growth. L3Harris provides an inclusive, engaging environment designed to empower employees and promote work-life success. Fundamental to our culture is an unwavering focus on values, dedication to our communities, and commitment to excellence in everything we do. L3Harris is the Trus…",
+      "url": "https://www.adzuna.com/land/ad/5990067124?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=51EA4624C747E9AF116062789F436F92AD99AB41",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5989976703": {
+      "id": "5989976703",
+      "title": "Software Engineer (Mid-Level)",
+      "employer": "Judge Group, Inc.",
+      "date": "2026-12-04",
+      "location": "South Lake, Tarrant County",
+      "text": "Location: Southlake, TX Salary: $50.00 USD Hourly - $55.00 USD Hourly Description: Our client is currently seeking a Software Engineer (Mid-Level) Location: Hybrid in Austin, TX or Southlake, TX (4 days a week onsite) Employment Type: Contract-to-Hire (6-8 months to full-time conversion; no visa sponsorship available) About the Role As a Senior Software Engineer, you will partner with engineering, product, and business teams to design, build, and maintain high-throughput backend systems and clo…",
+      "url": "https://www.adzuna.com/land/ad/5989976703?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=C212A706AA76CF4AF1595686847FF62EA482B131",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5990076580": {
+      "id": "5990076580",
+      "title": "Specialist, Software Engineering (Embedded)",
+      "employer": "Harris Corporation",
+      "date": "2026-12-04",
+      "location": "Richardson, Dallas",
+      "text": "L3Harris is dedicated to recruiting and developing high-performing talent who are passionate about what they do. Our employees are unified in a shared dedication to our customers' mission and quest for professional growth. L3Harris provides an inclusive, engaging environment designed to empower employees and promote work-life success. Fundamental to our culture is an unwavering focus on values, dedication to our communities, and commitment to excellence in everything we do. L3Harris is the Trus…",
+      "url": "https://www.adzuna.com/land/ad/5990076580?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=765031C27120DCE5F75D7AFD6C333B6C6E9EE15A",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5989978863": {
+      "id": "5989978863",
+      "title": "GNC Software Engineer (Starship)",
+      "employer": "SpaceX",
+      "date": "2026-12-04",
+      "location": "Texas, US",
+      "text": "SpaceX was founded under the belief that a future where humanity is out exploring the stars is fundamentally more exciting than one where we are not. Today SpaceX is actively developing the technologies to make this possible, with the ultimate goal of enabling human life on Mars. GNC SOFTWARE ENGINEER (STARSHIP) SpaceX is hiring a software engineer embedded in the Starship Guidance, Navigation, and Control (GNC) team. Starship GNC performs trajectory design and vehicle simulation and participat…",
+      "url": "https://www.adzuna.com/land/ad/5989978863?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=2FA205F7190FD49CF70AE2F35D854562B8C2515C",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5973283770": {
+      "id": "5973283770",
+      "title": "Principal Application Software Engineer",
+      "employer": "Oracle Corporation",
+      "date": "2026-11-20",
+      "location": "Trammells, Harris County",
+      "text": "Job Description Oracle's Global Test Infrastructure (GTI) team is seeking a Principal Application Software Engineer to develop, modernize, and secure the software and infrastructure supporting Oracle's global hardware manufacturing operations. This hands-on technical role focuses on software development, infrastructure automation, cybersecurity enhancements, and systems monitoring across a globally distributed manufacturing test environment. The ideal candidate combines strong software engineer…",
+      "url": "https://www.adzuna.com/land/ad/5973283770?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=0E4655382D6FEB8B4417264845F83E81D6CDF54B",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5982147581": {
+      "id": "5982147581",
+      "title": "Principal Propulsion Software Engineer",
+      "employer": "SpaceX",
+      "date": "2026-11-28",
+      "location": "Texas, US",
+      "text": "SpaceX was founded under the belief that a future where humanity is out exploring the stars is fundamentally more exciting than one where we are not. Today SpaceX is actively developing the technologies to make this possible, with the ultimate goal of enabling human life on Mars. PRINCIPAL PROPULSION SOFTWARE ENGINEER (STARSHIP) This role has broad latitude to build both conventional software and AI-assisted tools that predict physics that current methods do not model well. You will architect t…",
+      "url": "https://www.adzuna.com/land/ad/5982147581?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=041595A47FF06FE04178A26B6567179B3248ABB7",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5998729090": {
+      "id": "5998729090",
+      "title": "Specialist, GNC Software Engineer",
+      "employer": "Harris Corporation",
+      "date": "2026-12-10",
+      "location": "Richardson, Dallas",
+      "text": "L3Harris is dedicated to recruiting and developing high-performing talent who are passionate about what they do. Our employees are unified in a shared dedication to our customers' mission and quest for professional growth. L3Harris provides an inclusive, engaging environment designed to empower employees and promote work-life success. Fundamental to our culture is an unwavering focus on values, dedication to our communities, and commitment to excellence in everything we do. L3Harris is the Trus…",
+      "url": "https://www.adzuna.com/land/ad/5998729090?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=4DA350DF6AB9DE0CAEE7C1BB4E665169559CF87C",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5977597160": {
+      "id": "5977597160",
+      "title": "Senior Associate, Software Engineering",
+      "employer": "Harris Corporation",
+      "date": "2026-11-24",
+      "location": "Greenville, Hunt County",
+      "text": "L3Harris is dedicated to recruiting and developing high-performing talent who are passionate about what they do. Our employees are unified in a shared dedication to our customers' mission and quest for professional growth. L3Harris provides an inclusive, engaging environment designed to empower employees and promote work-life success. Fundamental to our culture is an unwavering focus on values, dedication to our communities, and commitment to excellence in everything we do. L3Harris is the Trus…",
+      "url": "https://www.adzuna.com/land/ad/5977597160?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=914E6CACC56FC6481A415BEA3C27D37F64F19E51",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5965060422": {
+      "id": "5965060422",
+      "title": "Senior Software Engineer in Test",
+      "employer": "Eliassen Group",
+      "date": "2026-11-13",
+      "location": "Westlake, Denton County",
+      "text": "Description: On-site in Westlake, TX Our client seeks a Senior Software Engineer in Test to design, develop, and maintain automated testing solutions for HIPAA-compliant applications and platforms. You will establish and enhance automation frameworks, build reusable components, and drive quality engineering practices across Agile teams. Focus areas include API and integration testing, data validation, continuous testing, and CI/CD integration to accelerate reliable delivery. Due to client requi…",
+      "url": "https://www.adzuna.com/land/ad/5965060422?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=45E0E3C13B23F4CE811F0F6DCFE5019CC9F9D55C",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "api",
+        "ci/cd"
+      ]
+    },
+    "5989973342": {
+      "id": "5989973342",
+      "title": "Principal Platform Software Engineer",
+      "employer": "Oracle Corporation",
+      "date": "2026-12-04",
+      "location": "Bee Cave, Travis County",
+      "text": "Job Description Join the team building Oracle Cloud Infrastructure's state of the art observability platform, powering visibility and operational intelligence for both OCI's internal cloud services and customers running mission-critical workloads on OCI. OCI Logging and Monitoring serve as foundational platforms used by OCI engineering teams to operate and troubleshoot hundreds of cloud services while also enabling customers to monitor, analyze, and gain insights into their own applications and…",
+      "url": "https://www.adzuna.com/land/ad/5989973342?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=EFC2A2323786B7266FDF7ED056E9DC8A0D0A0D77",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5977596739": {
+      "id": "5977596739",
+      "title": "Senior Specialist, Software Engineering",
+      "employer": "Harris Corporation",
+      "date": "2026-11-24",
+      "location": "Greenville, Hunt County",
+      "text": "L3Harris is dedicated to recruiting and developing high-performing talent who are passionate about what they do. Our employees are unified in a shared dedication to our customers' mission and quest for professional growth. L3Harris provides an inclusive, engaging environment designed to empower employees and promote work-life success. Fundamental to our culture is an unwavering focus on values, dedication to our communities, and commitment to excellence in everything we do. L3Harris is the Trus…",
+      "url": "https://www.adzuna.com/land/ad/5977596739?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=31D4CDC864FD0E653EEB930B71F6C05ACBE12FE0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5973283151": {
+      "id": "5973283151",
+      "title": "Senior Platform Software Engineer",
+      "employer": "Oracle Corporation",
+      "date": "2026-11-20",
+      "location": "Bee Cave, Travis County",
+      "text": "Job Description As a Software Developer 3 (IC3) in Oracle Cloud Infrastructure (OCI), you will design, develop, and operate highly scalable, secure, and reliable cloud services. You will work with senior engineers and architects to build distributed systems that power Oracle Cloud while taking ownership of well-defined service components from design through production operations. Responsibilities Key Responsibilities Design, develop, test, and maintain cloud-native services and microservices. B…",
+      "url": "https://www.adzuna.com/land/ad/5973283151?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=57C5002DEFA5F7C2E6857BECFF919DC50276F9E4",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "microservices"
+      ]
+    },
+    "5993502107": {
+      "id": "5993502107",
+      "title": "Principal Software Engineer - Search Infra",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Highland Park, Dallas",
+      "text": "Were looking for a Principal Software Engineer to join the Elasticsearch - Search Infra team. This globally-distributed team of experienced engineers focuses on delivering a robust and feature-rich search experience, including contributing to improving the search experience in Lucene. This is a principal software engineering role that entails using your vast knowledge in this space in order to define, direct, and build the next generation of Elasticsearch capabilities. This role provides techni…",
+      "url": "https://www.adzuna.com/land/ad/5993502107?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=8F52AB1C8C793CFEA1B9431EDC26A8DC85EA4FEB",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "elasticsearch",
+        "lucene"
+      ]
+    },
+    "5993502164": {
+      "id": "5993502164",
+      "title": "Principal Software Engineer - Search Infra",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Trammells, Harris County",
+      "text": "Were looking for a Principal Software Engineer to join the Elasticsearch - Search Infra team. This globally-distributed team of experienced engineers focuses on delivering a robust and feature-rich search experience, including contributing to improving the search experience in Lucene. This is a principal software engineering role that entails using your vast knowledge in this space in order to define, direct, and build the next generation of Elasticsearch capabilities. This role provides techni…",
+      "url": "https://www.adzuna.com/land/ad/5993502164?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=D9EA13C994AAF4980981BAA3290C2ED6BB332FEC",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "elasticsearch",
+        "lucene"
+      ]
+    },
+    "5993502432": {
+      "id": "5993502432",
+      "title": "Principal Software Engineer - Search Infra",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Bee Cave, Travis County",
+      "text": "Were looking for a Principal Software Engineer to join the Elasticsearch - Search Infra team. This globally-distributed team of experienced engineers focuses on delivering a robust and feature-rich search experience, including contributing to improving the search experience in Lucene. This is a principal software engineering role that entails using your vast knowledge in this space in order to define, direct, and build the next generation of Elasticsearch capabilities. This role provides techni…",
+      "url": "https://www.adzuna.com/land/ad/5993502432?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=143F062D15A00E37DEAE033D9EA211AF161881F6",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "elasticsearch",
+        "lucene"
+      ]
+    },
+    "5983861164": {
+      "id": "5983861164",
+      "title": "Senior Principal Software Engineer, Ruby",
+      "employer": "Procore",
+      "date": "2026-11-30",
+      "location": "Bee Cave, Travis County",
+      "text": "We’re looking for a Senior Principal Software Engineer to join Procore’s Workflows team. In this role, you’ll have the unique opportunity to drive the next generation of construction platform initiatives in a global SaaS infrastructure. You’ll work with our dedicated and talented team spanning Engineering, Product Management, UX and Architects to create and scale the next generation Procore experience on our web platform. You’ll bring your deep experience in Web, Backend, UI/UX, Micro Front-end…",
+      "url": "https://www.adzuna.com/land/ad/5983861164?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=0E915A38469B2F13FCC57070AB52C9D2EE30B7DF",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "saas"
+      ]
+    },
+    "5989981226": {
+      "id": "5989981226",
+      "title": "Network Automation Software Engineer or Telecom OSS/BSS Software Engineer",
+      "employer": "HRCS LLC",
+      "date": "2026-12-04",
+      "location": "Highland Park, Dallas",
+      "text": "Hello, Job Title : Network Automation Software Engineer or Telecom OSS/BSS Software Engineer Location : Dallas, TX Please share me Suitable resumes: Required Skills & Qualifications Software Engineering Strong, hands-on experience in Java (8/11/17) and J2EE (Servlets, JPA/Hibernate, JMS, EJB, Spring/Spring Boot). Proven experience designing and building microservices and RESTful APIs. Experience with Docker, Kubernetes, Helm and CI/CD tooling (Jenkins, GitHub Actions or Azure DevOps). Working k…",
+      "url": "https://www.adzuna.com/land/ad/5989981226?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=181417EB3A3D47393294B55FE812C2E06772579B",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "docker",
+        "helm",
+        "j2ee",
+        "java",
+        "jenkins",
+        "kubernetes",
+        "spring",
+        "spring boot"
+      ]
+    },
+    "5983862005": {
+      "id": "5983862005",
+      "title": "Senior Software Engineer, AI Platform",
+      "employer": "Procore",
+      "date": "2026-11-30",
+      "location": "Bee Cave, Travis County",
+      "text": "Procore Technologies is the leading technology partner for every stage of construction. We empower construction teams to drive efficiency and mitigate risk through actionable AI & data-driven insights. For over 20 years, we have been transforming the industry with purpose-built solutions for construction professionals and we’re looking for talented people to help us build together. We are looking for a Senior Software Engineer to ensure the platform infrastructure powering our AI agents remains…",
+      "url": "https://www.adzuna.com/land/ad/5983862005?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=C275CC30AA5BAD6F0F8A3EC4C749C433DE1E0F87",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5993502122": {
+      "id": "5993502122",
+      "title": "Principal Software Engineer - Vector Search",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Trammells, Harris County",
+      "text": "Were looking for a Principal Software Engineer to join the Elasticsearch - Search team. This globally-distributed team of expert engineers focuses on delivering a robust and feature-rich search experience, including contributing to improving the search experience in Lucene. This is a principal software engineering role that focuses on enhancing the vector similarity search functionality within Elasticsearch, covering the design and implementation of new vector search features, enhancements to e…",
+      "url": "https://www.adzuna.com/land/ad/5993502122?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=9A2544BA00C00A52CED274646D031AADD621E11F",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "elasticsearch",
+        "lucene"
+      ]
+    },
+    "5993502929": {
+      "id": "5993502929",
+      "title": "Principal Software Engineer - Vector Search",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Bee Cave, Travis County",
+      "text": "Were looking for a Principal Software Engineer to join the Elasticsearch - Search team. This globally-distributed team of expert engineers focuses on delivering a robust and feature-rich search experience, including contributing to improving the search experience in Lucene. This is a principal software engineering role that focuses on enhancing the vector similarity search functionality within Elasticsearch, covering the design and implementation of new vector search features, enhancements to e…",
+      "url": "https://www.adzuna.com/land/ad/5993502929?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=CFC48408EA3402BB00CE815EBE30832C75976575",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "elasticsearch",
+        "lucene"
+      ]
+    },
+    "5993502139": {
+      "id": "5993502139",
+      "title": "Principal Software Engineer - Vector Search",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Highland Park, Dallas",
+      "text": "Were looking for a Principal Software Engineer to join the Elasticsearch - Search team. This globally-distributed team of expert engineers focuses on delivering a robust and feature-rich search experience, including contributing to improving the search experience in Lucene. This is a principal software engineering role that focuses on enhancing the vector similarity search functionality within Elasticsearch, covering the design and implementation of new vector search features, enhancements to e…",
+      "url": "https://www.adzuna.com/land/ad/5993502139?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=0A62DED770CC5BD840BA32167EFC4E140BFB7E7B",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "elasticsearch",
+        "lucene"
+      ]
+    },
+    "5983861431": {
+      "id": "5983861431",
+      "title": "Principal Software Engineer - Infrastructure Platform",
+      "employer": "Procore",
+      "date": "2026-11-30",
+      "location": "Bee Cave, Travis County",
+      "text": "We are looking for a Principal Software Engineer to join Procore’s Government Engineering team as the technical lead for how our FedRAMP platform is provisioned, organized, and governed. This is a hands-on architecture and engineering role: you will set the direction for infrastructure as code across the authorization boundary, build the provisioning systems that stamp out compliant accounts, environments, and clusters, and write the software that makes that infrastructure self-service, auditab…",
+      "url": "https://www.adzuna.com/land/ad/5983861431?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=526FDBD496880D831B4C5DF210C01FD9B3377E0A",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "fedramp"
+      ]
+    },
+    "5993502311": {
+      "id": "5993502311",
+      "title": "Senior Software Engineer - Performance Tuning",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Highland Park, Dallas",
+      "text": "Elastic, the Search AI Company, enables everyone to find the answers they need in real time, using all their data, at scale — unleashing the potential of businesses and people. The Elastic Search AI Platform, used by more than 50% of the Fortune 500, brings together the precision of search and the intelligence of AI to enable everyone to accelerate the results that matter. By taking advantage of all structured and unstructured data — securing and protecting private information more effectively …",
+      "url": "https://www.adzuna.com/land/ad/5993502311?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=BE700AEAE21D1C2BD372E950C89A19F808D77BB1",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "search ai"
+      ]
+    },
+    "5993502952": {
+      "id": "5993502952",
+      "title": "Senior Software Engineer - Performance Tuning",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Bee Cave, Travis County",
+      "text": "Elastic, the Search AI Company, enables everyone to find the answers they need in real time, using all their data, at scale — unleashing the potential of businesses and people. The Elastic Search AI Platform, used by more than 50% of the Fortune 500, brings together the precision of search and the intelligence of AI to enable everyone to accelerate the results that matter. By taking advantage of all structured and unstructured data — securing and protecting private information more effectively …",
+      "url": "https://www.adzuna.com/land/ad/5993502952?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=93D269F7C53DA35572CB8DA0CDD24A277DA78FBB",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "search ai"
+      ]
+    },
+    "5993502863": {
+      "id": "5993502863",
+      "title": "Senior Software Engineer - Performance Tuning",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Trammells, Harris County",
+      "text": "Elastic, the Search AI Company, enables everyone to find the answers they need in real time, using all their data, at scale — unleashing the potential of businesses and people. The Elastic Search AI Platform, used by more than 50% of the Fortune 500, brings together the precision of search and the intelligence of AI to enable everyone to accelerate the results that matter. By taking advantage of all structured and unstructured data — securing and protecting private information more effectively …",
+      "url": "https://www.adzuna.com/land/ad/5993502863?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=2DEA43204D3327EA0EE2F04BC1CBEACB719482E6",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "search ai"
+      ]
+    },
+    "5993502173": {
+      "id": "5993502173",
+      "title": "Principal Software Engineer - Performance Tuning",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Highland Park, Dallas",
+      "text": "Elastic, the Search AI Company, enables everyone to find the answers they need in real time, using all their data, at scale — unleashing the potential of businesses and people. The Elastic Search AI Platform, used by more than 50% of the Fortune 500, brings together the precision of search and the intelligence of AI to enable everyone to accelerate the results that matter. By taking advantage of all structured and unstructured data — securing and protecting private information more effectively …",
+      "url": "https://www.adzuna.com/land/ad/5993502173?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=6294EB1C9E5BCA5E0D3BA94E067FEC6A60E09AC0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "search ai"
+      ]
+    },
+    "5993502930": {
+      "id": "5993502930",
+      "title": "Principal Software Engineer - Performance Tuning",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Bee Cave, Travis County",
+      "text": "Elastic, the Search AI Company, enables everyone to find the answers they need in real time, using all their data, at scale — unleashing the potential of businesses and people. The Elastic Search AI Platform, used by more than 50% of the Fortune 500, brings together the precision of search and the intelligence of AI to enable everyone to accelerate the results that matter. By taking advantage of all structured and unstructured data — securing and protecting private information more effectively …",
+      "url": "https://www.adzuna.com/land/ad/5993502930?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=A1E9C53351C9B56FA4BD63F782B1AAED74743185",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "search ai"
+      ]
+    },
+    "5993502156": {
+      "id": "5993502156",
+      "title": "Principal Software Engineer - Performance Tuning",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Trammells, Harris County",
+      "text": "Elastic, the Search AI Company, enables everyone to find the answers they need in real time, using all their data, at scale — unleashing the potential of businesses and people. The Elastic Search AI Platform, used by more than 50% of the Fortune 500, brings together the precision of search and the intelligence of AI to enable everyone to accelerate the results that matter. By taking advantage of all structured and unstructured data — securing and protecting private information more effectively …",
+      "url": "https://www.adzuna.com/land/ad/5993502156?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=72EBD3F5A64027A373C1487F7516F21720F165A3",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "search ai"
+      ]
+    },
+    "5993502129": {
+      "id": "5993502129",
+      "title": "Principal Software Engineer - Storage Engine",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Bee Cave, Travis County",
+      "text": "Elastic, the Search AI Company, enables everyone to find the answers they need in real time, using all their data, at scale — unleashing the potential of businesses and people. The Elastic Search AI Platform, used by more than 50% of the Fortune 500, brings together the precision of search and the intelligence of AI to enable everyone to accelerate the results that matter. By taking advantage of all structured and unstructured data — securing and protecting private information more effectively …",
+      "url": "https://www.adzuna.com/land/ad/5993502129?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=354CB57DB135CD2BED195115F74160853AF67241",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "search ai"
+      ]
+    },
+    "5993502409": {
+      "id": "5993502409",
+      "title": "Principal Software Engineer - Storage Engine",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Trammells, Harris County",
+      "text": "Elastic, the Search AI Company, enables everyone to find the answers they need in real time, using all their data, at scale — unleashing the potential of businesses and people. The Elastic Search AI Platform, used by more than 50% of the Fortune 500, brings together the precision of search and the intelligence of AI to enable everyone to accelerate the results that matter. By taking advantage of all structured and unstructured data — securing and protecting private information more effectively …",
+      "url": "https://www.adzuna.com/land/ad/5993502409?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=54579CF6EEB17DAE21FB1840A408A73FE6DAFA18",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "search ai"
+      ]
+    },
+    "5993502232": {
+      "id": "5993502232",
+      "title": "Principal Software Engineer - Storage Engine",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Highland Park, Dallas",
+      "text": "Elastic, the Search AI Company, enables everyone to find the answers they need in real time, using all their data, at scale — unleashing the potential of businesses and people. The Elastic Search AI Platform, used by more than 50% of the Fortune 500, brings together the precision of search and the intelligence of AI to enable everyone to accelerate the results that matter. By taking advantage of all structured and unstructured data — securing and protecting private information more effectively …",
+      "url": "https://www.adzuna.com/land/ad/5993502232?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=4F61DAECF1566FBD033427CE355DABA3F90D4189",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "search ai"
+      ]
+    },
+    "5993502240": {
+      "id": "5993502240",
+      "title": "Senior Software Engineer - Vector Search",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Trammells, Harris County",
+      "text": "Elastic, the Search AI Company, enables everyone to find the answers they need in real time, using all their data, at scale — unleashing the potential of businesses and people. The Elastic Search AI Platform, used by more than 50% of the Fortune 500, brings together the precision of search and the intelligence of AI to enable everyone to accelerate the results that matter. By taking advantage of all structured and unstructured data — securing and protecting private information more effectively …",
+      "url": "https://www.adzuna.com/land/ad/5993502240?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=F458B06FC73FB4124AA4F11FDE8D2B74A78332BB",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "search ai"
+      ]
+    },
+    "5993502878": {
+      "id": "5993502878",
+      "title": "Senior Software Engineer - Vector Search",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Bee Cave, Travis County",
+      "text": "Elastic, the Search AI Company, enables everyone to find the answers they need in real time, using all their data, at scale — unleashing the potential of businesses and people. The Elastic Search AI Platform, used by more than 50% of the Fortune 500, brings together the precision of search and the intelligence of AI to enable everyone to accelerate the results that matter. By taking advantage of all structured and unstructured data — securing and protecting private information more effectively …",
+      "url": "https://www.adzuna.com/land/ad/5993502878?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=4E3022AD0CD6F3F8250A8D6EFB7F10D65D6557B9",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "search ai"
+      ]
+    },
+    "5993502932": {
+      "id": "5993502932",
+      "title": "Senior Software Engineer - Vector Search",
+      "employer": "Elastic",
+      "date": "2026-12-07",
+      "location": "Highland Park, Dallas",
+      "text": "Elastic, the Search AI Company, enables everyone to find the answers they need in real time, using all their data, at scale — unleashing the potential of businesses and people. The Elastic Search AI Platform, used by more than 50% of the Fortune 500, brings together the precision of search and the intelligence of AI to enable everyone to accelerate the results that matter. By taking advantage of all structured and unstructured data — securing and protecting private information more effectively …",
+      "url": "https://www.adzuna.com/land/ad/5993502932?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=9EB45E806A9F3BF1269CA3969D74885EDB33ACFB",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "search ai"
+      ]
+    },
+    "5988076392": {
+      "id": "5988076392",
+      "title": "C++ Software Engineer- Global Market Maker",
+      "employer": "Oxford Knight",
+      "date": "2026-12-03",
+      "location": "Bee Cave, Travis County",
+      "text": "Salary Range: Up to $200k base  bonus Locations: New York City, Chicago or Austin My client is a tech-focused market-maker with groundbreaking success in the high frequency trading space, looking to hire Software Engineers for their HFT team focused on designing, improving and executing fully automated trading strategies using machine learning. In this role, you'll own complex technical projects and help shape the direction of the trading infrastructure. As a software engineer at this firm, you…",
+      "url": "https://www.adzuna.com/land/ad/5988076392?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=A47EFB34E7079FFAE32AF0BA36331256885018D6",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "machine learning"
+      ]
+    },
+    "5996243683": {
+      "id": "5996243683",
+      "title": "Scientific Software Engineer - C++",
+      "employer": "Pantheon",
+      "date": "2026-12-09",
+      "location": "Kohrville, Harris County",
+      "text": "Overview Your code helps geoscientists see deep below the earth’s surface. As a Scientific Software Engineer, you build and support the seismic imaging software a leading energy company uses to find oil and gas. You work side by side with geoscientists and researchers, and your code runs on a world-class high-performance computing (HPC) system. Success means faster, more reliable imaging, so scientists get answers sooner. Responsibilities Develop and support seismic imaging applications as part…",
+      "url": "https://www.adzuna.com/land/ad/5996243683?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=D5E137ED6E3F2B30F22E76187C82F711606C3FA1",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "hpc"
+      ]
+    },
+    "5989981122": {
+      "id": "5989981122",
+      "title": "Software Engineer & System Analyst",
+      "employer": "SBS Corp.",
+      "date": "2026-12-04",
+      "location": "Trammells, Harris County",
+      "text": "SAI Business Solutions (SBS) is currently seeking talented professionals for the following positions: Software Engineer System Analyst Primary Work Location: Houston, TX Relocation: Primary worksite is Houston TX but relocation is possible. If you are interested in exploring these opportunities or know someone who would be a great fit, please send your resume to:",
+      "url": "https://www.adzuna.com/land/ad/5989981122?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=AC0168DA9DA55C110F3A7988AD83F4CF8E93BAA0",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "5989976862": {
+      "id": "5989976862",
+      "title": "Full Stack Software Engineer",
+      "employer": "Charter Global, Inc.",
+      "date": "2026-12-04",
+      "location": "Highland Park, Dallas",
+      "text": "Job Title: Full Stack Software Engineer Duration: 6 months contract Number of Positions: 4 roles This is a hybrid role requiring onsite support every other week Monday-Friday. Ideally candidates will be located in Dallas, TX; Raleigh, NC; San Antonio, TX; or Alpharetta, GA. Job Overview: We are seeking an experienced Full Stack Software Engineer with 5–9 years of relevant software development experience to design, develop, integrate, and support enterprise applications across frontend, backend,…",
+      "url": "https://www.adzuna.com/land/ad/5989976862?se=IAGfkh328RGaY4_URgTMiA&utm_medium=api&utm_source=44e17ad0&v=B44BB5EDC4FA50405F9F35D3A8E34734B4869959",
+      "low": null,
+      "high": null,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "backend",
+        "frontend"
       ]
     }
   }

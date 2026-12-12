@@ -1,0 +1,122 @@
+{
+  "as_of": "2026-12-12",
+  "request": "Analyst",
+  "history": [
+    {
+      "questions": [
+        "What type of Analyst are you looking for (e.g., Data, Business, Financial, or any specialty)?",
+        "Which city or region and country should the search cover?"
+      ],
+      "answers": "Data analyst roles at New York City municipal agencies."
+    }
+  ],
+  "queries": [
+    {
+      "source": "nyc",
+      "title": "Data Analyst",
+      "location": "New York City",
+      "country": "us",
+      "days": 30
+    },
+    {
+      "source": "nyc",
+      "title": "Data Analyst",
+      "location": "New York City",
+      "country": "us",
+      "days": 90
+    },
+    {
+      "source": "nyc",
+      "title": "Data Analyst",
+      "location": "New York City",
+      "country": "us",
+      "days": 180
+    }
+  ],
+  "target": 6,
+  "evidence": {
+    "811788": {
+      "id": "811788",
+      "title": "Senior Data Analyst for the Division of Budget & Program Operations (City HAP Program)",
+      "employer": "HOUSING PRESERVATION & DVLPMNT",
+      "date": "2026-11-18",
+      "location": "100 Gold Street",
+      "text": " About The Agency:   The Department of Housing Preservation and Development (HPD) oversees housing standards across all 3.7 million homes in New York City.     As the nation’s largest municipal housing agency, HPD is responsible for building and preserving affordable housing, protecting tenants from harassment and displacement, and holding landlords accountable across the five boroughs. Under Commissioner Dina Levy and the Mamdani Administration, HPD is pursuing an ambitious housing agenda focused on the needs of New York’s tenants. With a broad set of tools including standards enforcement, tenant resources, and the creation of new affordable housing, HPD is committed to making New York City a more affordable place for renters and homeowners alike.    Your Team:    The Office of Housing Access and Stability (“HAS”) consists of the divisions of Housing Opportunity, Tenant and Owner Resources, Housing Stability, Budget and Program Operations, and Program Policy and Innovation. The mission of the office is to ensure fair, efficient, and transparent access to affordable housing. The Office provides subsidies, placement services, and tools that connect New Yorkers to affordable housing and ensures vulnerable households in subsidized housing have the support they need to be safely housed. Housing Access is committed to expanding housing choices, affirmatively furthering fair housing, and stabilizing the financial health of buildings.       The Division of Budget and Program Operatio",
+      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=811788",
+      "low": 62868.0,
+      "high": 90000.0,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": []
+    },
+    "809731": {
+      "id": "809731",
+      "title": "Data Analyst, Bureau of Hepatitis, HIV, and STI",
+      "employer": "DEPT OF HEALTH/MENTAL HYGIENE",
+      "date": "2026-11-04",
+      "location": "42-09 28th Street",
+      "text": " The NYC Health Department’s Bureau of Hepatitis, HIV, and Sexually Transmitted Infections (BHHS), within the Division of Disease Control, oversees the City's response to viral hepatitis, HIV, and sexually transmitted infections (STIs). Its mission is to improve the lives of New Yorkers by ending transmission, illness, stigma, and inequities related to viral hepatitis, HIV, and STIs. BHHS does this through testing initiatives; prevention, care, and treatment programming; epidemiology and surveillance; training and technical assistance; community engagement; social marketing; policy advocacy; and racial equity and social justice initiatives. BHHS’s over 500 staff members work across eight programs: Administration, HIV Care and Treatment, HIV Epidemiology, HIV Prevention, Policy and External Affairs, Racial Equity and Social Justice Initiatives, STI, and Viral Hepatitis. BHHS seeks an experienced epidemiologist and data analyst for its STI Program. The Data Analyst will analyze surveillance, laboratory, and epidemiologic data; perform complex data analyses; prepare reports; and create data visualizations.  DUTIES WILL INCLUDE BUT NOT BE LIMITED TO: • Develop, manage and implement database queries; analyze data; and provide data interpretation for STI quality assurance, evaluation, program development, surveillance, and research • Access and analyze large data sets housed outside the Bureau (e.g., electronic medical records, hospital discharge data) • Produce data analyses, repor",
+      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=809731",
+      "low": 98159.0,
+      "high": 112883.0,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "complex data analyses",
+        "data interpretation",
+        "data visualizations",
+        "database queries",
+        "electronic medical records",
+        "epidemiology",
+        "quality assurance",
+        "surveillance"
+      ]
+    },
+    "808216": {
+      "id": "808216",
+      "title": "Senior Data Analyst, Strategic Operations and Performance Management",
+      "employer": "DEPT OF HEALTH/MENTAL HYGIENE",
+      "date": "2026-10-26",
+      "location": "42-09 28th Street",
+      "text": " The New York City Department of Health and Mental Hygiene (DOHMH) is a world-renowned agency with a long tradition of protecting and promoting health in the nation’s most culturally and linguistically diverse city. Our 7,000-plus team members bring an extraordinary array of languages, cultures, and experiences to bear on the work of public health. Our diversity fuels creativity because all perspectives are heard and valued. DOHMH aims to improve the health outcomes of all New Yorkers by centering persistent racial inequities and promotion of social justice at the core of its work. The Office of Strategic Operations and Performance Management (SOPM) in the Office of the Chief Operating Officer for DOHMH is responsible for leading the implementation of policy efforts across the agency. This office supports the overarching strategies of DOHMH, fosters organizational alignment with those strategies, and supplements divisional capacity as needed. SOPM supports the agency’s external, partner-facing public health programming through rapid development, deployment, and stewardship of data management tools.  Duties will include but not be limited to:  •\tUse existing technologies (R/Python/Pentaho/SQL) to develop a data pipeline from the current provider data warehouse to Salesforce using FHIR standards •\tDevelop a new provider data warehouse from existing DOHMH data sources •\tDevelop and share best practices around data integration with provider data •\tIdentify other public provider da",
+      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=808216",
+      "low": 87743.0,
+      "high": 95000.0,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "data integration",
+        "data warehouse",
+        "fhir standards",
+        "pentaho",
+        "python",
+        "r",
+        "salesforce",
+        "sql"
+      ]
+    },
+    "794580": {
+      "id": "794580",
+      "title": "Data Analyst & Program Evaluation Specialist, Bureau of Communicable Diseases",
+      "employer": "DEPT OF HEALTH/MENTAL HYGIENE",
+      "date": "2026-10-21",
+      "location": "42-09 28th Street",
+      "text": " The Bureau of Communicable Disease (BCD) oversees surveillance and investigations of more than 70 reportable diseases. This Communicable Diseases Data Analyst and Program Evaluation Specialist position sits in BCD’s Investigation and Response Unit.  DUTIES WILL INCLUDE BUT NOT BE LIMITED TO: The analyst will use data to evaluate disease investigation and surveillance processes and the progress of investigations. Under general direction, with very wide latitude for the exercise of independent judgment and initiative, they will perform the following duties: • Conduct and supervise subordinate staff conducting program evaluation, quality assurance, data analysis, and investigation of cases and outbreaks of infectious diseases.  • Develop and maintain routine monitoring metrics, dashboards, and reports to evaluate timeliness, accuracy and completeness of case investigation and data collection, and workflow performance over time. • Conduct descriptive and exploratory data analyses to assess work flow patterns and identify areas for improvement. • Design, implement and maintain data collection frame works and surveys to support disease investigation, quality improvement and research activities.  • Maintain records and document decisions, data definitions and evaluation findings to promote transparency, reproducibility, and sharing of knowledge.  • Prepare reports that include detailed analyses and findings for use within and outside of the Health Department. • Support and manage su",
+      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=794580",
+      "low": 98159.0,
+      "high": 112883.0,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "dashboards",
+        "data analysis",
+        "data collection",
+        "descriptive and exploratory data analyses",
+        "program evaluation",
+        "quality assurance",
+        "quality improvement",
+        "surveillance"
+      ]
+    }
+  }
+}

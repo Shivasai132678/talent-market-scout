@@ -1,0 +1,168 @@
+{
+  "summary": "The search for Civil Engineer in New York City (municipal agencies only) found 8 relevant postings across 3 identified employers. 8 postings contributed comparable pay ranges.",
+  "insights": [
+    {
+      "finding": "8 distinct relevant postings in the retrieved sample.",
+      "confidence": "Low",
+      "count": 8,
+      "ids": [
+        "808210",
+        "811475",
+        "811663",
+        "812053",
+        "809356",
+        "807127",
+        "807100",
+        "780091"
+      ]
+    },
+    {
+      "finding": "8 postings dated within the last 30 days.",
+      "confidence": "Low",
+      "count": 8,
+      "ids": [
+        "808210",
+        "811475",
+        "811663",
+        "812053",
+        "809356",
+        "807127",
+        "807100",
+        "780091"
+      ]
+    },
+    {
+      "finding": "DEPARTMENT OF TRANSPORTATION listed 5 postings.",
+      "confidence": "Low",
+      "count": 5,
+      "ids": [
+        "811475",
+        "811663",
+        "812053",
+        "807127",
+        "807100"
+      ]
+    },
+    {
+      "finding": "DEPT OF ENVIRONMENT PROTECTION listed 2 postings.",
+      "confidence": "Low",
+      "count": 2,
+      "ids": [
+        "809356",
+        "780091"
+      ]
+    },
+    {
+      "finding": "NYC HOUSING AUTHORITY listed 1 posting.",
+      "confidence": "Low",
+      "count": 1,
+      "ids": [
+        "808210"
+      ]
+    },
+    {
+      "finding": "Pay disclosed in 8/8 postings (100%).",
+      "confidence": "Low",
+      "count": 8,
+      "ids": [
+        "808210",
+        "811475",
+        "811663",
+        "812053",
+        "809356",
+        "807127",
+        "807100",
+        "780091"
+      ]
+    },
+    {
+      "finding": "Median annualised midpoint USD 98,511. Middle 50% USD 82,929–117,086 per year.",
+      "confidence": "Low",
+      "count": 8,
+      "ids": [
+        "808210",
+        "811475",
+        "811663",
+        "812053",
+        "809356",
+        "807127",
+        "807100",
+        "780091"
+      ]
+    },
+    {
+      "finding": "autocad appeared in 5 postings.",
+      "confidence": "Low",
+      "count": 5,
+      "ids": [
+        "811475",
+        "811663",
+        "812053",
+        "807127",
+        "807100"
+      ]
+    },
+    {
+      "finding": "civil engineering appeared in 5 postings.",
+      "confidence": "Low",
+      "count": 5,
+      "ids": [
+        "811475",
+        "811663",
+        "812053",
+        "809356",
+        "780091"
+      ]
+    },
+    {
+      "finding": "bridge construction appeared in 3 postings.",
+      "confidence": "Low",
+      "count": 3,
+      "ids": [
+        "811475",
+        "811663",
+        "812053"
+      ]
+    },
+    {
+      "finding": "bridge design appeared in 3 postings.",
+      "confidence": "Low",
+      "count": 3,
+      "ids": [
+        "811475",
+        "811663",
+        "812053"
+      ]
+    },
+    {
+      "finding": "bridge inspections appeared in 3 postings.",
+      "confidence": "Low",
+      "count": 3,
+      "ids": [
+        "811475",
+        "811663",
+        "812053"
+      ]
+    }
+  ],
+  "title": "Civil Engineer",
+  "salary_band": "USD 82,929–117,086 per year",
+  "skills": [
+    "autocad",
+    "civil engineering",
+    "bridge construction",
+    "bridge design",
+    "bridge inspections"
+  ],
+  "outlook": "Competitive",
+  "reason": "Several employers advertise this profile. Compare pay and highlight the core skills.",
+  "notes": [
+    "nyc: searched ‘Civil Engineer’ in New York City, previous 30 days.",
+    "Retrieved records: 8. New IDs: 8. Relevant postings so far: 8.",
+    "Analysed 8 relevant postings from 8 evaluated IDs. Target 6.",
+    "NYC Open Data covers municipal agencies only. Worksites may be outside the city.",
+    "Requested preferences: New York City municipal agencies only",
+    "As of 2026-12-12. Annualisation assumes 2,080 hours or 260 workdays. Figures use posting range midpoints.",
+    "Outlook measures demand proxies only. Candidate supply and time to fill are unobserved."
+  ]
+}

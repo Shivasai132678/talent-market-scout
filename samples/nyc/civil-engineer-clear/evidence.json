@@ -1,0 +1,194 @@
+{
+  "as_of": "2026-12-12",
+  "request": "Civil Engineer, New York City municipal agencies",
+  "history": [],
+  "queries": [
+    {
+      "source": "nyc",
+      "title": "Civil Engineer",
+      "location": "New York City",
+      "country": "us",
+      "days": 30
+    }
+  ],
+  "target": 6,
+  "evidence": {
+    "808210": {
+      "id": "808210",
+      "title": "Civil Engineer",
+      "employer": "NYC HOUSING AUTHORITY",
+      "date": "2026-12-03",
+      "location": "Engineering Svcs & Oversight",
+      "text": " The New York City Housing Authority (NYCHA) is the nation’s oldest and largest public housing authority with more than 177,000 apartments, and responsibility for administering a citywide Section 8 leased housing program that serves over 150,000 additional tenants. NYCHA’s mission is to provide quality housing for New Yorkers that is sustainable, inclusive, and safe, while fostering opportunities for economic mobility.  NYCHA’s Asset & Capital Management (A&CM) Division leads the Authority’s capital, sustainability and resiliency programs that comprise a $6 billion capital projects portfolio – one of the largest in NY State – as well as a range of activities related to property modernization and strategic asset management. A&CM aims to preserve and modernize NYCHA buildings and apartments through strategic portfolio planning, comprehensive design standards, innovative financing and project delivery models, strong partnership with NYCHA residents and other stakeholders, and effective program and project management of capital investments. The Division also positions NYCHA’s housing portfolio for the future by piloting and scaling-up sustainable and resilient technologies and practices, improving residents’ quality of life while enhancing building performance. The work culture of the Division is strongly customer service oriented, collaborative and delivery-focused.  Architecture & Engineering Services (AES) partners closely with other A&CM departments to deliver capital projects",
+      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=808210",
+      "low": 110000.0,
+      "high": 120000.0,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "building performance",
+        "project management",
+        "property modernization",
+        "strategic asset management",
+        "strategic portfolio planning"
+      ]
+    },
+    "811475": {
+      "id": "811475",
+      "title": "Bureau of Bridges - Civil Engineer 1",
+      "employer": "DEPARTMENT OF TRANSPORTATION",
+      "date": "2026-12-03",
+      "location": "55 Water St Ny Ny",
+      "text": "1) Four years of full-time satisfactory experience in civil engineering work. A master’s degree in civil engineering from an accredited college may be substituted for one year of civil engineering experience. To be appointed to a Civil Engineering position in Bridges, candidate must possess one year of civil engineering experience in bridge design, bridge construction, bridge maintenance, or bridge inspections. 2) Have strong background in AutoCAD, Acrobat and MS office suite.  3) Ability to drive city owned vehicle. Preference will be given to those with a Motor Vehicle Driver’s License valid in the State of New York which may be required for certain assignments. If required, this license must be maintained for duration of appointment.  4.) Must be organized and be able to effectively and professionally communicate.  5.) Must be able to compose formal letters and emails. TO BE CONSIDERED FOR THIS POSITION CANDIDATE MUST BE SERVING PERMANENTLY IN THE TITLE. OR MUST HAVE FILED FOR THE UPCOMING EXAM.  **NOTE: FILING STARTED DECEMBER 2, 2026 THROUGH DECEMBER 22, 2026 FOR CIVIL ENGINEER PROMOTION EXAM # 7515 AND EXAM# 7020 FOR OPEN - COMPETITIVE.  PROOF OF FILING WILL BE REQUIRED**  The New York City Department of Transportation, Division of Bridges is responsible for managing the full life cycle of over 800 bridges and tunnels and over 600 retaining walls, ensuring safety of the public and ensuring mobility for all users. Team members may work on major project designs, oversee construction, oversee maintenance activities, perform engineering reviews and quality assurance tasks on some of the most iconic and complex projects in the City. Candidate will report directly to the Supervisor of the unit. They will conduct field visits to identify deficient structural conditions, perform structural analysis, prepare design plans and determine scope of work. Create detailed sketches, and designs repair protocols. Maintain an up-to-date record of outstanding repair requests, ensures timely repairs according to the urgency of the flag condition and routinely communicate with relevant DOT units and contractors to follow up on the status of repair requests and complete repairs as per NYS DOT Bridge Inspection Manual guidelines and the NYSDOT OSS Inventory and Inspection manual. Supervise and manage the coordination of repair request work with external units, ",
+      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=811475",
+      "low": 78740.0,
+      "high": 114033.0,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "autocad",
+        "bridge construction",
+        "bridge design",
+        "bridge inspections",
+        "bridge maintenance",
+        "civil engineering",
+        "structural analysis"
+      ]
+    },
+    "811663": {
+      "id": "811663",
+      "title": "BOB - Civil Engineer 3",
+      "employer": "DEPARTMENT OF TRANSPORTATION",
+      "date": "2026-12-02",
+      "location": "55 Water St Ny Ny",
+      "text": "1) Four years of full-time satisfactory experience in civil engineering work. A master’s degree in civil engineering from an accredited college may be substituted for one year of civil engineering experience. To be appointed to a Civil Engineering position in Bridges, candidate must possess one year of civil engineering experience in bridge design, bridge construction, bridge maintenance, or bridge inspections.  2) Have strong background in AutoCAD, Acrobat and MS office suite. 3.) Must be organized and be able to effectively and professionally communicate.  4.) Must be able to compose formal letters and emails 5.) Ability to drive city owned vehicle. Preference will be given to candidate who possess a driver's license valid in the state of New York with no restrictions. if required, this license must be maintained throughout the duration of employment in this assignment. CIVIL SERVICE TITLE: CIVIL ENGINEER 3  IN ORDER TO BE CONSIDERED FOR THIS POSITION CANDIDATE MUST BE SERVING PERMANENTLY IN THE TITLE, OR HAVE FILED FOR THE UPCOMING CIVIL SERVICE EXAM. FILING STARTS 12/2/26 - 12/22/26. OPEN-COMPETITIVE, EXAM # 7020, PROMOTION EXAM # 7515.   PROOF OF FILING WILL BE REQUIRED.   The New York City Department of Transportation, Division of Bridges is responsible for managing the full life cycle of over 800 bridges and tunnels and over 600 retaining walls, ensuring safety of the public and ensuring mobility for all users. Team members may work on major project designs, oversee construction, oversee maintenance activities, perform engineering reviews and quality assurance tasks on some of the most iconic and complex projects in the City. Candidate will report directly to the Supervisor of the unit. They will conduct field visits to identify deficient structural conditions, perform structural analysis, prepare design plans and determine scope of work. Create detailed sketches, and designs repair protocols. Maintain an up-to-date record of outstanding repair requests, ensures timely repairs according to the urgency of the flag condition and routinely communicate with relevant DOT units and contractors to follow up on the status of repair requests and complete repairs as per NYS DOT Bridge Inspection Manual guidelines and the NYSDOT OSS Inventory and Inspection manual. Supervise and manage the coordination of repair request work with external units, a",
+      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=811663",
+      "low": 104720.0,
+      "high": 141970.0,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "autocad",
+        "bridge construction",
+        "bridge design",
+        "bridge inspections",
+        "bridge maintenance",
+        "civil engineering",
+        "structural analysis"
+      ]
+    },
+    "812053": {
+      "id": "812053",
+      "title": "Bureau of Bridges-Civil Engineer III",
+      "employer": "DEPARTMENT OF TRANSPORTATION",
+      "date": "2026-12-02",
+      "location": "55 Water St Ny Ny",
+      "text": "1) Four years of full-time satisfactory experience in civil engineering work. A master’s degree in civil engineering from an accredited college may be substituted for one year of civil engineering experience. To be appointed to a Civil Engineering position in Bridges, candidate must possess one year of civil engineering experience in bridge design, bridge construction, bridge maintenance, or bridge inspections.  2) Have strong background in AutoCAD, Acrobat and MS office suite.  3.) Must be organized and be able to effectively and professionally communicate.  4.) Must be able to compose formal letters and emails 5.) Ability to drive city owned vehicle. Preference will be given to candidate who possess a driver's license valid in the state of New York with no restrictions. If required, this license must be maintained for duration of appointment in this assignment. MUST BE SERVING PERMANENTLY IN THE TITLE, OR MUST HAVE FILED FOR THE CIVIL SERVICE EXAM.** PLEASE NOTE: DEC 2, 2026 BEGINS THE ANTICIPATED FILING PERIOD FOR CIVIL ENGINEER PROMOTION EXAM NO. 7515 AND CIVIL ENGINEER OPEN COMPETITIVE EXAM NO. 7020.  PROOF OF FILING WILL BE REQUIRED**  The New York City Department of Transportation, Division of Bridges is responsible for managing the full life cycle of over 800 bridges and tunnels and over 600 retaining walls, ensuring safety of the public and ensuring mobility for all users. Team members may work on major project designs, oversee construction, oversee maintenance activities, perform engineering reviews and quality assurance tasks on some of the most iconic and complex projects in the City. Candidate will report directly to the Supervisor of the unit. They will conduct field visits to identify deficient structural conditions, perform structural analysis, prepare design plans and determine scope of work. Create detailed sketches, and designs repair protocols. Maintain an up-to-date record of outstanding repair requests, ensures timely repairs according to the urgency of the flag condition and routinely communicate with relevant DOT units and contractors to follow up on the status of repair requests and complete repairs as per NYS DOT Bridge Inspection Manual guidelines and the NYSDOT OSS Inventory and Inspection manual. Supervise and manage the coordination of repair request work with external units, agency divisions, and governm",
+      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=812053",
+      "low": 104720.0,
+      "high": 141970.0,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "autocad",
+        "bridge construction",
+        "bridge design",
+        "bridge inspections",
+        "bridge maintenance",
+        "civil engineering",
+        "structural analysis"
+      ]
+    },
+    "809356": {
+      "id": "809356",
+      "title": "Assistant Civil Engineer -Technical Reviewer",
+      "employer": "DEPT OF ENVIRONMENT PROTECTION",
+      "date": "2026-11-20",
+      "location": "59-17 Junction Blvd Corona Ny",
+      "text": "At least one (1) year of full-time civil engineering experience in building systems, Construction Plans review, asbestos abatement and/ or hazardous materials remediation. Knowledge of building assessment for asbestos, remediation design and asbestos project monitoring regulations in NYC. Strong oral and written communication skills and the ability to convey technical information to the public in a professional and understandable manner. Knowledge of NYCDEP, NYCDOB, NYCDOS, NYSDOL and Federal asbestos /environmental regulations. Ability to review design and construction plan drawings. Ability to climb stairs and ladders and engage in extensive walking at facilities being inspected including those under construction and renovation while following all mandated safety procedures. Thorough working knowledge of Microsoft Office Suite and Outlook.  At the time of appointment to certain positions, candidates may be required to possess a Motor Vehicle Driver License valid in the State of New York. If required, employees must maintain this license for the duration of employment. The NYC Department of Environmental Protection (DEP) enriches the environment and protects public health for all New Yorkers by providing 1.1 billion gallons of high-quality drinking water, managing wastewater and stormwater, and reducing air, noise, and hazardous materials pollution. The Bureau of Environmental Compliance s (BEC) mission is the enforcement of environmental laws and regulations which affect the health and safety of the public and environment. Specifically, the bureau enforces the City s asbestos regulations as well as the Air and Noise Codes.   The Bureau is comprised of the Division of Air & Noise Policy & Enforcement, Air Permitting & Enforcement, and Asbestos Control Program (ACP). The Bureau of Environmental Compliance is seeking seven (7) Assistant Civil Engineers to perform the function of Technical Reviewer in the ACP Technical Review Unit. The Technical Reviewer will perform reviews of applicant submissions for asbestos removal and perform related inspections, as necessary. These reviews will help address the significant increase in Affordable Housing, office conversions and Accessory Dwelling Unit applications that are expected and further compliance with Mayoral Executive Order No. 5, SPEED initiative (Executive Order 05 - NYC Mayor's Office) which directs agencies to streamline processes that accelerate housing production. Mayor Mamdani set a goal of constructing \"200,000 new affordable units in the next decade.   Under the direction of the TRU Dir",
+      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=809356",
+      "low": 66330.0,
+      "high": 76279.0,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "asbestos abatement",
+        "asbestos project monitoring regulations",
+        "building assessment for asbestos",
+        "building systems",
+        "civil engineering",
+        "construction plans review",
+        "hazardous materials remediation",
+        "remediation design"
+      ]
+    },
+    "807127": {
+      "id": "807127",
+      "title": "Assistant Civil Engineer",
+      "employer": "DEPARTMENT OF TRANSPORTATION",
+      "date": "2026-11-18",
+      "location": "34-02 Queens Boulevard Long Is",
+      "text": "•\tDetail oriented, accurate, and able to demonstrate excellent verbal and strong written communication skills. •\tAbility to work effectively with others and collaborate in a team environment. •\tProficiency in AutoCAD and strong computer skills, including Microsoft Word, Excel, and PowerPoint.   •\tFamiliarity with lighting design software such as Visual Professional, AGi32, and photometric analysis tools.   •\tKnowledge of Illuminating Engineering Society of North America (IESNA) recommendations, NEC, NESC, AASHTO, and FHWA standards.   •\tAbility to read and interpret contract specifications and other technical documents. Some assignments may require a driver's license. Preference will be given to candidates who possess a driver's license valid in the state of New York. This license must be maintained throughout the duration of the appointment in this position In order to be considered for this position, the candidate must be serving permanently in the title of Assistant Civil Engineer or must have filed for the  Open Competitive Assistant Civil Engineer Exam #7006 or be eligible under the 55a program.  The Division of Traffic Operations’ Signals, Street Lighting, Engineering, and Design Unit is seeking motivated candidates to perform responsible work in civil engineering. Candidates will conduct research, investigations, studies, and examinations related to the engineering functions and activities of the agency. Responsibilities include preparing designs and plans using AutoCAD; evaluating contract documents, specifications, working drawings, and other technical materials; and developing estimates of quantities. Candidates will conduct field visits, complete lighting survey projects, and respond to lighting improvement requests to ensure compliance with City standards, IESNA guidelines, and national electrical codes. Successful candidates will coordinate with design consultants and review submitted plans for the development or modification of new and existing signalized intersections and street lighting installations. Additional duties include coordinating electrical service, relocations, and other utility related requests.  Candidates will advise and make recommendations to City and State agencies regarding traffic signal and street lighting projects. They will review and approve shop drawings and catalogue cuts for construction,",
+      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=807127",
+      "low": 66330.0,
+      "high": 99528.0,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "agi32",
+        "autocad",
+        "fhwa standards",
+        "iesna guidelines",
+        "nec",
+        "nesc",
+        "photometric analysis tools",
+        "visual professional"
+      ]
+    },
+    "807100": {
+      "id": "807100",
+      "title": "Assistant Civil Engineer",
+      "employer": "DEPARTMENT OF TRANSPORTATION",
+      "date": "2026-11-16",
+      "location": "34-02 Queens Boulevard Long Is",
+      "text": "•\tDetail oriented, accurate, and able to demonstrate excellent verbal and strong written communication skills. •\tAbility to work effectively with others and collaborate in a team environment. •\tProficiency in AutoCAD and strong computer skills, including Microsoft Word, Excel, and PowerPoint.   •\tFamiliarity with lighting design software such as Visual Professional, AGi32, and photometric analysis tools.   •\tKnowledge of Illuminating Engineering Society of North America (IESNA) recommendations, NEC, NESC, AASHTO, and FHWA standards.   •\tAbility to read and interpret contract specifications and other technical documents.  Some assignments may require a driver's license. Preference will be given to candidate who possess a driver's license valid in the state of New York with no restrictions. This license must be maintained throughout the duration of the appointment in this position In order to be considered for this position candidate must be serving permanently in the title of Assistant Civil Engineer,  or must be reachable on the  Open Competitive Assistant Civil Engineer civil service list, Exam #7006.  The Division of Traffic Operations’ Signals, Street Lighting, Engineering, and Design Unit is seeking motivated candidates to perform responsible work in civil engineering. Candidates will conduct research, investigations, studies, and examinations related to the engineering functions and activities of the agency. Responsibilities include preparing designs and plans using AutoCAD; evaluating contract documents, specifications, working drawings, and other technical materials; and developing estimates of quantities. Candidates will conduct field visits, complete lighting survey projects, and respond to lighting improvement requests to ensure compliance with City standards, IESNA guidelines, and national electrical codes. Successful candidates will coordinate with design consultants and review submitted plans for the development or modification of new and existing signalized intersections and street lighting installations. Additional duties include coordinating electrical service, relocations, and other utility related requests. Candidates will advise and make recommendations to City and State agencies regarding traffic signal and street lighting projects. They will review and approve shop drawings and catalogue cuts for construction, and maintain record",
+      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=807100",
+      "low": 66330.0,
+      "high": 99528.0,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "agi32",
+        "autocad",
+        "fhwa standards",
+        "iesna guidelines",
+        "nec",
+        "nesc",
+        "photometric analysis tools",
+        "visual professional"
+      ]
+    },
+    "780091": {
+      "id": "780091",
+      "title": "Civil Engineer",
+      "employer": "DEPT OF ENVIRONMENT PROTECTION",
+      "date": "2026-11-13",
+      "location": "96-05 Horace Harding Expway",
+      "text": "•Experience using Microsoft Office, specifically Excel •Ability to handle multiple priorities and projects simultaneously •Excellent communication skills both written and oral •A Motor Vehicle Driver License valid in the State of New York is required. The NYC Department of Environmental Protection (DEP) enriches the environment and protects public health for all New Yorkers by providing 1.1 billion gallons of high-quality drinking water, managing wastewater and stormwater, and reducing air, noise, and hazardous materials pollution. DEP is the largest combined municipal water and wastewater utility in the country, with nearly 6,000 employees. DEP's water supply system is comprised of 19 reservoirs and 3 controlled lakes throughout the system’s 2,000 square mile watershed that extends 125 miles north and west of the City.  The selected candidate will be working as a Civil Engineer for DEP’s Bureau of Water and Sewer Operations (BWSO) within the Division of Engineering, Connections, and Permitting's Drilling Unit. Drilling Unit evaluates civil engineering plans with a potential impact on the New York City water supply including critical infrastructure and sewer systems. The selected candidate will be responsible for supervising and reviewing, analyzing, and approving extremely complex designs of the proposed geothermal and excavation plans to ensure compliance with DEP rules and standards and engineering practices. The Plan Review group ensures that a network of city infrastructure vital to the continued operation is protected and that service interruption is minimized. The review of these submittals is necessary to determine the impact on NYC water and sewer facilities, as well to ensure the proposed facilities will not have",
+      "url": "https://data.cityofnewyork.us/resource/kpav-sd4t.json?job_id=780091",
+      "low": 93614.0,
+      "high": 107656.0,
+      "period": "Annual",
+      "currency": "USD",
+      "skills": [
+        "civil engineering",
+        "dep rules and standards",
+        "excel",
+        "geothermal and excavation plans",
+        "motor vehicle driver license",
+        "sewer systems",
+        "water supply"
+      ]
+    }
+  }
+}
