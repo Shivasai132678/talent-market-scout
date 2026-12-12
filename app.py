@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 from typing import Any
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import anyio
 import uvicorn
@@ -115,6 +115,40 @@ async def api_sample_download(request: Request) -> Response:
     return FileResponse(path, filename=f"{name}-{filename}")
 
 
+_progress: dict[str, str] = {}
+
+
+async def api_progress(request: Request) -> JSONResponse:
+    key = request.path_params["key"]
+    return JSONResponse(
+        {"stage": _progress.get(key)}, headers={"Cache-Control": "no-store"}
+    )
+
+
+async def invoke_graph(request, value, thread_id):
+    # One short-lived token per HTTP call, independent of the checkpoint's thread ID.
+    key = request.headers.get("X-Progress-ID")
+    if not key:
+        return await anyio.to_thread.run_sync(
+            lambda: GRAPH_APP.invoke(value, _config(thread_id))
+        )
+    try:
+        key = str(UUID(key))
+    except ValueError:
+        # Optional progress metadata must never prevent a search.
+        return await anyio.to_thread.run_sync(
+            lambda: GRAPH_APP.invoke(value, _config(thread_id))
+        )
+    token = scout.progress.set(lambda stage: _progress.__setitem__(key, stage))
+    try:
+        return await anyio.to_thread.run_sync(
+            lambda: GRAPH_APP.invoke(value, _config(thread_id))
+        )
+    finally:
+        scout.progress.reset(token)
+        _progress.pop(key, None)
+
+
 async def api_start_run(request: Request) -> JSONResponse:
     try:
         body = await request.json()
@@ -137,8 +171,10 @@ async def api_start_run(request: Request) -> JSONResponse:
         )
     thread_id = str(uuid4())
     try:
-        state = await anyio.to_thread.run_sync(
-            lambda: GRAPH_APP.invoke(scout.initial(prompt, target), _config(thread_id))
+        state = await invoke_graph(
+            request,
+            scout.initial(prompt, target, quick=body.get("quick", True) is True),
+            thread_id,
         )
     except Exception as exc:
         return JSONResponse(
@@ -178,9 +214,7 @@ async def api_resume_run(request: Request) -> JSONResponse:
     if not answer:
         return JSONResponse({"error": "Provide an answer to resume."}, status_code=400)
     try:
-        state = await anyio.to_thread.run_sync(
-            lambda: GRAPH_APP.invoke(Command(resume=answer), _config(thread_id))
-        )
+        state = await invoke_graph(request, Command(resume=answer), thread_id)
     except Exception as exc:
         return JSONResponse(
             {
@@ -219,6 +253,7 @@ app = Starlette(
     routes=[
         Route("/", index),
         Route("/api/info", api_info),
+        Route("/api/progress/{key}", api_progress),
         Route("/api/samples/{name}", api_sample),
         Route("/api/samples/{name}/download/{filename}", api_sample_download),
         Route("/api/runs", api_start_run, methods=["POST"]),

@@ -1,4 +1,6 @@
 import argparse
+from contextvars import ContextVar
+from collections.abc import Callable
 import json
 import os
 import sys
@@ -17,6 +19,11 @@ from langgraph.types import Command, interrupt
 from jobs import CURRENCIES, is_nyc_location, search_jobs
 from models import Batch, Intake, active_backend, choose_query, structured
 from report import Brief, build_brief, markdown
+
+# Optional web progress callback. Never store a callable in a checkpoint.
+progress: ContextVar[Callable[[str], None]] = ContextVar(
+    "progress", default=lambda _: None
+)
 
 SKILL_ALIASES = {
     "postgres": "postgresql",
@@ -77,6 +84,7 @@ class State(TypedDict, total=False):
     notes: list[str]
     brief: dict
     blocked: bool
+    quick: bool
 
 
 def batch_size() -> int:
@@ -103,6 +111,7 @@ def normalize_skills(raw_skills: list[str], text: str) -> list[str]:
 
 
 def intake(state):
+    progress.get()("Checking role and location")
     result = structured(
         Intake,
         "Resolve role, location, ISO country and optional constraints using the conversation. "
@@ -156,6 +165,11 @@ def fetch(state):
                 "Regional search unavailable. Check Adzuna credentials and supported countries."
             ],
         }
+    progress.get()(
+        "Planning search"
+        if not state["queries"]
+        else f"Broadening search · retry {len(state['queries'])} of 2"
+    )
     try:
         q = choose_query(
             "Choose one searchable title phrase and lookback window. First use the specific role, then broaden title synonyms or dates. "
@@ -197,6 +211,9 @@ def fetch(state):
         f"{source}: searched ‘{q.title}’ in {q.location}, previous {q.days} days."
     )
     try:
+        progress.get()(
+            f"Searching {source.upper() if source == 'nyc' else 'Adzuna'} for {q.title} in {q.location}"
+        )
         rows = search_jobs.invoke(q.model_dump())
     except Exception as exc:
         return {
@@ -216,7 +233,15 @@ def fetch(state):
     items = list(fresh.values())
     size = batch_size()
     for idx in range(0, len(items), size):
+        if state.get("quick") and len(evidence) >= state["target"]:
+            notes.append(
+                f"Target reached. Left {len(items) - idx} retrieved ads unevaluated. Results reflect only the reviewed sample."
+            )
+            break
         group = items[idx : idx + size]
+        progress.get()(
+            f"Reviewing ads {idx + 1}–{idx + len(group)} of {len(items)} · {len(evidence)} matches so far"
+        )
         try:
             result = structured(
                 Batch,
@@ -260,6 +285,7 @@ def fetch(state):
 
 
 def finish(state):
+    progress.get()("Calculating pay and writing the brief")
     notes = list(state["notes"])
     if len(state["evidence"]) < state["target"]:
         notes.append(
@@ -309,9 +335,10 @@ def graph():
     return g.compile(checkpointer=InMemorySaver())
 
 
-def initial(request, target):
+def initial(request, target, quick=False):
     return State(
         request=request,
+        quick=quick,
         target=target,
         history=[],
         queries=[],

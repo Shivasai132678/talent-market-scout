@@ -1,4 +1,5 @@
 import os
+from uuid import uuid4
 import subprocess
 import tempfile
 import unittest
@@ -133,6 +134,98 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(sum(sizes), 205)
         self.assertLessEqual(max(sizes), 20)
         self.assertEqual(len(state["evidence"]), 205)
+
+    def test_quick_review_stops_after_target_batch(self):
+        def analyze(schema, prompt, data):
+            if schema is Intake:
+                return request()
+            return Batch(
+                postings=[
+                    Evaluation(id=r["id"], relevant=int(r["id"]) % 2 == 0, skills=[])
+                    for r in data[1]
+                ]
+            )
+
+        with (
+            patch.dict(os.environ, SCOUT_BATCH_SIZE="12"),
+            patch("scout.structured", side_effect=analyze),
+            patch.object(
+                type(scout.search_jobs),
+                "invoke",
+                return_value=[row(i) for i in range(100)],
+            ),
+        ):
+            state = scout.graph().invoke(
+                scout.initial("Data Analyst NYC", 12, quick=True), self.config
+            )
+        self.assertEqual(len(state["seen"]), 24)
+        self.assertEqual(len(state["evidence"]), 12)
+        self.assertEqual(len(state["queries"]), 1)
+        self.assertIn("Left 76", " ".join(state["brief"]["notes"]))
+
+    def test_quick_review_does_not_skip_sparse_batches(self):
+        def analyze(schema, prompt, data):
+            if schema is Intake:
+                return request()
+            return Batch(
+                postings=[
+                    Evaluation(id=r["id"], relevant=r["id"] == "23", skills=[])
+                    for r in data[1]
+                ]
+            )
+
+        with (
+            patch("scout.structured", side_effect=analyze),
+            patch.object(
+                type(scout.search_jobs),
+                "invoke",
+                return_value=[row(i) for i in range(24)],
+            ),
+        ):
+            state = scout.graph().invoke(
+                scout.initial("Data Analyst NYC", 6, quick=True), self.config
+            )
+        self.assertEqual(len(state["seen"]), 24)
+        self.assertEqual(list(state["evidence"]), ["23"])
+        self.assertEqual(len(state["queries"]), 3)
+        self.assertIn("Below target", " ".join(state["brief"]["notes"]))
+
+    def test_web_full_review_and_progress_cleanup(self):
+        key = str(uuid4())
+        stages = []
+
+        def analyze(schema, prompt, data):
+            stages.append(web_app._progress.get(key))
+            if schema is Intake:
+                return request()
+            return Batch(
+                postings=[
+                    Evaluation(id=r["id"], relevant=True, skills=[]) for r in data[1]
+                ]
+            )
+
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.object(web_app, "RUNS_DIR", Path(tmp)),
+            patch.object(web_app, "GRAPH_APP", scout.graph()),
+            patch("scout.structured", side_effect=analyze),
+            patch.object(
+                type(scout.search_jobs),
+                "invoke",
+                return_value=[row(i) for i in range(25)],
+            ),
+            TestClient(web_app.app) as client,
+        ):
+            response = client.post(
+                "/api/runs",
+                headers={"X-Progress-ID": key},
+                json={"request": "Data Analyst NYC", "target": 1, "quick": False},
+            )
+            self.assertEqual(len(response.json()["evidence"]["evidence"]), 25)
+            self.assertEqual(stages[0], "Checking role and location")
+            self.assertTrue(stages[-1].startswith("Reviewing ads"))
+            self.assertIsNone(client.get("/api/progress/" + key).json()["stage"])
+            self.assertNotIn(key, web_app._progress)
 
     def test_unresolved_clarification(self):
         with patch("scout.structured", return_value=request(["Which specialty?"])):

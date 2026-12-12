@@ -684,6 +684,10 @@
       font-size: 13.5px;
     }
 
+    .review-mode {display:flex; align-items:center; gap:6px; font-size:13px; color:var(--ink-secondary); cursor:pointer}
+    .review-mode input {accent-color:var(--accent)}
+    .run-status.visible {width:100%; padding:16px; background:var(--accent-soft); color:var(--accent); font-size:15px; border-radius:8px; margin-top:4px}
+    .sample-note {font-size:13px; color:var(--ink-secondary); margin:8px 0 16px}
     [hidden] {display:none !important}
     .source-label {color:var(--accent);font-size:12px;font-weight:650;margin-bottom:6px}
     .posting-card summary {cursor:pointer;color:var(--accent);font-weight:500;margin:6px 0}
@@ -765,6 +769,7 @@
           <button type="button" class="chip" onclick="fillPrompt('Civil Engineer, New York City municipal agencies', 6)">Civil Engineer, NYC (clear)</button>
           <button type="button" class="chip" onclick="fillPrompt('Analyst', 6)">Analyst (asks for details)</button>
         </div>
+        <label class="review-mode"><input id="full-review" type="checkbox"> Review all retrieved ads (slower)</label>
         <div class="run-status" id="run-status" role="status">
           <span class="spinner"></span>
           <span id="run-status-text">Running LangGraph agent…</span>
@@ -828,12 +833,39 @@
     }
 
     function setLoading(isLoading, label = "Running LangGraph agent…") {
-      document.querySelectorAll(".sample-btn,.chip,#request-input,#target-select,#run-btn").forEach(el => el.disabled = isLoading);
+      document.querySelectorAll(".sample-btn,.chip,#request-input,#target-select,#full-review,#hitl-answer,#run-btn").forEach(el => el.disabled = isLoading);
       document.getElementById("workspace").hidden = isLoading || !currentBrief || document.getElementById("hitl-box").classList.contains("visible");
       document.getElementById("resume-btn").disabled = isLoading;
       const el = document.getElementById("run-status");
       document.getElementById("run-status-text").textContent = label;
       el.classList.toggle("visible", isLoading);
+    }
+
+    async function runRequest(url, options) {
+      const key = crypto.randomUUID();
+      options.headers["X-Progress-ID"] = key;
+      const start = performance.now();
+      const label = document.getElementById("run-status-text");
+      let stage = label.textContent, polling = false, finished = false;
+      const timer = setInterval(async () => {
+        label.textContent = stage + " · " + Math.floor((performance.now() - start) / 1000) + "s";
+        if (polling) return;
+        polling = true;
+        try {
+          const reply = await fetch("/api/progress/" + key, { cache: "no-store" });
+          if (reply.ok) {
+            const data = await reply.json();
+            if (data.stage && !finished) stage = data.stage;
+          }
+        } catch { /* The main request can still complete if a progress poll fails. */ }
+        finally { polling = false; }
+      }, 1000);
+      try {
+        return await fetch(url, options);
+      } finally {
+        finished = true;
+        clearInterval(timer);
+      }
     }
 
     function showError(msg) {
@@ -898,6 +930,7 @@
       const source = ev.queries?.[0]?.source;
       const scope = source === "nyc" ? "NYC Open Data" : source === "adzuna" ? "Adzuna" : "No search";
       const warning = b.notes.find(n => /unavailable|stopped|remained ambiguous|below target/i.test(n));
+      const partial = b.notes.find(n => n.startsWith("Target reached."));
       const metaParts = [];
       if (ev.as_of) metaParts.push("As of " + ev.as_of);
       if (ev.queries) metaParts.push(`${ev.queries.length} ${ev.queries.length === 1 ? "query" : "queries"}`);
@@ -947,6 +980,7 @@
         ${warning ? `<div class="warning">${esc(warning)}</div>` : ""}
         <p class="summary-text">${esc(b.summary)}</p>
 
+        ${partial ? `<p class="sample-note">${esc(partial)}</p>` : ""}
         <div class="outlook-strip">
           <span class="outlook-badge ${outlookClass}">${esc(b.outlook)}</span>
           <span style="font-size: 13.5px; color: var(--ink-secondary);">${esc(b.reason)}</span>
@@ -1082,10 +1116,10 @@
       setSampleButtonActive(null);
       setLoading(true, "Running intake & search…");
       try {
-        const res = await fetch("/api/runs", {
+        const res = await runRequest("/api/runs", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ request: requestText, target }),
+          body: JSON.stringify({ request: requestText, target, quick: !document.getElementById("full-review").checked }),
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Run failed");
@@ -1110,7 +1144,7 @@
       showError("");
       setLoading(true, "Resuming thread & fetching postings…");
       try {
-        const res = await fetch(`/api/runs/${currentThreadId}/resume`, {
+        const res = await runRequest(`/api/runs/${currentThreadId}/resume`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ answer }),

@@ -18,6 +18,12 @@ python app.py
 
 Open [the desktop UI](http://127.0.0.1:8000). The header opens saved results. The example buttons below the input only fill the form. **Generate brief** runs the graph. Answer any questions in the same tab, then select **Resume run**. Use **Inspect** to see the ads behind a finding. The displayed provider indicates configuration, not a connection test.
 
+### Live demo
+
+The web UI checks ads in batches and stops after the first batch that meets the target. The final batch can take the count above the target. The brief discloses skipped ads. API ranking can bias this smaller sample, especially the pay disclosure and employer mix. Select **Review all retrieved ads** before starting to evaluate every batch for each query, as the CLI does. The target still controls whether the graph broadens its search.
+
+The UI displays the current step and elapsed time. A temporary request ID lets the browser poll a per-request status endpoint. Progress is cleared on completion, pause or failure. Only the LangGraph thread ID controls resume. If the model is slow, a search can still take several minutes. Run notes distinguish retrieved, evaluated and relevant ads.
+
 ### Live searches
 
 Choose one model backend in the local `.env` and restart the server. Do not commit credentials. Live requests use provider quota and send request details and public posting excerpts to the selected model.
