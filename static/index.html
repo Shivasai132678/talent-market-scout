@@ -684,6 +684,7 @@
       font-size: 13.5px;
     }
 
+    #plan-form input {display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--border-strong);border-radius:6px;font:inherit}
     .review-mode {display:flex; align-items:center; gap:6px; font-size:13px; color:var(--ink-secondary); cursor:pointer}
     .review-mode input {accent-color:var(--accent)}
     .run-status.visible {width:100%; padding:16px; background:var(--accent-soft); color:var(--accent); font-size:15px; border-radius:8px; margin-top:4px}
@@ -769,7 +770,11 @@
           <button type="button" class="chip" onclick="fillPrompt('Civil Engineer, New York City municipal agencies', 6)">Civil Engineer, NYC (clear)</button>
           <button type="button" class="chip" onclick="fillPrompt('Analyst', 6)">Analyst (asks for details)</button>
         </div>
-        <label class="review-mode"><input id="full-review" type="checkbox"> Review all retrieved ads (slower)</label>
+        <div class="quick-prompts">
+          <label class="review-mode"><input id="review-plan" type="checkbox"> Review plan first</label>
+          <label class="review-mode"><input id="full-review" type="checkbox"> Review all ads (parallel)</label>
+          <label class="review-mode" title="Remember the target and both review options for this browser across searches and local restarts. Uncheck and run to clear."><input id="remember" type="checkbox"> Remember settings</label>
+        </div>
         <div class="run-status" id="run-status" role="status">
           <span class="spinner"></span>
           <span id="run-status-text">Running LangGraph agent…</span>
@@ -779,6 +784,17 @@
 
     <div class="error-banner" id="error-banner" role="alert"></div>
 
+    <section id="plan-box" class="hitl-box" aria-live="polite">
+      <div class="hitl-head"><strong>Review the search plan</strong><span id="plan-thread" class="thread-tag"></span></div>
+      <p id="plan-meta"></p>
+      <form id="plan-form" class="hitl-actions">
+        <label style="flex:1">Search title<input id="plan-title" required minlength="2" maxlength="80"></label>
+        <label>Lookback in days<input type="number" id="plan-days" min="1" max="365" required></label>
+        <button type="submit" class="btn-primary">Approve and search</button>
+        <button type="button" class="sample-btn" id="cancel-plan">Cancel</button>
+      </form>
+      <p style="margin-bottom:0">This edits the first query. If results are sparse, the agent may broaden the title or dates twice within the same market.</p>
+    </section>
     <section class="hitl-box" id="hitl-box">
       <div class="hitl-head">
         <span class="eyebrow">A few details before searching</span>
@@ -833,7 +849,7 @@
     }
 
     function setLoading(isLoading, label = "Running LangGraph agent…") {
-      document.querySelectorAll(".sample-btn,.chip,#request-input,#target-select,#full-review,#hitl-answer,#run-btn").forEach(el => el.disabled = isLoading);
+      document.querySelectorAll(".sample-btn,.chip,#request-input,#target-select,#full-review,#review-plan,#remember,#plan-form input,#plan-form button,#hitl-answer,#run-btn").forEach(el => el.disabled = isLoading);
       document.getElementById("workspace").hidden = isLoading || !currentBrief || document.getElementById("hitl-box").classList.contains("visible");
       document.getElementById("resume-btn").disabled = isLoading;
       const el = document.getElementById("run-status");
@@ -890,7 +906,19 @@
       document.getElementById("hitl-answer").focus();
     }
 
+    function showPlan(data) {
+      hideHitl();
+      currentThreadId = data.thread_id;
+      document.getElementById("plan-thread").textContent = "thread " + currentThreadId.slice(0,8);
+      document.getElementById("plan-meta").textContent = [data.plan.location, data.plan.source==="nyc"?"NYC municipal agencies":"Adzuna", "Target " + data.target + " ads"].join(" · ");
+      document.getElementById("plan-title").value = data.plan.title;
+      document.getElementById("plan-days").value = data.plan.days;
+      document.getElementById("plan-box").classList.add("visible");
+      document.getElementById("plan-title").focus();
+    }
+
     function hideHitl() {
+      document.getElementById("plan-box").classList.remove("visible");
       document.getElementById("hitl-box").classList.remove("visible");
     }
 
@@ -1119,11 +1147,11 @@
         const res = await runRequest("/api/runs", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ request: requestText, target, quick: !document.getElementById("full-review").checked }),
+          body: JSON.stringify({ request: requestText, target, quick: !document.getElementById("full-review").checked, review_plan: document.getElementById("review-plan").checked, remember: document.getElementById("remember").checked }),
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Run failed");
-        if (data.status === "paused") {
+        if (data.status === "plan") { showPlan(data); } else if (data.status === "cancelled") { hideHitl(); document.getElementById("request-input").focus(); } else if (data.status === "paused") {
           showHitl(data.thread_id, data.questions);
         } else {
           currentBrief = data.brief;
@@ -1138,20 +1166,25 @@
       }
     });
 
-    async function resumeRun() {
+    document.getElementById("plan-form").addEventListener("submit", e => {
+      e.preventDefault();
+      resumeRun({title: document.getElementById("plan-title").value.trim(), days: Number(document.getElementById("plan-days").value)});
+    });
+    document.getElementById("cancel-plan").onclick = () => resumeRun({cancel:true});
+    async function resumeRun(plan=null) {
       const answer = document.getElementById("hitl-answer").value.trim();
-      if (!answer || !currentThreadId) return showError("Answer the questions before resuming.");
+      if ((!plan && !answer) || !currentThreadId) return showError("Answer the questions before resuming.");
       showError("");
       setLoading(true, "Resuming thread & fetching postings…");
       try {
         const res = await runRequest(`/api/runs/${currentThreadId}/resume`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ answer }),
+          body: JSON.stringify(plan ? {plan} : { answer }),
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "Resume failed");
-        if (data.status === "paused") {
+        if (data.status === "plan") { showPlan(data); } else if (data.status === "cancelled") { hideHitl(); document.getElementById("request-input").focus(); } else if (data.status === "paused") {
           showHitl(data.thread_id, data.questions);
         } else {
           hideHitl();
@@ -1172,6 +1205,13 @@
       try {
         const res = await fetch("/api/info");
         const info = await res.json();
+        const saved = info.preferences;
+        if (saved?.target) {
+          document.getElementById("target-select").value = String(saved.target);
+          document.getElementById("full-review").checked = !saved.quick;
+          document.getElementById("review-plan").checked = saved.review_plan;
+          document.getElementById("remember").checked = true;
+        }
         const names = { anthropic: "Anthropic", gemini: "Gemini", codex: "Codex CLI" };
         document.getElementById("backend-label").textContent =
           `${names[info.backend] || info.backend} · ${info.adzuna_configured ? "NYC + Adzuna" : "NYC only"}`;

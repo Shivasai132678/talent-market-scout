@@ -7,16 +7,18 @@ import sys
 import re
 from datetime import date
 from pathlib import Path
-from typing import TypedDict
+from typing import TypedDict, Annotated
+from operator import add
+from langgraph.store.memory import InMemoryStore
 from uuid import uuid4
 
 from dotenv import load_dotenv
 from langchain_core.runnables import RunnableConfig
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
-from langgraph.types import Command, interrupt
+from langgraph.types import Command, interrupt, Send
 
-from jobs import CURRENCIES, is_nyc_location, search_jobs
+from jobs import Query, CURRENCIES, is_nyc_location, search_jobs
 from models import Batch, Intake, active_backend, choose_query, structured
 from report import Brief, build_brief, markdown
 
@@ -85,6 +87,8 @@ class State(TypedDict, total=False):
     brief: dict
     blocked: bool
     quick: bool
+    review_plan: bool
+    plan: dict
 
 
 def batch_size() -> int:
@@ -116,7 +120,7 @@ def intake(state):
         Intake,
         "Resolve role, location, ISO country and optional constraints using the conversation. "
         "If materially ambiguous ask 1–3 focused questions. Accept explicit broad scopes. Never invent a specialty or city. "
-        "Specific title and city should pass without questions. Use New York City for NYC. Ask about specialty for a generic title like Engineer or Analyst and city versus statewide for Texas unless already answered. Use empty strings for unresolved fields. Use two-letter country codes and keep the city or region in location without the country.",
+        "Do not ask optional questions for specific titles such as Civil Engineer or Software Developer. A specific title and city must pass without questions. Use New York City for NYC. Ask about specialty for a generic title like Engineer or Analyst and city versus statewide for Texas unless already answered. Use empty strings for unresolved fields. Use two-letter country codes and keep the city or region in location without the country.",
         [state["request"], state["history"]],
     )
     if not result.questions:
@@ -150,7 +154,7 @@ def clarify(state):
     }
 
 
-def fetch(state):
+def plan_search(state):
     req = state["intake"]
     source = "nyc" if is_nyc_location(req["location"]) else "adzuna"
     notes = list(state["notes"])
@@ -182,7 +186,7 @@ def fetch(state):
             "blocked": True,
             "notes": notes
             + [
-                f"Search planning stopped ({type(exc).__name__}). Reporting previously collected postings."
+                f"Search planning stopped ({type(exc).__name__}). Check provider availability and quota before retrying. Reporting previously collected postings."
             ],
         }
     q = q.model_copy(
@@ -206,6 +210,82 @@ def fetch(state):
                 + ["Planner repeated a full-year search. No duplicate request sent."],
             }
         q = q.model_copy(update={"days": min(365, max(previous) * 2)})
+    return {"plan": q.model_dump()}
+
+
+def approve(state):
+    # The proposal is checkpointed before this node so replay never calls the planner twice.
+    proposal = state["plan"]
+    answer = interrupt({"plan": proposal, "target": state["target"]})
+    if answer.get("cancel") is True:
+        return {
+            "blocked": True,
+            "notes": state["notes"] + ["Search cancelled before fetching."],
+        }
+    approved = Query.model_validate(
+        {**proposal, "title": answer["title"].strip(), "days": answer["days"]}
+    )
+    action = "Edited and approved" if approved.model_dump() != proposal else "Approved"
+    return {
+        "plan": approved.model_dump(),
+        "notes": state["notes"]
+        + [
+            f"{action} initial search. Proposed {proposal['title']} over {proposal['days']} days. Approved {approved.title} over {approved.days} days."
+        ],
+    }
+
+
+class Wave(TypedDict):
+    groups: list[list[dict]]
+    intake: dict
+    results: Annotated[list, add]
+
+
+def dispatch(wave):
+    return [
+        Send("analyse", {"index": i, "group": group, "intake": wave["intake"]})
+        for i, group in enumerate(wave["groups"])
+    ]
+
+
+def analyse(task):
+    req, group = task["intake"], task["group"]
+    notes = []
+    try:
+        result = structured(
+            Batch,
+            "Assess role relevance and explicit constraints for each posting. Return one item per input ID. "
+            "Extract up to 8 concrete technical, domain, tool, or certification skills explicitly named in the description as verbatim substrings. "
+            "Exclude generic soft skills, duties, document viewers, and guessed skills.",
+            [
+                req,
+                [{k: r[k] for k in ("id", "title", "location", "text")} for r in group],
+            ],
+        )
+    except Exception as exc:
+        notes.append(
+            f"Model extraction unavailable for {len(group)} records ({type(exc).__name__}). No inferred evidence included."
+        )
+        return {"results": [(task["index"], None, notes[0])]}
+    return {"results": [(task["index"], result, None)]}
+
+
+def analysis_graph():
+    builder = StateGraph(Wave)
+    builder.add_node("analyse", analyse)
+    builder.add_conditional_edges(START, dispatch, ["analyse"])
+    builder.add_edge("analyse", END)
+    return builder.compile(checkpointer=False)
+
+
+ANALYSIS = analysis_graph()
+
+
+def fetch(state):
+    req = state["intake"]
+    q = Query.model_validate(state["plan"])
+    source = q.source
+    notes = list(state["notes"])
     queries = state["queries"] + [q.model_dump()]
     notes.append(
         f"{source}: searched ‘{q.title}’ in {q.location}, previous {q.days} days."
@@ -232,47 +312,37 @@ def fetch(state):
             fresh[row["id"]] = row
     items = list(fresh.values())
     size = batch_size()
-    for idx in range(0, len(items), size):
+    # Quick mode evaluates one batch at a time. Full review fans out in pairs.
+    width = 1 if state.get("quick") else 2
+    for idx in range(0, len(items), size * width):
         if state.get("quick") and len(evidence) >= state["target"]:
             notes.append(
                 f"Target reached. Left {len(items) - idx} retrieved ads unevaluated. Results reflect only the reviewed sample."
             )
             break
-        group = items[idx : idx + size]
+        wave = items[idx : idx + size * width]
         progress.get()(
-            f"Reviewing ads {idx + 1}–{idx + len(group)} of {len(items)} · {len(evidence)} matches so far"
+            f"Reviewing ads {idx + 1}–{idx + len(wave)} of {len(items)} · {len(evidence)} matches so far"
         )
-        try:
-            result = structured(
-                Batch,
-                "Assess role relevance and explicit constraints for each posting. Return one item per input ID. "
-                "Extract up to 8 concrete technical, domain, tool, or certification skills explicitly named in the description as verbatim substrings. "
-                "Exclude generic soft skills, duties, document viewers, and guessed skills.",
-                [
-                    req,
-                    [
-                        {k: r[k] for k in ("id", "title", "location", "text")}
-                        for r in group
-                    ],
-                ],
-            )
-        except Exception as exc:
-            notes.append(
-                f"Model extraction unavailable for {len(group)} records ({type(exc).__name__}). No inferred evidence included."
-            )
-            continue
-        by_id = {r.id: r for r in result.postings}
-        for row in group:
-            i = row["id"]
-            decision = by_id.get(i)
-            if decision is None:
-                notes.append(f"Posting {i} omitted by extraction model.")
+        groups = [wave[j : j + size] for j in range(0, len(wave), size)]
+        results = ANALYSIS.invoke({"groups": groups, "intake": req})["results"]
+        for index, result, error in sorted(results):
+            if error:
+                notes.append(error)
                 continue
-            seen.add(i)
-            if decision.relevant:
-                evidence[i] = dict(
-                    row, skills=normalize_skills(decision.skills, row["text"])
-                )
+            group = groups[index]
+            by_id = {r.id: r for r in result.postings}
+            for row in group:
+                i = row["id"]
+                decision = by_id.get(i)
+                if decision is None:
+                    notes.append(f"Posting {i} omitted by extraction model.")
+                    continue
+                seen.add(i)
+                if decision.relevant:
+                    evidence[i] = dict(
+                        row, skills=normalize_skills(decision.skills, row["text"])
+                    )
     notes.append(
         f"Retrieved records: {len(rows)}. New IDs: {len(items)}. Relevant postings so far: {len(evidence)}."
     )
@@ -305,10 +375,15 @@ def finish(state):
     return {"brief": build_brief(dict(state, notes=notes)).model_dump()}
 
 
+preferences = InMemoryStore()
+
+
 def graph():
     g = StateGraph(State)
     g.add_node("intake", intake)
     g.add_node("clarify", clarify)
+    g.add_node("plan_search", plan_search)
+    g.add_node("approve", approve)
     g.add_node("fetch", fetch)
     g.add_node("finish", finish)
     g.add_edge(START, "intake")
@@ -318,27 +393,42 @@ def graph():
         if s.get("blocked")
         else "clarify"
         if s["intake"]["questions"]
-        else "fetch",
-        {"clarify": "clarify", "fetch": "fetch", "finish": "finish"},
+        else "plan_search",
+        ["clarify", "plan_search", "finish"],
     )
     g.add_edge("clarify", "intake")
     g.add_conditional_edges(
+        "plan_search",
+        lambda s: "finish"
+        if s.get("blocked")
+        else "approve"
+        if s.get("review_plan") and not s["queries"]
+        else "fetch",
+        ["finish", "approve", "fetch"],
+    )
+    g.add_conditional_edges(
+        "approve",
+        lambda s: "finish" if s.get("blocked") else "fetch",
+        ["finish", "fetch"],
+    )
+    g.add_conditional_edges(
         "fetch",
-        lambda s: "fetch"
+        lambda s: "plan_search"
         if not s.get("blocked")
         and len(s["queries"]) < 3
         and len(s["evidence"]) < s["target"]
         else "finish",
-        {"fetch": "fetch", "finish": "finish"},
+        ["plan_search", "finish"],
     )
     g.add_edge("finish", END)
-    return g.compile(checkpointer=InMemorySaver())
+    return g.compile(checkpointer=InMemorySaver(), store=preferences)
 
 
-def initial(request, target, quick=False):
+def initial(request, target, quick=False, review_plan=False):
     return State(
         request=request,
         quick=quick,
+        review_plan=review_plan,
         target=target,
         history=[],
         queries=[],

@@ -18,6 +18,12 @@ python app.py
 
 Open [the desktop UI](http://127.0.0.1:8000). The header opens saved results. The example buttons below the input only fill the form. **Generate brief** runs the graph. Answer any questions in the same tab, then select **Resume run**. Use **Inspect** to see the ads behind a finding. The displayed provider indicates configuration, not a connection test.
 
+### Interview controls
+
+- **Review plan first** pauses the graph before the first jobs API request. Approve or edit the title and lookback (1–365 days), or cancel. The role and location remain fixed. A retry may widen dates or change the search phrase without repeating approval.
+- **Review all ads (parallel)** sends up to two batches at once through LangGraph Send. The default quick mode reviews one batch at a time so it can stop at the target.
+- **Remember settings** saves target, plan review and full review for this browser on the next search. The server uses LangGraph InMemoryStore with a local JSON backup in the ignored runs/preferences folder. Uncheck and start another search to clear it. A restart loses interrupted runs but restores these settings.
+
 ### Live demo
 
 The web UI checks ads in batches and stops after the first batch that meets the target. The final batch can take the count above the target. The brief discloses skipped ads. API ranking can bias this smaller sample, especially the pay disclosure and employer mix. Select **Review all retrieved ads** before starting to evaluate every batch for each query, as the CLI does. The target still controls whether the graph broadens its search.
@@ -31,7 +37,7 @@ Choose one model backend in the local `.env` and restart the server. Do not comm
 | Backend | Configuration |
 | --- | --- |
 | Anthropic | Set `SCOUT_BACKEND=anthropic`, `ANTHROPIC_API_KEY` and an accessible `ANTHROPIC_MODEL`. Uses LangChain tool binding. |
-| Gemini (optional) | Install `python -m pip install langchain-google-genai`, set `SCOUT_BACKEND=gemini`, `GOOGLE_API_KEY` and an available `GEMINI_MODEL`. Uses LangChain tool binding. |
+| Gemini | Set `SCOUT_BACKEND=gemini`, `GOOGLE_API_KEY` and an available `GEMINI_MODEL`. Uses LangChain tool binding. |
 | Codex CLI | Install the Codex CLI separately, run `codex login` and set `SCOUT_BACKEND=codex`. The CLI requests a typed search via a local MCP bridge. The graph executes the same LangChain tool. This path produced the saved examples. |
 
 With `auto`, an Anthropic key takes precedence over a Google key, then the CLI is used. NYC municipal postings need no jobs key. For other locations configure both `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`. The adapter supports US, GB, IN, CA, AU, DE and FR. It reports local currency without foreign exchange conversion.
@@ -61,12 +67,15 @@ To audit a salary finding, look up its IDs, take the midpoint of each valid disc
 ## Graph and limits
 
 ```mermaid
-flowchart LR
-    A[Intake] -->|unclear| B[Ask and pause]
-    B -->|answer on same thread| A
-    A -->|clear| C[Plan search, call tool, classify new ads]
-    C -->|below target and retries remain| C
-    C -->|enough evidence or exhausted| D[Compute and render brief]
+flowchart TD
+    A[Intake] -->|unclear| B[Clarify]
+    B -->|resume| A
+    A -->|clear| C[Plan search]
+    C -->|review enabled on first search| E[Approve or edit]
+    C -->|automatic| F[Fetch and analyse]
+    E -->|approved| F
+    F -->|below target with retries left| C
+    F -->|done| D[Build brief]
     A -->|still unclear after three answers| D
 ```
 
@@ -74,7 +83,7 @@ The default target is 12 relevant ads. The model picks a title phrase and date w
 
 Confidence measures the number of supporting ads. Fewer than 10 is Low, 10–29 is Medium and 30 or more is High. These simple thresholds flag fragile findings without suggesting statistical calibration. Many postings from a single agency can still skew a result. Hard to fill requires at least 20 recent ads across at least ten identified recent employers. Otherwise the category is Competitive, explicitly provisional for fewer than three employers. These are transparent screening rules, not calibrated predictions. The program reserves Favourable for future use with credible supply evidence. In a thin or empty sample the required category carries an explicit caveat.
 
-Provider errors trigger a limited retry for transient transport errors, throttling and common upstream failures. A persistent source error ends collection with a run note. Checkpoints live in process memory. A restart begins a fresh run. Live data and model decisions can change between runs. Large searches can be slow because batches run sequentially. This is a local, single-process demo. Do not expose the unauthenticated server publicly.
+Provider errors trigger a limited retry for transient transport errors, throttling and common upstream failures. A persistent source error ends collection with a run note. Checkpoints live in process memory. A restart begins a fresh run. Live data and model decisions can change between runs. Large searches can still be slow or hit provider quotas. Switch SCOUT_BACKEND manually and restart to change providers. This is a local, single-process demo. Do not expose the unauthenticated server publicly.
 
 ## Verify locally
 

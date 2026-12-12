@@ -261,11 +261,19 @@ class GraphTests(unittest.TestCase):
 
     def test_failed_batch_keeps_next_batch(self):
         batch = Batch(postings=[Evaluation(id="12", relevant=True, skills=[])])
+
+        def one_timeout(schema, prompt, data):
+            if schema is Intake:
+                return request()
+            if data[1][0]["id"] == "0":
+                raise subprocess.TimeoutExpired("codex", 180)
+            return batch
+
         with (
             patch.dict(os.environ, {"SCOUT_BATCH_SIZE": "12"}),
             patch(
                 "scout.structured",
-                side_effect=[request(), subprocess.TimeoutExpired("codex", 180), batch],
+                side_effect=one_timeout,
             ),
             patch.object(
                 type(scout.search_jobs),

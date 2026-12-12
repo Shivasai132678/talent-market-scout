@@ -151,13 +151,29 @@ def choose_query(instruction, data):
         bound = chat_model(provider).bind_tools(
             [search_jobs], tool_choice="search_jobs"
         )
+        instruction += " Call search_jobs exactly once. Supply a nonempty title phrase and a whole number of days from 1 to 365 (default 30). Use the supplied source, location and lowercase two-letter country."
         messages = [("system", instruction), ("human", json.dumps(data))]
-        for _ in range(2):
-            response = bound.invoke(messages)
+        for attempt in range(2):
+            try:
+                response = bound.invoke(messages)
+            except Exception as exc:
+                code = getattr(exc, "code", None) or getattr(exc, "status_code", None)
+                if attempt or str(code) in {"400", "401", "403", "404", "429"}:
+                    raise
+                continue
             for call in response.tool_calls:
                 if call["name"] == search_jobs.name:
                     try:
-                        return Query.model_validate(call["args"])
+                        args = dict(call["args"])
+                        # Geography is fixed by the resolved intake on both transports.
+                        if isinstance(data, list) and len(data) == 3:
+                            req, source, _ = data
+                            args.update(
+                                source=source,
+                                country=req["country"].strip().lower(),
+                                location=req["location"],
+                            )
+                        return Query.model_validate(args)
                     except ValidationError:
                         continue
             messages.append(
