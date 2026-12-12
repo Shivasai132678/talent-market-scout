@@ -1,5 +1,5 @@
 {
-  "summary": "The search for Civil Engineer in New York City found 8 relevant postings across 3 employers. 8 postings contributed comparable pay ranges.",
+  "summary": "The search for Civil Engineer in New York City (municipal agencies only) found 8 relevant postings across 3 identified employers. 8 postings contributed comparable pay ranges.",
   "insights": [
     {
       "finding": "8 distinct relevant postings in the retrieved sample.",
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "finding": "NYC HOUSING AUTHORITY listed 1 postings.",
+      "finding": "NYC HOUSING AUTHORITY listed 1 posting.",
       "confidence": "Low",
       "count": 1,
       "ids": [
@@ -103,13 +103,15 @@
       ]
     },
     {
-      "finding": "acrobat appeared in 3 postings.",
+      "finding": "civil engineering appeared in 5 postings.",
       "confidence": "Low",
-      "count": 3,
+      "count": 5,
       "ids": [
         "811475",
         "811663",
-        "812053"
+        "812053",
+        "809356",
+        "780091"
       ]
     },
     {
@@ -147,17 +149,20 @@
   "salary_band": "USD 82,929–117,086 per year",
   "skills": [
     "autocad",
-    "acrobat",
+    "civil engineering",
     "bridge construction",
     "bridge design",
     "bridge inspections"
   ],
   "outlook": "Competitive",
-  "reason": "Several employers advertise this profile.",
+  "reason": "Several employers advertise this profile. Compare pay and highlight the core skills.",
   "notes": [
     "nyc: searched ‘Civil Engineer’ in New York City, previous 30 days.",
-    "Retrieved 8 records, 8 new IDs, 8 cumulative relevant postings.",
-    "As of 2026-12-11. Annualisation assumes 2,080 hours or 260 workdays. Figures use posting range midpoints.",
+    "Retrieved records: 8. New IDs: 8. Relevant postings so far: 8.",
+    "Analysed 8 relevant postings from 8 evaluated IDs. Target 6.",
+    "NYC Open Data covers municipal agencies only. Worksites may be outside the city.",
+    "Requested preferences: New York City municipal agencies only",
+    "As of 2026-12-12. Annualisation assumes 2,080 hours or 260 workdays. Figures use posting range midpoints.",
     "Outlook measures demand proxies only. Candidate supply and time to fill are unobserved."
   ]
 }

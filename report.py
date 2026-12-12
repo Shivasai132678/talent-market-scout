@@ -24,6 +24,11 @@ class Brief(BaseModel):
     notes: list[str]
 
 
+def _plural(count: int, singular: str, plural: str | None = None) -> str:
+    word = singular if count == 1 else (plural or f"{singular}s")
+    return f"{count} {word}"
+
+
 def insight(finding, ids):
     return Insight(
         finding=finding,
@@ -44,20 +49,30 @@ def build_brief(s):
     ids = list(rows)
     n = len(ids)
     findings = [
-        insight(f"{n} distinct relevant postings in the retrieved sample.", ids)
+        insight(
+            f"{_plural(n, 'distinct relevant posting')} in the retrieved sample.", ids
+        )
     ]
     recent = (date.fromisoformat(s["as_of"]) - timedelta(days=30)).isoformat()
-    last_month = [i for i in ids if rows[i]["date"] >= recent]
+    last_month = [i for i in ids if recent <= rows[i]["date"] <= s["as_of"]]
     findings.append(
         insight(
-            f"{len(last_month)} postings dated within the last 30 days.", last_month
+            f"{_plural(len(last_month), 'posting')} dated within the last 30 days.",
+            last_month,
         )
     )
-    employers = Counter(r["employer"] for r in rows.values())
+    employers = Counter(
+        r["employer"]
+        for r in rows.values()
+        if r["employer"] and r["employer"] != "Unknown"
+    )
+    recent_employers = {
+        rows[i]["employer"] for i in last_month if rows[i]["employer"] in employers
+    }
     for name, count in employers.most_common(3):
         findings.append(
             insight(
-                f"{name} listed {count} postings.",
+                f"{name} listed {_plural(count, 'posting')}.",
                 [i for i in ids if rows[i]["employer"] == name],
             )
         )
@@ -73,7 +88,7 @@ def build_brief(s):
             salaries[i] = (lo + hi) * factor / 2
     findings.append(
         insight(
-            f"Pay disclosed in {len(disclosed)}/{n} postings ({len(disclosed)/n:.0%})."
+            f"Pay disclosed in {len(disclosed)}/{_plural(n, 'posting')} ({len(disclosed) / n:.0%})."
             if n
             else "Pay disclosure rate unavailable.",
             disclosed,
@@ -83,7 +98,7 @@ def build_brief(s):
     if salaries:
         values = sorted(salaries.values())
         currency = rows[next(iter(salaries))]["currency"]
-        interval = f"{currency} {percentile(values,.25):,.0f}–{percentile(values,.75):,.0f} per year"
+        interval = f"{currency} {percentile(values, 0.25):,.0f}–{percentile(values, 0.75):,.0f} per year"
         findings.append(
             insight(
                 f"Median annualised midpoint {currency} {median(values):,.0f}. Middle 50% {interval}.",
@@ -96,7 +111,7 @@ def build_brief(s):
     for skill, count in skills.most_common(5):
         findings.append(
             insight(
-                f"{skill} appeared in {count} postings.",
+                f"{skill} appeared in {_plural(count, 'posting')}.",
                 [i for i in ids if skill in rows[i]["skills"]],
             )
         )
@@ -105,18 +120,31 @@ def build_brief(s):
     title = Counter(r["title"] for r in rows.values()).most_common(1)
     outlook = (
         "Hard to fill"
-        if len(employers) >= 10 and len(last_month) >= 20
+        if len(recent_employers) >= 10 and len(last_month) >= 20
         else "Competitive"
     )
     reason = (
-        "Recent demand spans at least ten employers."
+        "At least 20 recent ads span ten or more employers in the last 30 days."
         if outlook == "Hard to fill"
-        else "Several employers advertise this profile."
+        else "Several employers advertise this profile. Compare pay and highlight the core skills."
         if len(employers) >= 3
         else "Provisional category only. This sample gives too little evidence to assess competition."
     )
+    scope = (
+        " (municipal agencies only)"
+        if s["queries"] and s["queries"][0]["source"] == "nyc"
+        else ""
+    )
     return Brief(
-        summary=f"The search for {role} in {location} found {n} relevant postings across {len(employers)} employers. {len(salaries)} postings contributed comparable pay ranges.",
+        summary=(
+            f"The search for {role} in {location}{scope} found {_plural(n, 'relevant posting')} "
+            f"across {_plural(len(employers), 'identified employer')}. "
+            + (
+                f"{_plural(len(salaries), 'posting')} contributed comparable pay ranges."
+                if n
+                else "No usable evidence was collected. Check the run notes before drawing conclusions."
+            )
+        ),
         insights=findings,
         title=title[0][0] if title and title[0][1] > 1 else role,
         salary_band=pay,

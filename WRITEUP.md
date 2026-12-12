@@ -1,13 +1,23 @@
-# Talent Market Scout · design notes
+# Talent Market Scout | Design notes
 
-**The decision I wanted a reviewer to audit** was what counted as evidence for a hiring recommendation. The model resolves the request, chooses search parameters, checks relevance and extracts named skills. Python counts distinct ads and calculates pay statistics. Each finding points to the exact records behind it. This also lets a reviewer recalculate a number after an ad has expired.
+### How the graph makes decisions
 
-**Graph and state.** Intake stores the request, resolved role, geography, optional constraints and question history. The search node owns the target, query history, seen IDs and relevant records. It checks new results in groups of twelve before the routing edge decides whether more relevant ads are needed. Checking relevance here keeps unrelated search hits from satisfying the target. The date, run notes, stop flag and final brief record the outcome. The graph permits two broader searches. Fixing the geography across attempts keeps a sparse local market from silently turning into a different market.
+A hiring manager should be able to ask which ads support a salary recommendation. I used a typed LangGraph state to preserve that evidence throughout four nodes. Intake resolves the role, location and constraints. Clarify collects missing details. Fetch plans a query, retrieves ads and checks relevance. Finish builds one Pydantic brief for the web view, Markdown and JSON.
 
-**Pause and resume.** The intake node generates up to three targeted questions. A separate node calls LangGraph’s interrupt. The CLI displays the questions and invokes Command with the answer and the original thread ID. A memory checkpointer restores state. Separating question generation from the interrupt avoids regenerating questions when the pause node replays. The graph reassesses vague answers and records an unresolved request after three rounds.
+Two conditional edges control the run. The first sends unclear requests to clarification. The second compares relevant, unique ads with the target. Filtering before this decision prevents an unrelated search result from counting toward the goal. The query history lets the model broaden titles or dates without changing the requested market. Collection stops after at most three searches.
 
-**Tool and output choices.** The Anthropic path binds the LangChain search tool directly. The Codex path exposes a small MCP tool that queues its typed arguments and lets the graph execute the same jobs adapter. Both paths keep provider credentials in the application. A Pydantic brief supplies the JSON and Markdown views. Salary statistics use annualised range midpoints. Each posting has equal weight, so an unusually wide advertised range contributes one observation.
+### How a paused request resumes
 
-**Failure modes.** City-agency demand is a narrow view of New York hiring. Search title variants and model relevance judgments can change the result. Reposts with different IDs can inflate demand. Pay midpoints are advertised figures, and annualising hourly pay assumes full-time hours. Skill extraction can miss evidence beyond the excerpt. A source failure and a sparse search both yield caveats in the run notes. The hiring outlook has the most uncertainty because postings reveal vacancies while candidate supply remains unobserved.
+Intake generates up to three questions before the separate clarify node calls `interrupt()`. LangGraph replays the interrupted node on resume, so this separation avoids paying to regenerate questions. The app passes `Command(resume=answer)` with the original thread ID. An in-memory checkpointer restores the conversation. Intake reassesses the answer and stops after three unresolved rounds.
 
-**Next iteration.** I would first evaluate relevance and skill extraction against a manually labelled set of ads. I would then add employer-concentration sensitivity to the confidence tags, a regional demand baseline for the outlook, and a durable checkpointer for sessions that survive a restart.
+### How I checked the output
+
+Anthropic and Gemini use LangChain tool binding. The Codex CLI uses a typed MCP bridge to request the same search. The model assesses new postings in batches. Python merges skill aliases, counts each skill once per ad and calculates annualised salary midpoints. At least four comparable ranges are required to recommend the middle 50%. Each insight carries its supporting IDs and a confidence label based on their count.
+
+The clear NYC example returned eight civil engineering ads on the first search. The clarified analyst example reached four unique matches after three searches. Its brief flags the shortfall. Counting returned rows across all three calls would have overstated demand.
+
+### Failure modes and next steps
+
+NYC data covers municipal agencies. Employers can repost a vacancy under a new ID. Excerpts may omit skills, and a few employers can dominate a sample. The outlook measures advertised demand without observing candidate supply. A source failure preserves earlier evidence, while restarting the server loses paused sessions.
+
+I would validate relevance against manually labelled ads, account for employer concentration in confidence scoring, and add durable checkpoints and parallel batches.

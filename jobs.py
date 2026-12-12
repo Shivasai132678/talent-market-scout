@@ -1,4 +1,6 @@
 """Public postings adapters. Only validated search parameters reach the providers."""
+
+import math
 import os
 import re
 import time
@@ -7,9 +9,21 @@ from typing import Literal
 
 import httpx
 from langchain_core.tools import tool
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 NYC = "https://data.cityofnewyork.us/resource/kpav-sd4t.json"
+NYC_LOCATIONS = {
+    "nyc",
+    "new york",
+    "new york city",
+    "new york, ny",
+    "new york city, ny",
+    "manhattan",
+    "brooklyn",
+    "queens",
+    "bronx",
+    "staten island",
+}
 CURRENCIES = {
     "us": "USD",
     "gb": "GBP",
@@ -19,6 +33,10 @@ CURRENCIES = {
     "de": "EUR",
     "fr": "EUR",
 }
+
+
+def is_nyc_location(location: str) -> bool:
+    return location.strip().casefold() in NYC_LOCATIONS
 
 
 class Posting(BaseModel):
@@ -33,6 +51,15 @@ class Posting(BaseModel):
     high: float | None = None
     period: str = ""
     currency: str
+
+    @field_validator("low", "high", mode="before")
+    @classmethod
+    def clean_amount(cls, value):
+        try:
+            number = float(str(value).replace(",", ""))
+        except (ValueError, TypeError):
+            return None
+        return number if math.isfinite(number) and number > 0 else None
 
 
 class Query(BaseModel):
@@ -65,7 +92,7 @@ def search_jobs(
     """Search recent real job postings. NYC covers municipal agencies only. Adzuna covers configured countries."""
     rows = []
     if source == "nyc":
-        if location.lower().strip() not in {"nyc", "new york city", "new york, ny"}:
+        if not is_nyc_location(location):
             raise ValueError("NYC municipal search requires New York City as location.")
         phrase = re.sub(r"[^\w -]", "", title).lower().strip()
         if not phrase:
@@ -81,14 +108,14 @@ def search_jobs(
                     title=r["business_title"],
                     employer=r["agency"],
                     date=r["posting_date"][:10],
-                    location=r.get("work_location", ""),
+                    location=(r.get("work_location") or ""),
                     currency="USD",
                     low=r.get("salary_range_from"),
                     high=r.get("salary_range_to"),
-                    period=r.get("salary_frequency", ""),
-                    text=r.get("preferred_skills", "")[:1500]
+                    period=(r.get("salary_frequency") or ""),
+                    text=(r.get("preferred_skills") or "")[:1500]
                     + " "
-                    + r.get("job_description", "")[:1500],
+                    + (r.get("job_description") or "")[:1500],
                     url=NYC + "?job_id=" + r["job_id"],
                 )
             )
@@ -105,23 +132,29 @@ def search_jobs(
             max_days_old=days,
             results_per_page=50,
         )
-        for r in get_json(
-            f"https://api.adzuna.com/v1/api/jobs/{country}/search/1", params
-        )["results"]:
-            disclosed = str(r.get("salary_is_predicted", "1")) == "0"
-            rows.append(
-                Posting(
-                    id=str(r["id"]),
-                    title=r["title"],
-                    employer=r.get("company", {}).get("display_name", "Unknown"),
-                    location=r.get("location", {}).get("display_name", ""),
-                    date=r["created"][:10],
-                    text=r.get("description", "")[:3000],
-                    url=r["redirect_url"],
-                    low=r.get("salary_min") if disclosed else None,
-                    high=r.get("salary_max") if disclosed else None,
-                    period="Annual",
-                    currency=CURRENCIES[country],
+        for page in (1, 2):
+            results = get_json(
+                f"https://api.adzuna.com/v1/api/jobs/{country}/search/{page}", params
+            ).get("results", [])
+            for r in results:
+                disclosed = str(r.get("salary_is_predicted", "1")) == "0"
+                rows.append(
+                    Posting(
+                        id=str(r["id"]),
+                        title=r["title"],
+                        employer=(r.get("company") or {}).get(
+                            "display_name", "Unknown"
+                        ),
+                        location=(r.get("location") or {}).get("display_name", ""),
+                        date=r["created"][:10],
+                        text=(r.get("description") or "")[:3000],
+                        url=r["redirect_url"],
+                        low=r.get("salary_min") if disclosed else None,
+                        high=r.get("salary_max") if disclosed else None,
+                        period="Annual",
+                        currency=CURRENCIES[country],
+                    )
                 )
-            )
+            if len(results) < 50:
+                break
     return [row.model_dump() for row in rows]

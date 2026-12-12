@@ -1,20 +1,26 @@
 import os
 import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import Mock, patch
+
 from langchain_core.runnables import RunnableConfig
 from langgraph.types import Command
+from starlette.testclient import TestClient
 
+import app as web_app
+import jobs
 import models
 import scout
-from jobs import Query
+from jobs import Query, is_nyc_location
 from models import Batch, Evaluation, Intake
 from report import build_brief
 
 
 def request(questions=()):
     return Intake(
-        role="Analyst",
+        role="Data Analyst",
         location="New York City",
         country="us",
         constraints="",
@@ -34,7 +40,7 @@ def row(i):
         high=40,
         period="Hourly",
         currency="USD",
-        text="Postgres and PostgreSQL",
+        text="Postgres and PostgreSQL and Acrobat and analytical skills",
     )
 
 
@@ -62,14 +68,21 @@ class GraphTests(unittest.TestCase):
                     Evaluation(
                         id=r["id"],
                         relevant=True,
-                        skills=["Postgres", "PostgreSQL", "invented"],
+                        skills=[
+                            "Postgres",
+                            "PostgreSQL",
+                            "Acrobat",
+                            "analytical skills",
+                            "invented",
+                        ],
                     )
                     for r in data[1]
                 ]
             )
 
-        with patch("scout.structured", side_effect=analyze), patch.object(
-            type(scout.search_jobs), "invoke", return_value=[row(1)]
+        with (
+            patch("scout.structured", side_effect=analyze),
+            patch.object(type(scout.search_jobs), "invoke", return_value=[row(1)]),
         ):
             app = scout.graph()
             state = app.invoke(scout.initial("analyst", 6), self.config)
@@ -77,15 +90,19 @@ class GraphTests(unittest.TestCase):
             self.query.assert_not_called()
             state = app.invoke(Command(resume="NYC"), self.config)
         self.assertEqual(len(state["queries"]), 3)
+        self.assertEqual([q["days"] for q in state["queries"]], [30, 60, 120])
         self.assertEqual(state["evidence"]["1"]["skills"], ["postgresql"])
         self.assertEqual(state["brief"]["skills"], ["postgresql"])
-        self.assertIn(
-            "62,400", " ".join(x["finding"] for x in state["brief"]["insights"])
-        )
+        findings = " ".join(x["finding"] for x in state["brief"]["insights"])
+        self.assertIn("62,400", findings)
+        self.assertIn("listed 1 posting.", findings)
+        self.assertIn("appeared in 1 posting.", findings)
+        self.assertNotIn("1 postings", findings)
 
     def test_source_failure(self):
-        with patch("scout.structured", return_value=request()), patch.object(
-            type(scout.search_jobs), "invoke", side_effect=TimeoutError
+        with (
+            patch("scout.structured", return_value=request()),
+            patch.object(type(scout.search_jobs), "invoke", side_effect=TimeoutError),
         ):
             state = scout.graph().invoke(scout.initial("analyst NYC", 3), self.config)
         self.assertTrue(state["blocked"])
@@ -104,12 +121,17 @@ class GraphTests(unittest.TestCase):
                 ]
             )
 
-        with patch("scout.structured", side_effect=analyze), patch.object(
-            type(scout.search_jobs), "invoke", return_value=[row(i) for i in range(205)]
+        with (
+            patch("scout.structured", side_effect=analyze),
+            patch.object(
+                type(scout.search_jobs),
+                "invoke",
+                return_value=[row(i) for i in range(205)],
+            ),
         ):
             state = scout.graph().invoke(scout.initial("analyst NYC", 6), self.config)
         self.assertEqual(sum(sizes), 205)
-        self.assertLessEqual(max(sizes), 12)
+        self.assertLessEqual(max(sizes), 20)
         self.assertEqual(len(state["evidence"]), 205)
 
     def test_unresolved_clarification(self):
@@ -127,8 +149,9 @@ class GraphTests(unittest.TestCase):
             RuntimeError("planner unavailable"),
         ]
         batch = Batch(postings=[Evaluation(id="1", relevant=True, skills=[])])
-        with patch("scout.structured", side_effect=[request(), batch]), patch.object(
-            type(scout.search_jobs), "invoke", return_value=[row(1)]
+        with (
+            patch("scout.structured", side_effect=[request(), batch]),
+            patch.object(type(scout.search_jobs), "invoke", return_value=[row(1)]),
         ):
             state = scout.graph().invoke(scout.initial("analyst NYC", 6), self.config)
         self.assertTrue(state["blocked"])
@@ -145,11 +168,17 @@ class GraphTests(unittest.TestCase):
 
     def test_failed_batch_keeps_next_batch(self):
         batch = Batch(postings=[Evaluation(id="12", relevant=True, skills=[])])
-        with patch(
-            "scout.structured",
-            side_effect=[request(), subprocess.TimeoutExpired("codex", 180), batch],
-        ), patch.object(
-            type(scout.search_jobs), "invoke", return_value=[row(i) for i in range(13)]
+        with (
+            patch.dict(os.environ, {"SCOUT_BATCH_SIZE": "12"}),
+            patch(
+                "scout.structured",
+                side_effect=[request(), subprocess.TimeoutExpired("codex", 180), batch],
+            ),
+            patch.object(
+                type(scout.search_jobs),
+                "invoke",
+                return_value=[row(i) for i in range(13)],
+            ),
         ):
             state = scout.graph().invoke(scout.initial("analyst NYC", 1), self.config)
         self.assertEqual(list(state["evidence"]), ["12"])
@@ -159,9 +188,10 @@ class GraphTests(unittest.TestCase):
 
     def test_anthropic_empty_tool_call_retried(self):
         expected = self.query.return_value
-        with patch.dict(os.environ, SCOUT_BACKEND="anthropic"), patch(
-            "models.model"
-        ) as model:
+        with (
+            patch.dict(os.environ, SCOUT_BACKEND="anthropic"),
+            patch("models.model") as model,
+        ):
             bound = model.return_value.bind_tools.return_value
             bound.invoke.side_effect = [
                 Mock(tool_calls=[]),
@@ -182,6 +212,112 @@ class GraphTests(unittest.TestCase):
         brief = build_brief(s)
         self.assertIn("Insufficient", brief.salary_band)
         self.assertTrue(any("100%" in x.finding for x in brief.insights))
+
+    def test_auto_backend_selection(self):
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(models.active_backend(), "codex")
+        with patch.dict(os.environ, {"ANTHROPIC_API_KEY": "sk-test"}, clear=True):
+            self.assertEqual(models.active_backend(), "anthropic")
+        with patch.dict(os.environ, {"GOOGLE_API_KEY": "g-test"}, clear=True):
+            self.assertEqual(models.active_backend(), "gemini")
+        with patch.dict(
+            os.environ,
+            {"SCOUT_BACKEND": "codex", "ANTHROPIC_API_KEY": "sk-test"},
+            clear=True,
+        ):
+            self.assertEqual(models.active_backend(), "codex")
+
+    def test_nyc_locations_and_adzuna_pagination(self):
+        self.assertTrue(is_nyc_location("Manhattan"))
+        self.assertTrue(is_nyc_location("New York"))
+        self.assertFalse(is_nyc_location("Austin, TX"))
+        page1 = {
+            "results": [
+                {
+                    "id": str(i),
+                    "title": "Data Analyst",
+                    "company": {"display_name": "Acme"},
+                    "location": {"display_name": "Bangalore"},
+                    "created": "2026-12-01T00:00:00Z",
+                    "description": "SQL and Python",
+                    "redirect_url": "https://example.org",
+                    "salary_is_predicted": "0",
+                    "salary_min": 800000,
+                    "salary_max": 1200000,
+                }
+                for i in range(50)
+            ]
+        }
+        page2 = {
+            "results": [
+                {
+                    "id": "51",
+                    "title": "Data Analyst",
+                    "company": {"display_name": "Beta"},
+                    "location": {"display_name": "Bangalore"},
+                    "created": "2026-12-02T00:00:00Z",
+                    "description": "SQL",
+                    "redirect_url": "https://example.org",
+                    "salary_is_predicted": "1",
+                }
+            ]
+        }
+        with (
+            patch.dict(os.environ, {"ADZUNA_APP_ID": "id", "ADZUNA_APP_KEY": "key"}),
+            patch("jobs.get_json", side_effect=[page1, page2]) as mock_get,
+        ):
+            rows = jobs.search_jobs.invoke(
+                dict(
+                    source="adzuna",
+                    title="Data Analyst",
+                    location="Bangalore",
+                    country="in",
+                    days=30,
+                )
+            )
+        self.assertEqual(mock_get.call_count, 2)
+        self.assertEqual(len(rows), 51)
+        self.assertIsNone(rows[-1]["low"])
+
+    def test_web_ui_pause_and_resume(self):
+        def analyze(schema, prompt, data):
+            if schema is Intake:
+                return request([] if data[1] else ["Which specialty?"])
+            return Batch(
+                postings=[
+                    Evaluation(id=r["id"], relevant=True, skills=["Postgres"])
+                    for r in data[1]
+                ]
+            )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with (
+                patch.object(web_app, "RUNS_DIR", Path(tmp)),
+                patch.object(web_app, "GRAPH_APP", scout.graph()),
+                patch("scout.structured", side_effect=analyze),
+                patch.object(type(scout.search_jobs), "invoke", return_value=[row(1)]),
+            ):
+                client = TestClient(web_app.app)
+                self.assertEqual(client.get("/").status_code, 200)
+                self.assertEqual(client.get("/api/info").status_code, 200)
+                self.assertEqual(client.get("/api/samples/clear").status_code, 200)
+
+                started = client.post(
+                    "/api/runs", json={"request": "Analyst", "target": 1}
+                )
+                self.assertEqual(started.status_code, 200)
+                body = started.json()
+                self.assertEqual(body["status"], "paused")
+                self.assertEqual(body["questions"], ["Which specialty?"])
+
+                resumed = client.post(
+                    f"/api/runs/{body['thread_id']}/resume",
+                    json={"answer": "Data analyst in NYC"},
+                )
+                self.assertEqual(resumed.status_code, 200)
+                done = resumed.json()
+                self.assertEqual(done["status"], "completed")
+                self.assertEqual(done["brief"]["skills"], ["postgresql"])
 
 
 if __name__ == "__main__":

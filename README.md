@@ -2,22 +2,43 @@
 
 Turn a hiring request into a market brief with demand, salary, skill and hiring recommendations. Each insight lists the IDs of the postings behind it. For a quick review, open the [clear request](samples/clear/brief.md), the [clarified request](samples/clarified/brief.md) or the [design write-up](WRITEUP.md).
 
-## Run it
+## Run locally
 
-Use Python 3.12 with either an Anthropic API key or a signed-in Codex CLI. For API-only setup, copy `.env.example` to `.env`, set `SCOUT_BACKEND=anthropic` and `ANTHROPIC_API_KEY`, and skip `codex login`. Development used Codex 0.175.0. The CLI backend uses your account's model quota. The NYC municipal source requires no jobs API key.
+Use Python 3.12. The saved examples work without provider keys.
 
 ```sh
+git clone https://github.com/Shivasai132678/talent-market-scout.git
+cd talent-market-scout
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-codex login
-python scout.py "Civil Engineer, New York City municipal agencies" --target 6
-python scout.py "Analyst"
+cp .env.example .env
+python app.py
 ```
 
-For the second command, try “Data analyst roles at New York City municipal agencies” when prompted. Each invocation has its own thread. Leave the process running while answering a clarification.
+Open [the desktop UI](http://127.0.0.1:8000). The header opens saved results. The example buttons below the input only fill the form. **Generate brief** runs the graph. Answer any questions in the same tab, then select **Resume run**. Use **Inspect** to see the ads behind a finding. The displayed provider indicates configuration, not a connection test.
 
-To use the native LangChain model binding, copy `.env.example` to `.env`, set `SCOUT_BACKEND=anthropic` and supply `ANTHROPIC_API_KEY` and an accessible `ANTHROPIC_MODEL`. For locations outside NYC, add an Adzuna app ID and key. The adapter maps US, GB, IN, CA, AU, DE and FR to local currencies. For example, run `python scout.py "Data Analyst, Bangalore, India"`. The submitted live samples use Codex and NYC Open Data.
+### Live searches
+
+Choose one model backend in the local `.env` and restart the server. Do not commit credentials. Live requests use provider quota and send request details and public posting excerpts to the selected model.
+
+| Backend | Configuration |
+| --- | --- |
+| Anthropic | Set `SCOUT_BACKEND=anthropic`, `ANTHROPIC_API_KEY` and an accessible `ANTHROPIC_MODEL`. Uses LangChain tool binding. |
+| Gemini (optional) | Install `python -m pip install langchain-google-genai`, set `SCOUT_BACKEND=gemini`, `GOOGLE_API_KEY` and an available `GEMINI_MODEL`. Uses LangChain tool binding. |
+| Codex CLI | Install the Codex CLI separately, run `codex login` and set `SCOUT_BACKEND=codex`. The CLI requests a typed search via a local MCP bridge. The graph executes the same LangChain tool. This path produced the saved examples. |
+
+With `auto`, an Anthropic key takes precedence over a Google key, then the CLI is used. NYC municipal postings need no jobs key. For other locations configure both `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`. The adapter supports US, GB, IN, CA, AU, DE and FR. It reports local currency without foreign exchange conversion.
+
+### Terminal examples
+
+```sh
+python scout.py "Civil Engineer, New York City municipal agencies" --target 6
+python scout.py "Analyst" --target 6
+python scout.py "Data Analyst, Bangalore, India"
+```
+
+Answer the second request with “Data analyst roles at New York City municipal agencies.” Each invocation gets its own thread. Keep the process running while answering.
 
 ## Outputs and evidence
 
@@ -43,11 +64,11 @@ flowchart LR
     A -->|still unclear after three answers| D
 ```
 
-The default target is 12 relevant ads. The model picks a title phrase and date window, then sees previous queries before broadening. Each fetch receives at most 250 NYC records or 50 Adzuna records. Exact source IDs deduplicate across searches. Reposted ads with new IDs may survive. Groups of 12 go to the model for relevance and explicit skills. Short excerpts limit recall. Skill counts collapse known aliases and count each skill once per ad.
+The default target is 12 relevant ads. The model picks a title phrase and date window, then sees previous queries before broadening. Each fetch receives at most 250 NYC records or 100 Adzuna records across two pages. Exact source IDs deduplicate across searches. Reposted ads with new IDs may survive. Groups of 12 (20 on Gemini, configurable via `SCOUT_BATCH_SIZE` up to 20) go to the model for relevance and explicit skills. Short excerpts limit recall. Skill counts collapse known aliases and count each skill once per ad.
 
-Confidence measures the number of supporting ads. Fewer than 10 is Low, 10–29 is Medium and 30 or more is High. These simple thresholds flag fragile findings without suggesting statistical calibration. Many postings from a single agency can still skew a result. The outlook uses recent demand and employer counts. The program reserves Favourable for future use with credible supply evidence. In a thin or empty sample the required category carries an explicit caveat.
+Confidence measures the number of supporting ads. Fewer than 10 is Low, 10–29 is Medium and 30 or more is High. These simple thresholds flag fragile findings without suggesting statistical calibration. Many postings from a single agency can still skew a result. Hard to fill requires at least 20 recent ads across at least ten identified recent employers. Otherwise the category is Competitive, explicitly provisional for fewer than three employers. These are transparent screening rules, not calibrated predictions. The program reserves Favourable for future use with credible supply evidence. In a thin or empty sample the required category carries an explicit caveat.
 
-Provider errors trigger a limited retry for transient transport errors, throttling and common upstream failures. A persistent source error ends collection with a run note. Checkpoints live in process memory. A restart begins a fresh run. Live data and model decisions can change between runs.
+Provider errors trigger a limited retry for transient transport errors, throttling and common upstream failures. A persistent source error ends collection with a run note. Checkpoints live in process memory. A restart begins a fresh run. Live data and model decisions can change between runs. Large searches can be slow because batches run sequentially. This is a local, single-process demo. Do not expose the unauthenticated server publicly.
 
 ## Verify locally
 
@@ -55,4 +76,4 @@ Provider errors trigger a limited retry for transient transport errors, throttli
 python -m unittest -v
 ```
 
-Tests use controlled postings to exercise batching, deduplication, sparse pay, clarification and source failures. The files under `samples/` were produced using live data. The project reads individual ads from [NYC Open Data](https://data.cityofnewyork.us/resource/kpav-sd4t.json) or [Adzuna](https://developer.adzuna.com/overview).
+Tests use controlled postings to exercise batching, deduplication, sparse pay, clarification and source failures. The two saved NYC runs used live data. The clear run exceeded six ads on the first call. The clarified run found four after all three calls. Tests independently recompute both salary bands and validate the evidence references. The project reads individual ads from [NYC Open Data](https://data.cityofnewyork.us/resource/kpav-sd4t.json) or [Adzuna](https://developer.adzuna.com/overview).

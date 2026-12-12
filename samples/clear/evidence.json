@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-12",
   "request": "Civil Engineer, New York City municipal agencies",
   "history": [],
   "queries": [
@@ -25,7 +25,13 @@
       "high": 120000.0,
       "period": "Annual",
       "currency": "USD",
-      "skills": []
+      "skills": [
+        "building performance",
+        "project management",
+        "property modernization",
+        "strategic asset management",
+        "strategic portfolio planning"
+      ]
     },
     "811475": {
       "id": "811475",
@@ -40,14 +46,13 @@
       "period": "Annual",
       "currency": "USD",
       "skills": [
-        "acrobat",
         "autocad",
         "bridge construction",
         "bridge design",
         "bridge inspections",
         "bridge maintenance",
-        "compose formal letters and emails",
-        "ms office suite"
+        "civil engineering",
+        "structural analysis"
       ]
     },
     "811663": {
@@ -63,14 +68,13 @@
       "period": "Annual",
       "currency": "USD",
       "skills": [
-        "acrobat",
         "autocad",
         "bridge construction",
         "bridge design",
         "bridge inspections",
         "bridge maintenance",
-        "compose formal letters and emails",
-        "ms office suite"
+        "civil engineering",
+        "structural analysis"
       ]
     },
     "812053": {
@@ -86,14 +90,13 @@
       "period": "Annual",
       "currency": "USD",
       "skills": [
-        "acrobat",
         "autocad",
         "bridge construction",
         "bridge design",
         "bridge inspections",
         "bridge maintenance",
-        "compose formal letters and emails",
-        "ms office suite"
+        "civil engineering",
+        "structural analysis"
       ]
     },
     "809356": {
@@ -110,12 +113,12 @@
       "currency": "USD",
       "skills": [
         "asbestos abatement",
-        "asbestos project monitoring regulations in nyc",
+        "asbestos project monitoring regulations",
         "building assessment for asbestos",
+        "building systems",
+        "civil engineering",
         "construction plans review",
         "hazardous materials remediation",
-        "microsoft office suite",
-        "outlook",
         "remediation design"
       ]
     },
@@ -134,11 +137,11 @@
       "skills": [
         "agi32",
         "autocad",
-        "excel",
-        "microsoft word",
+        "fhwa standards",
+        "iesna guidelines",
+        "nec",
+        "nesc",
         "photometric analysis tools",
-        "powerpoint",
-        "read and interpret contract specifications",
         "visual professional"
       ]
     },
@@ -157,11 +160,11 @@
       "skills": [
         "agi32",
         "autocad",
-        "excel",
-        "microsoft word",
+        "fhwa standards",
+        "iesna guidelines",
+        "nec",
+        "nesc",
         "photometric analysis tools",
-        "powerpoint",
-        "read and interpret contract specifications",
         "visual professional"
       ]
     },
@@ -178,10 +181,13 @@
       "period": "Annual",
       "currency": "USD",
       "skills": [
-        "communication skills both written and oral",
+        "civil engineering",
+        "dep rules and standards",
         "excel",
-        "handle multiple priorities and projects simultaneously",
-        "microsoft office"
+        "geothermal and excavation plans",
+        "motor vehicle driver license",
+        "sewer systems",
+        "water supply"
       ]
     }
   }

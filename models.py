@@ -1,10 +1,13 @@
-"""Structured decisions, with an API backend and a signed-in CLI backend."""
+"""Structured decisions with automatic provider selection (Anthropic, Gemini, or Codex CLI)."""
+
+import importlib
 import json
 import os
 import subprocess
-import tempfile
 import sys
+import tempfile
 from pathlib import Path
+from typing import Any
 
 from langchain_anthropic import ChatAnthropic
 from pydantic import BaseModel, Field, ValidationError
@@ -30,6 +33,53 @@ class Batch(BaseModel):
     postings: list[Evaluation]
 
 
+def active_backend() -> str:
+    configured = os.getenv("SCOUT_BACKEND", "auto").strip().lower()
+    if configured in {"anthropic", "gemini", "codex"}:
+        return configured
+    if os.getenv("ANTHROPIC_API_KEY", "").strip():
+        return "anthropic"
+    if (
+        os.getenv("GOOGLE_API_KEY", "").strip()
+        or os.getenv("GEMINI_API_KEY", "").strip()
+    ):
+        return "gemini"
+    return "codex"
+
+
+def model():
+    return ChatAnthropic(
+        stop=None,
+        model_name=os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-6"),
+        timeout=90,
+        max_retries=2,
+    )
+
+
+def gemini_model() -> Any:
+    try:
+        mod = importlib.import_module("langchain_google_genai")
+    except ImportError as exc:
+        raise RuntimeError(
+            "Install langchain-google-genai to use the Gemini backend."
+        ) from exc
+    api_key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+    return mod.ChatGoogleGenerativeAI(
+        model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+        google_api_key=api_key,
+        timeout=90,
+        max_retries=2,
+    )
+
+
+def chat_model(provider: str) -> Any:
+    if provider == "anthropic":
+        return model()
+    if provider == "gemini":
+        return gemini_model()
+    raise ValueError(f"Unsupported chat provider: {provider}")
+
+
 def structured[T: BaseModel](schema: type[T], instruction: str, data) -> T:
     messages = [
         (
@@ -39,11 +89,12 @@ def structured[T: BaseModel](schema: type[T], instruction: str, data) -> T:
         ),
         ("human", json.dumps(data, ensure_ascii=False)),
     ]
-    if os.getenv("SCOUT_BACKEND", "codex") == "anthropic":
+    provider = active_backend()
+    if provider in {"anthropic", "gemini"}:
         output = (
-            model()
+            chat_model(provider)
             .with_structured_output(schema)
-            .with_retry(stop_after_attempt=2)
+            .with_retry(stop_after_attempt=3, wait_exponential_jitter=True)
             .invoke(messages)
         )
         return schema.model_validate(output)
@@ -94,18 +145,12 @@ def structured[T: BaseModel](schema: type[T], instruction: str, data) -> T:
                 retry_available = False
 
 
-def model():
-    return ChatAnthropic(
-        stop=None,
-        model_name=os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-6"),
-        timeout=90,
-        max_retries=1,
-    )
-
-
 def choose_query(instruction, data):
-    if os.getenv("SCOUT_BACKEND", "codex") == "anthropic":
-        bound = model().bind_tools([search_jobs], tool_choice="search_jobs")
+    provider = active_backend()
+    if provider in {"anthropic", "gemini"}:
+        bound = chat_model(provider).bind_tools(
+            [search_jobs], tool_choice="search_jobs"
+        )
         messages = [("system", instruction), ("human", json.dumps(data))]
         for _ in range(2):
             response = bound.invoke(messages)

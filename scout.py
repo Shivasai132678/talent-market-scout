@@ -2,20 +2,67 @@ import argparse
 import json
 import os
 import sys
+import re
 from datetime import date
 from pathlib import Path
-from uuid import uuid4
 from typing import TypedDict
+from uuid import uuid4
 
 from dotenv import load_dotenv
-from langgraph.checkpoint.memory import InMemorySaver
-from langgraph.graph import START, END, StateGraph
 from langchain_core.runnables import RunnableConfig
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
-from jobs import CURRENCIES, search_jobs
-from models import Intake, Batch, choose_query, structured
-from report import build_brief, markdown
+from jobs import CURRENCIES, is_nyc_location, search_jobs
+from models import Batch, Intake, active_backend, choose_query, structured
+from report import Brief, build_brief, markdown
+
+SKILL_ALIASES = {
+    "postgres": "postgresql",
+    "sql programming": "sql",
+    "ms excel": "excel",
+    "microsoft excel": "excel",
+    "structured query language": "sql",
+    "js": "javascript",
+    "ts": "typescript",
+    "py": "python",
+    "k8s": "kubernetes",
+    "powerbi": "power bi",
+    "amazon web services": "aws",
+    "google cloud platform": "gcp",
+    "cicd": "ci/cd",
+    "reactjs": "react",
+    "react.js": "react",
+    "nodejs": "node.js",
+    "auto cad": "autocad",
+    "arc gis": "arcgis",
+    "ms word": "microsoft word",
+    "tableau desktop": "tableau",
+    "scikit learn": "scikit-learn",
+    "sklearn": "scikit-learn",
+}
+
+NOISE_SKILLS = {
+    "acrobat",
+    "attention to detail",
+    "ms office suite",
+    "microsoft office suite",
+    "adobe acrobat",
+    "analytical skills",
+    "communication",
+    "communication skills",
+    "interpersonal skills",
+    "organizational skills",
+    "problem solving",
+    "problem-solving",
+    "teamwork",
+    "time management",
+    "microsoft office",
+    "ms office",
+    "written communication",
+    "verbal communication",
+}
 
 
 class State(TypedDict, total=False):
@@ -32,14 +79,46 @@ class State(TypedDict, total=False):
     blocked: bool
 
 
+def batch_size() -> int:
+    raw = os.getenv("SCOUT_BATCH_SIZE", "").strip()
+    if raw.isdigit() and int(raw) > 0:
+        return min(20, int(raw))
+    return 20 if active_backend() == "gemini" else 12
+
+
+def normalize_skills(raw_skills: list[str], text: str) -> list[str]:
+    lowered = text.casefold()
+    cleaned = []
+    for raw in raw_skills:
+        skill = raw.strip().casefold()
+        if not skill or not re.search(
+            r"(?<!\w)" + re.escape(skill) + r"(?!\w)", lowered
+        ):
+            continue
+        canonical = SKILL_ALIASES.get(skill, skill)
+        if canonical in NOISE_SKILLS:
+            continue
+        cleaned.append(canonical)
+    return sorted(set(cleaned))
+
+
 def intake(state):
     result = structured(
         Intake,
         "Resolve role, location, ISO country and optional constraints using the conversation. "
         "If materially ambiguous ask 1–3 focused questions. Accept explicit broad scopes. Never invent a specialty or city. "
-        "Specific title and city should pass without questions. Use New York City for NYC.",
+        "Specific title and city should pass without questions. Use New York City for NYC. Ask about specialty for a generic title like Engineer or Analyst and city versus statewide for Texas unless already answered. Use empty strings for unresolved fields. Use two-letter country codes and keep the city or region in location without the country.",
         [state["request"], state["history"]],
     )
+    if not result.questions:
+        if (
+            not result.role.strip()
+            or result.role.strip().casefold() in {"engineer", "analyst"}
+            and not state["history"]
+        ):
+            result.questions.append("Which role or specialty should I search for?")
+        if not result.location.strip() or len(result.country.strip()) != 2:
+            result.questions.append("Which city or region and country should I use?")
     if result.questions and len(state["history"]) >= 3:
         return {
             "intake": result.model_dump(),
@@ -57,18 +136,14 @@ def clarify(state):
     answers = interrupt(questions)
     return {
         "history": state["history"] + [dict(questions=questions, answers=answers)],
-        "notes": state["notes"] + [f"Clarification: {' / '.join(questions)} — {answers}"],
+        "notes": state["notes"]
+        + [f"Clarification: {' / '.join(questions)} — {answers}"],
     }
 
 
 def fetch(state):
     req = state["intake"]
-    source = (
-        "nyc"
-        if req["location"].casefold()
-        in {"new york city", "nyc", "new york, ny", "new york city, ny"}
-        else "adzuna"
-    )
+    source = "nyc" if is_nyc_location(req["location"]) else "adzuna"
     notes = list(state["notes"])
     if source == "adzuna" and (
         req["country"].lower() not in CURRENCIES
@@ -103,6 +178,20 @@ def fetch(state):
             "location": "New York City" if source == "nyc" else req["location"],
         }
     )
+    # A repeated phrase must widen the window, even if the planner repeats a call.
+    previous = [
+        x["days"]
+        for x in state["queries"]
+        if x["title"].strip().casefold() == q.title.strip().casefold()
+    ]
+    if previous and q.days <= max(previous):
+        if max(previous) == 365:
+            return {
+                "blocked": True,
+                "notes": notes
+                + ["Planner repeated a full-year search. No duplicate request sent."],
+            }
+        q = q.model_copy(update={"days": min(365, max(previous) * 2)})
     queries = state["queries"] + [q.model_dump()]
     notes.append(
         f"{source}: searched ‘{q.title}’ in {q.location}, previous {q.days} days."
@@ -124,20 +213,16 @@ def fetch(state):
     for row in rows:
         if row["id"] not in seen:
             fresh[row["id"]] = row
-    aliases = {
-        "postgres": "postgresql",
-        "ms excel": "excel",
-        "microsoft excel": "excel",
-        "structured query language": "sql",
-    }
     items = list(fresh.values())
-    for idx in range(0, len(items), 12):
-        group = items[idx : idx + 12]
+    size = batch_size()
+    for idx in range(0, len(items), size):
+        group = items[idx : idx + size]
         try:
             result = structured(
                 Batch,
                 "Assess role relevance and explicit constraints for each posting. Return one item per input ID. "
-                "Extract up to 8 specific skills explicitly named in the description as verbatim substrings. Exclude duties and guessed skills.",
+                "Extract up to 8 concrete technical, domain, tool, or certification skills explicitly named in the description as verbatim substrings. "
+                "Exclude generic soft skills, duties, document viewers, and guessed skills.",
                 [
                     req,
                     [
@@ -160,16 +245,11 @@ def fetch(state):
                 continue
             seen.add(i)
             if decision.relevant:
-                skills = [
-                    x.strip().casefold()
-                    for x in decision.skills
-                    if x.strip() and x.casefold() in row["text"].casefold()
-                ]
                 evidence[i] = dict(
-                    row, skills=sorted({aliases.get(x, x) for x in skills})
+                    row, skills=normalize_skills(decision.skills, row["text"])
                 )
     notes.append(
-        f"Retrieved {len(rows)} records, {len(items)} new IDs, {len(evidence)} cumulative relevant postings."
+        f"Retrieved records: {len(rows)}. New IDs: {len(items)}. Relevant postings so far: {len(evidence)}."
     )
     return {
         "queries": queries,
@@ -185,6 +265,17 @@ def finish(state):
         notes.append(
             f"Below target of {state['target']} postings. Treat results as directional."
         )
+    notes.append(
+        f"Analysed {len(state['evidence'])} relevant postings from {len(state['seen'])} evaluated IDs. Target {state['target']}."
+    )
+    if state["queries"]:
+        notes.append(
+            "NYC Open Data covers municipal agencies only. Worksites may be outside the city."
+            if state["queries"][0]["source"] == "nyc"
+            else "Adzuna sample only. Predicted salaries excluded. Pay uses local currency without FX conversion."
+        )
+    if state["intake"].get("constraints"):
+        notes.append("Requested preferences: " + state["intake"]["constraints"])
     return {"brief": build_brief(dict(state, notes=notes)).model_dump()}
 
 
@@ -231,9 +322,20 @@ def initial(request, target):
     )
 
 
-def main():
-    from report import Brief
+def save_outputs(state: dict, out: Path) -> Brief:
+    out.mkdir(parents=True, exist_ok=True)
+    brief = Brief.model_validate(state["brief"])
+    (out / "brief.md").write_text(markdown(brief))
+    (out / "brief.json").write_text(brief.model_dump_json(indent=2))
+    audit = {
+        k: state[k]
+        for k in ("as_of", "request", "history", "queries", "target", "evidence")
+    }
+    (out / "evidence.json").write_text(json.dumps(audit, indent=2, ensure_ascii=False))
+    return brief
 
+
+def main():
     load_dotenv()
     parser = argparse.ArgumentParser()
     parser.add_argument("request")
@@ -244,21 +346,16 @@ def main():
         parser.error("target must be positive")
     app = graph()
     thread = str(uuid4())
-    config: RunnableConfig = {"configurable": {"thread_id": thread}, "recursion_limit": 100}
+    config: RunnableConfig = {
+        "configurable": {"thread_id": thread},
+        "recursion_limit": 100,
+    }
     state = app.invoke(initial(args.request, args.target), config)
     while state.get("__interrupt__"):
         print("\n".join(state["__interrupt__"][0].value), flush=True)
         state = app.invoke(Command(resume=input("Your answer: ")), config)
     out = args.output or Path("runs") / thread
-    out.mkdir(parents=True, exist_ok=True)
-    brief = Brief.model_validate(state["brief"])
-    (out / "brief.md").write_text(markdown(brief))
-    (out / "brief.json").write_text(brief.model_dump_json(indent=2))
-    audit = {
-        k: state[k]
-        for k in ("as_of", "request", "history", "queries", "target", "evidence")
-    }
-    (out / "evidence.json").write_text(json.dumps(audit, indent=2, ensure_ascii=False))
+    brief = save_outputs(state, out)
     print(markdown(brief))
     print("Saved to", out)
 
